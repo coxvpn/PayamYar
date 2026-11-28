@@ -1,19 +1,27 @@
 name: Release
 
-# Tag driven, the tagged commit can be on any branch:
-#   1.2.3 / v1.2.3        stable release
-#   1.2.3-rc / 1.2.3-rc.1 release candidate (GitHub pre-release)
+# Releases itself. Two ways to start it:
+#   - push to main: a new version 1.0.N (N counts the runs of this workflow) is tagged and released.
+#     Pushes that only touch documentation or the other workflow are skipped.
+#   - push a tag by hand (1.2.3 / v1.2.3, or 1.2.3-rc.1 for a GitHub pre-release): that exact version is released.
 on:
   push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+      - '.github/workflows/test-build.yml'
     tags:
       - '[0-9]+.[0-9]+.[0-9]+*'
       - 'v[0-9]+.[0-9]+.[0-9]+*'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref_name }}
+  group: release
   cancel-in-progress: false
 
 env:
@@ -39,7 +47,12 @@ jobs:
         id: tag
         shell: bash
         run: |
-          tag="${GITHUB_REF_NAME}"
+          # A tag pushed by hand is the version; a push to a branch gets the next 1.0.N.
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            tag="${GITHUB_REF_NAME}"
+          else
+            tag="1.0.${GITHUB_RUN_NUMBER}"
+          fi
           if [[ ! "$tag" =~ ^v?([0-9]+\.[0-9]+\.[0-9]+)(-rc([.-]?[0-9]+)?)?$ ]]; then
             echo "::error::Tag '$tag' is not a release (1.2.3) or release candidate (1.2.3-rc, 1.2.3-rc.1)."
             exit 1
@@ -53,6 +66,7 @@ jobs:
           fi
 
           {
+            echo "tag=$tag"
             echo "version=$version"
             echo "channel=$channel"
             echo "prerelease=$([[ $channel == rc ]] && echo true || echo false)"
@@ -119,6 +133,7 @@ jobs:
             -f net10.0-android
             -p:AndroidPackageFormat=apk
             -p:ApplicationDisplayVersion="${{ steps.tag.outputs.version }}"
+            -p:UpdateRepository="${{ github.repository }}"
             -p:ApplicationVersion="${{ github.run_number }}"
             -p:InstallAndroidDependencies=true
             -p:AcceptAndroidSDKLicenses=True
@@ -190,7 +205,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ steps.tag.outputs.tag }}
           DIR: ${{ steps.apk.outputs.dir }}
         run: |
           files=("$DIR"/*)
@@ -199,7 +214,13 @@ jobs:
           else
             notes="Bundled spam model v${{ steps.model.outputs.version }}"
             notes+=$'\n\n'"Gheychi-${{ steps.tag.outputs.version }}.apk installs on any phone. The others are smaller, each for one processor type: arm64-v8a for most phones, armeabi-v7a for older 32-bit ones, x86_64 and x86 for emulators."
-            flags=(--verify-tag --generate-notes --title "$TAG" --notes "$notes")
+            flags=(--generate-notes --title "$TAG" --notes "$notes")
+            # A tag pushed by hand exists already; for a push to a branch the release creates it on that commit.
+            if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+              flags+=(--verify-tag)
+            else
+              flags+=(--target "$GITHUB_SHA")
+            fi
             if [[ "${{ steps.tag.outputs.prerelease }}" == "true" ]]; then
               flags+=(--prerelease)
             else

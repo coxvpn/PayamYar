@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Xml.Linq;
 using Gheychi.Core.Updates;
 
@@ -6,11 +7,18 @@ namespace Gheychi.Infrastructure.Updates;
 /// <summary>The app's GitHub releases, published by the release workflow.</summary>
 public sealed class GitHubAppReleaseSource : IAppReleaseSource
 {
-    public const string Repository = "coxvpn/GheychiApp";
+    /// <summary>"owner/name", stamped into the assembly by the build (UpdateRepository in the project file).</summary>
+    public static readonly string Repository =
+        typeof(GitHubAppReleaseSource).Assembly
+            .GetCustomAttributes<System.Reflection.AssemblyMetadataAttribute>()
+            .FirstOrDefault(a => a.Key == "UpdateRepository")?.Value
+        is { Length: > 0 } stamped
+            ? stamped
+            : "coxvpn/GheychiApp";
 
     // The releases feed rather than the GitHub API, which limits unauthenticated clients to 60 requests an hour per IP.
     // It lists candidates as well; which is which is read from the tag.
-    public const string FeedUrl = $"https://github.com/{Repository}/releases.atom";
+    public static readonly string FeedUrl = $"https://github.com/{Repository}/releases.atom";
 
     /// <summary>The ABIs the release workflow attaches a single-ABI APK for (ANDROID_ABIS in release.yml).</summary>
     public static readonly IReadOnlyList<string> Abis = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86"];

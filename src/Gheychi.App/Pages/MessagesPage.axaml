@@ -186,7 +186,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:ThreadItem">
-                            <Grid Height="76"
+                            <Grid Height="92"
                                   ColumnDefinitions="Auto,*,Auto"
                                   ColumnSpacing="15"
                                   Background="{Binding RowBackgroundColor}">
@@ -242,7 +242,8 @@
                                                FontFamily="{Binding PreviewFont}"
                                                FontSize="13.5"
                                                TextTrimming="CharacterEllipsis"
-                                               MaxLines="1" />
+                                               TextWrapping="Wrap"
+                                               MaxLines="3" />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2" Spacing="6" Margin="0,0,17,0" VerticalAlignment="Center" HorizontalAlignment="Right" IsHitTestVisible="False">

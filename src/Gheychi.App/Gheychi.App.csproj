@@ -9,7 +9,7 @@
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
 
-        <ApplicationTitle>Peyghambar</ApplicationTitle>
+        <ApplicationTitle>PayamYar</ApplicationTitle>
         <ApplicationId>com.connectix.peyghambar</ApplicationId>
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
         <ApplicationVersion>1</ApplicationVersion>

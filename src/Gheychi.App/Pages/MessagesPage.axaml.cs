@@ -20,7 +20,8 @@ namespace Gheychi.App.Pages;
 
 public partial class MessagesPage : UserControl, IPageSwipeClient
 {
-    private const double RowHeight = 76;
+    // The row is fixed: the preview shows up to three lines. Keep this equal to the Height of the row template.
+    private const double RowHeight = 92;
     private const int PreloadBuffer = 3;
     private const int RecentSuggestionCount = 5;
 

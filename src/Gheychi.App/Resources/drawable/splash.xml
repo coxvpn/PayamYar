@@ -5,7 +5,7 @@
             <solid android:color="@color/launch_background" />
         </shape>
     </item>
-    <!-- The logo on its green disc, like the launcher icon the Android 12+ splash shows: it reads on either background. -->
+    <!-- The logo on its blue disc, like the launcher icon the Android 12+ splash shows: it reads on either background. -->
     <item
         android:width="144dp"
         android:height="144dp"
@@ -17,9 +17,6 @@
     <item
         android:width="144dp"
         android:height="144dp"
-        android:gravity="center">
-        <bitmap
-            android:gravity="fill"
-            android:src="@drawable/splash_logo" />
-    </item>
+        android:gravity="center"
+        android:drawable="@drawable/appicon_foreground" />
 </layer-list>

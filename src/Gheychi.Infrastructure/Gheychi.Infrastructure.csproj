@@ -7,6 +7,19 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <PropertyGroup>
+        <!-- The GitHub repository whose releases the in-app updater follows. The workflows pass the repository
+             they run in (-p:UpdateRepository=owner/name), so renaming the repository needs no code change. -->
+        <UpdateRepository Condition="'$(UpdateRepository)' == ''">coxvpn/GheychiApp</UpdateRepository>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+            <_Parameter1>UpdateRepository</_Parameter1>
+            <_Parameter2>$(UpdateRepository)</_Parameter2>
+        </AssemblyAttribute>
+    </ItemGroup>
+
     <ItemGroup>
         <PackageReference Include="Microsoft.ML" Version="5.0.0" />
         <PackageReference Include="Microsoft.ML.FastTree" Version="5.0.0" />
