@@ -5,7 +5,7 @@ using Android.OS;
 namespace Gheychi.App.Platforms.Android.Services;
 
 [Service(
-    Name = "com.evergreen.gheychiapp.HeadlessSmsSendService",
+    Name = "com.connectix.peyghambar.HeadlessSmsSendService",
     Permission = "android.permission.SEND_RESPOND_VIA_MESSAGE",
     Exported = true)]
 [IntentFilter(

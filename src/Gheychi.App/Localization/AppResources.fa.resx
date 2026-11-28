@@ -91,7 +91,7 @@
     <value>بیشتر</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
-    <value>گیچی</value>
+    <value>پیغامبر</value>
   </data>
   <data name="Chat_UnreadMessages" xml:space="preserve">
     <value>پیام‌های خوانده نشده</value>
@@ -754,7 +754,7 @@
     <value>فایل دانلودشده خراب بود. دوباره بزنید</value>
   </data>
   <data name="AppUpdate_AllowInstall" xml:space="preserve">
-    <value>اجازه نصب به‌روزرسانی را به قیچی بدهید و برگردید</value>
+    <value>اجازه نصب به‌روزرسانی را به پیغامبر بدهید و برگردید</value>
   </data>
   <data name="AppUpdate_SignerMismatch" xml:space="preserve">
     <value>این نسخه امضای دیگری دارد و نمی‌تواند جایگزین برنامه نصب‌شده شود</value>
@@ -997,7 +997,7 @@
     <value>زمانی که بیشتر هرزنامه‌ها می‌رسند</value>
   </data>
   <data name="Settings_RestartTitle" xml:space="preserve">
-    <value>قیچی دوباره اجرا شود؟</value>
+    <value>پیغامبر دوباره اجرا شود؟</value>
   </data>
   <data name="Settings_RestartMessage" xml:space="preserve">
     <value>زبان جدید پس از اجرای دوباره برنامه اعمال می‌شود.</value>
@@ -1012,10 +1012,10 @@
     <value>پیام جدید</value>
   </data>
   <data name="Messages_NotDefaultTitle" xml:space="preserve">
-    <value>قیچی برنامه پیامک شما نیست</value>
+    <value>پیغامبر برنامه پیامک شما نیست</value>
   </data>
   <data name="Messages_NotDefaultText" xml:space="preserve">
-    <value>اندروید فقط به برنامه پیش‌فرض پیامک اجازه دریافت و مدیریت پیام‌ها را می‌دهد. برای دیدن صندوق، قیچی را پیش‌فرض کنید.</value>
+    <value>اندروید فقط به برنامه پیش‌فرض پیامک اجازه دریافت و مدیریت پیام‌ها را می‌دهد. برای دیدن صندوق، پیغامبر را پیش‌فرض کنید.</value>
   </data>
   <data name="Messages_NotDefaultAction" xml:space="preserve">
     <value>تنظیم به عنوان پیش‌فرض</value>
@@ -1087,10 +1087,10 @@
     <value>به‌روزرسانی برنامه</value>
   </data>
   <data name="Notification_ChannelUpdatesDescription" xml:space="preserve">
-    <value>وقتی نسخه جدید قیچی منتشر می‌شود</value>
+    <value>وقتی نسخه جدید پیغامبر منتشر می‌شود</value>
   </data>
   <data name="Notification_UpdateTitle" xml:space="preserve">
-    <value>قیچی {0} آماده است</value>
+    <value>پیغامبر {0} آماده است</value>
   </data>
   <data name="Notification_UpdateText" xml:space="preserve">
     <value>برای به‌روزرسانی بزنید</value>
@@ -1468,7 +1468,7 @@
     <value>نماد برنامه</value>
   </data>
   <data name="Settings_IconGheychi" xml:space="preserve">
-    <value>قیچی</value>
+    <value>پیغامبر</value>
   </data>
   <data name="Settings_IconStock" xml:space="preserve">
     <value>پیام‌ها</value>
@@ -1675,7 +1675,7 @@
     <value>بازگردانی شد</value>
   </data>
   <data name="Trash_RestoreFailed" xml:space="preserve">
-    <value>بازگردانی ممکن نشد. آیا قیچی برنامه پیامک پیش‌فرض است؟</value>
+    <value>بازگردانی ممکن نشد. آیا پیغامبر برنامه پیامک پیش‌فرض است؟</value>
   </data>
   <data name="Emoji_Recent" xml:space="preserve">
     <value>اخیر</value>
@@ -1858,7 +1858,7 @@
     <value>در حال انتقال پیام‌ها به هرزنامه…</value>
   </data>
   <data name="Scan_NeedDefaultApp" xml:space="preserve">
-    <value>برای جابه‌جایی پیام‌ها، قیچی را برنامه پیش‌فرض پیامک کنید.</value>
+    <value>برای جابه‌جایی پیام‌ها، پیغامبر را برنامه پیش‌فرض پیامک کنید.</value>
   </data>
   <data name="Scan_NothingMoved" xml:space="preserve">
     <value>هیچ پیامی جابه‌جا نشد: پیام‌ها پس از بررسی تغییر کرده بودند. برای بررسی دوباره، اسکن را تکرار کنید.</value>
@@ -1933,6 +1933,9 @@
     <value>خواندن یا نوشتن فایل انجام نشد</value>
   </data>
   <data name="Settings_CreditModifiedBy" xml:space="preserve">
-    <value>ویرایش‌شده توسط مصطفی ماندگاری</value>
+    <value>بر پایه‌ی قیچی · ویرایش‌شده توسط مصطفی ماندگاری</value>
+  </data>
+  <data name="App_Name" xml:space="preserve">
+    <value>پیغامبر</value>
   </data>
 </root>

@@ -7,7 +7,7 @@ using Gheychi.Core.Spam;
 namespace Gheychi.App.Platforms.Android.Receivers;
 
 [BroadcastReceiver(
-    Name = "com.evergreen.gheychiapp.SmsDeliverReceiver",
+    Name = "com.connectix.peyghambar.SmsDeliverReceiver",
     Permission = "android.permission.BROADCAST_SMS",
     Exported = true)]
 [IntentFilter(["android.provider.Telephony.SMS_DELIVER"])]

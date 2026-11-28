@@ -12,12 +12,12 @@ namespace Gheychi.App.Platforms.Android.Services;
 /// </summary>
 internal static class SmsSendTracker
 {
-    public const string ActionSmsSent = "com.evergreen.gheychiapp.SMS_SENT";
-    public const string ActionSmsDelivered = "com.evergreen.gheychiapp.SMS_DELIVERED";
-    public const string ExtraToken = "com.evergreen.gheychiapp.SMS_TOKEN";
-    public const string ExtraRowId = "com.evergreen.gheychiapp.SMS_ROW_ID";
-    public const string ExtraParts = "com.evergreen.gheychiapp.SMS_PARTS";
-    public const string ExtraPart = "com.evergreen.gheychiapp.SMS_PART";
+    public const string ActionSmsSent = "com.connectix.peyghambar.SMS_SENT";
+    public const string ActionSmsDelivered = "com.connectix.peyghambar.SMS_DELIVERED";
+    public const string ExtraToken = "com.connectix.peyghambar.SMS_TOKEN";
+    public const string ExtraRowId = "com.connectix.peyghambar.SMS_ROW_ID";
+    public const string ExtraParts = "com.connectix.peyghambar.SMS_PARTS";
+    public const string ExtraPart = "com.connectix.peyghambar.SMS_PART";
 
     /// <summary>Tag of the log lines that say why a part failed: <c>adb logcat -s Gheychi.Sms</c>.</summary>
     public const string LogTag = "Gheychi.Sms";

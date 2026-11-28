@@ -9,8 +9,8 @@
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
 
-        <ApplicationTitle>Gheychi</ApplicationTitle>
-        <ApplicationId>com.evergreen.gheychiapp</ApplicationId>
+        <ApplicationTitle>Peyghambar</ApplicationTitle>
+        <ApplicationId>com.connectix.peyghambar</ApplicationId>
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
         <ApplicationVersion>1</ApplicationVersion>
 

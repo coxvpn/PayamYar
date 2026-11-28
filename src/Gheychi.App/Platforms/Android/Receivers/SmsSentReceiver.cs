@@ -8,10 +8,10 @@ namespace Gheychi.App.Platforms.Android.Receivers;
 // Declared in the manifest (not registered at runtime) so a send that finishes after the process
 // was killed still reaches us and the stored message does not stay "sending" forever.
 [BroadcastReceiver(
-    Name = "com.evergreen.gheychiapp.SmsSentReceiver",
+    Name = "com.connectix.peyghambar.SmsSentReceiver",
     Enabled = true,
     Exported = false)]
-[IntentFilter(["com.evergreen.gheychiapp.SMS_SENT"])]
+[IntentFilter(["com.connectix.peyghambar.SMS_SENT"])]
 public sealed class SmsSentReceiver : BroadcastReceiver
 {
     public override void OnReceive(Context? context, Intent? intent)

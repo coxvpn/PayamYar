@@ -12,13 +12,13 @@ namespace Gheychi.App.Platforms.Android.Receivers;
 
 /// <summary>The "Mark as read" and inline "Reply" buttons of a message notification.</summary>
 [BroadcastReceiver(
-    Name = "com.evergreen.gheychiapp.NotificationActionReceiver",
+    Name = "com.connectix.peyghambar.NotificationActionReceiver",
     Exported = false)]
 public sealed class NotificationActionReceiver : BroadcastReceiver
 {
-    public const string ActionMarkRead = "com.evergreen.gheychiapp.NOTIFICATION_MARK_READ";
-    public const string ActionReply = "com.evergreen.gheychiapp.NOTIFICATION_REPLY";
-    public const string ActionCopyCode = "com.evergreen.gheychiapp.NOTIFICATION_COPY_CODE";
+    public const string ActionMarkRead = "com.connectix.peyghambar.NOTIFICATION_MARK_READ";
+    public const string ActionReply = "com.connectix.peyghambar.NOTIFICATION_REPLY";
+    public const string ActionCopyCode = "com.connectix.peyghambar.NOTIFICATION_COPY_CODE";
 
     /// <summary>How long a reply waits for the radio before the notification is dismissed anyway; the send itself carries on.</summary>
     private static readonly TimeSpan ReplyWait = TimeSpan.FromSeconds(4);

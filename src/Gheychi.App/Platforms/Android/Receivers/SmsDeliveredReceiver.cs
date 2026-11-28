@@ -8,7 +8,7 @@ namespace Gheychi.App.Platforms.Android.Receivers;
 
 // Declared in the manifest: a delivery report can arrive hours later, long after the process that sent the message is gone.
 [BroadcastReceiver(
-    Name = "com.evergreen.gheychiapp.SmsDeliveredReceiver",
+    Name = "com.connectix.peyghambar.SmsDeliveredReceiver",
     Enabled = true,
     Exported = false)]
 [IntentFilter([SmsSendTracker.ActionSmsDelivered])]

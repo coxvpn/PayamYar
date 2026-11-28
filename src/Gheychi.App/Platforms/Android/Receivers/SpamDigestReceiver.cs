@@ -6,7 +6,7 @@ using Gheychi.App.Platforms.Android.Services;
 namespace Gheychi.App.Platforms.Android.Receivers;
 
 /// <summary>The daily spam summary's alarm. Not exported: only this app's own alarm may run it.</summary>
-[BroadcastReceiver(Name = "com.evergreen.gheychiapp.SpamDigestReceiver", Exported = false)]
+[BroadcastReceiver(Name = "com.connectix.peyghambar.SpamDigestReceiver", Exported = false)]
 public class SpamDigestReceiver : BroadcastReceiver
 {
     public override void OnReceive(Context? context, Intent? intent)
@@ -31,7 +31,7 @@ public class SpamDigestReceiver : BroadcastReceiver
 }
 
 /// <summary>Alarms are lost on reboot and set in absolute time, so they are set again after a boot or a clock change.</summary>
-[BroadcastReceiver(Name = "com.evergreen.gheychiapp.SpamDigestRescheduleReceiver", Exported = true)]
+[BroadcastReceiver(Name = "com.connectix.peyghambar.SpamDigestRescheduleReceiver", Exported = true)]
 [IntentFilter([
     Intent.ActionBootCompleted,
     Intent.ActionMyPackageReplaced,

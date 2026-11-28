@@ -91,7 +91,7 @@
     <value>More</value>
   </data>
   <data name="App_Tagline" xml:space="preserve">
-    <value>Gheychi</value>
+    <value>Peyghambar</value>
   </data>
   <data name="Chat_UnreadMessages" xml:space="preserve">
     <value>Unread Messages</value>
@@ -754,7 +754,7 @@
     <value>The download was damaged. Tap to try again</value>
   </data>
   <data name="AppUpdate_AllowInstall" xml:space="preserve">
-    <value>Allow Gheychi to install updates, then come back</value>
+    <value>Allow Peyghambar to install updates, then come back</value>
   </data>
   <data name="AppUpdate_SignerMismatch" xml:space="preserve">
     <value>This version is signed differently and can't replace the installed app</value>
@@ -997,7 +997,7 @@
     <value>When most spam arrives</value>
   </data>
   <data name="Settings_RestartTitle" xml:space="preserve">
-    <value>Restart Gheychi?</value>
+    <value>Restart Peyghambar?</value>
   </data>
   <data name="Settings_RestartMessage" xml:space="preserve">
     <value>The new language is applied after the app restarts.</value>
@@ -1012,10 +1012,10 @@
     <value>New message</value>
   </data>
   <data name="Messages_NotDefaultTitle" xml:space="preserve">
-    <value>Gheychi isn't your SMS app</value>
+    <value>Peyghambar isn't your SMS app</value>
   </data>
   <data name="Messages_NotDefaultText" xml:space="preserve">
-    <value>Android lets only the default SMS app receive and manage your messages. Set Gheychi as the default to see your inbox.</value>
+    <value>Android lets only the default SMS app receive and manage your messages. Set Peyghambar as the default to see your inbox.</value>
   </data>
   <data name="Messages_NotDefaultAction" xml:space="preserve">
     <value>Set as default</value>
@@ -1087,10 +1087,10 @@
     <value>App updates</value>
   </data>
   <data name="Notification_ChannelUpdatesDescription" xml:space="preserve">
-    <value>When a new version of Gheychi is out</value>
+    <value>When a new version of Peyghambar is out</value>
   </data>
   <data name="Notification_UpdateTitle" xml:space="preserve">
-    <value>Gheychi {0} is available</value>
+    <value>Peyghambar {0} is available</value>
   </data>
   <data name="Notification_UpdateText" xml:space="preserve">
     <value>Tap to update</value>
@@ -1468,7 +1468,7 @@
     <value>App icon</value>
   </data>
   <data name="Settings_IconGheychi" xml:space="preserve">
-    <value>Gheychi</value>
+    <value>Peyghambar</value>
   </data>
   <data name="Settings_IconStock" xml:space="preserve">
     <value>Messages</value>
@@ -1675,7 +1675,7 @@
     <value>Restored</value>
   </data>
   <data name="Trash_RestoreFailed" xml:space="preserve">
-    <value>Could not restore. Is Gheychi the default SMS app?</value>
+    <value>Could not restore. Is Peyghambar the default SMS app?</value>
   </data>
   <data name="Emoji_Recent" xml:space="preserve">
     <value>Recent</value>
@@ -1858,7 +1858,7 @@
     <value>Moving messages to Spam…</value>
   </data>
   <data name="Scan_NeedDefaultApp" xml:space="preserve">
-    <value>Make Gheychi your default SMS app to move messages.</value>
+    <value>Make Peyghambar your default SMS app to move messages.</value>
   </data>
   <data name="Scan_NothingMoved" xml:space="preserve">
     <value>No message was moved: they changed since the scan. Scan again to check them.</value>
@@ -1933,6 +1933,9 @@
     <value>Could not read or write that file</value>
   </data>
   <data name="Settings_CreditModifiedBy" xml:space="preserve">
-    <value>Modified by Mostafa Mandegari</value>
+    <value>Based on Gheychi · Modified by Mostafa Mandegari</value>
+  </data>
+  <data name="App_Name" xml:space="preserve">
+    <value>Peyghambar</value>
   </data>
 </root>

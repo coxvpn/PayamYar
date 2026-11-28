@@ -14,7 +14,7 @@ namespace Gheychi.App.Platforms.Android.Notifications;
 /// </summary>
 internal static class SpamDigestNotifier
 {
-    public const string ActionRun = "com.evergreen.gheychiapp.SPAM_DIGEST";
+    public const string ActionRun = "com.connectix.peyghambar.SPAM_DIGEST";
 
     /// <summary>Puts the next run on the alarm clock, or takes it off when the summary or the spam filter is off.</summary>
     public static void Schedule(Context context)

@@ -12,7 +12,7 @@ internal static class AppIconSwitcher
 {
     // The name MainActivity had before the aliases, kept so an update leaves the existing home-screen icon in place.
     private const string GheychiAlias = "crc6426d4b22b25096775.MainActivity";
-    private const string StockAlias = "com.evergreen.gheychiapp.LauncherStock";
+    private const string StockAlias = "com.connectix.peyghambar.LauncherStock";
 
     /// <summary>
     /// <see cref="AppPreferences.IconGheychi"/> or <see cref="AppPreferences.IconStock"/>, as the phone has it now.

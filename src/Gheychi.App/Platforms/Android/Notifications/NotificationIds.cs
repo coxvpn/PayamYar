@@ -3,28 +3,28 @@ namespace Gheychi.App.Platforms.Android.Notifications;
 internal static class NotificationIds
 {
     public const string ChannelMessages = "messages";
-    public const string GroupKey = "com.evergreen.gheychiapp.MESSAGES";
+    public const string GroupKey = "com.connectix.peyghambar.MESSAGES";
     public const int SummaryId = 1;
 
     public const string ChannelSpamDigest = "spam_digest";
-    public const string SpamDigestGroupKey = "com.evergreen.gheychiapp.SPAM_DIGEST";
+    public const string SpamDigestGroupKey = "com.connectix.peyghambar.SPAM_DIGEST";
     public const int SpamDigestId = 2;
 
     public const string ChannelDelivery = "delivery_reports";
-    public const string DeliveryGroupKey = "com.evergreen.gheychiapp.DELIVERY";
+    public const string DeliveryGroupKey = "com.connectix.peyghambar.DELIVERY";
     public const string DeliveryTag = "delivery";
 
     public const string ChannelUpdates = "app_updates";
-    public const string UpdateGroupKey = "com.evergreen.gheychiapp.UPDATES";
+    public const string UpdateGroupKey = "com.connectix.peyghambar.UPDATES";
     public const int UpdateId = 3;
 
-    public const string ExtraThreadId = "com.evergreen.gheychiapp.THREAD_ID";
-    public const string ExtraAddress = "com.evergreen.gheychiapp.ADDRESS";
-    public const string ExtraName = "com.evergreen.gheychiapp.NAME";
-    public const string ExtraSubId = "com.evergreen.gheychiapp.SUB_ID";
-    public const string ExtraCode = "com.evergreen.gheychiapp.CODE";
-    public const string ExtraOpenSpamTab = "com.evergreen.gheychiapp.OPEN_SPAM_TAB";
-    public const string ExtraOpenAbout = "com.evergreen.gheychiapp.OPEN_ABOUT";
+    public const string ExtraThreadId = "com.connectix.peyghambar.THREAD_ID";
+    public const string ExtraAddress = "com.connectix.peyghambar.ADDRESS";
+    public const string ExtraName = "com.connectix.peyghambar.NAME";
+    public const string ExtraSubId = "com.connectix.peyghambar.SUB_ID";
+    public const string ExtraCode = "com.connectix.peyghambar.CODE";
+    public const string ExtraOpenSpamTab = "com.connectix.peyghambar.OPEN_SPAM_TAB";
+    public const string ExtraOpenAbout = "com.connectix.peyghambar.OPEN_ABOUT";
 
     private const int ThreadIdBase = 1000;
     private const int ThreadIdRange = 100_000_000;

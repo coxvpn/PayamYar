@@ -8,7 +8,7 @@ using Gheychi.Core.Services;
 namespace Gheychi.App.Platforms.Android.Receivers;
 
 /// <summary>Sends a scheduled or delayed message when its alarm goes off. Not exported: only the app's own alarm may run it.</summary>
-[BroadcastReceiver(Name = "com.evergreen.gheychiapp.ScheduledSendReceiver", Exported = false)]
+[BroadcastReceiver(Name = "com.connectix.peyghambar.ScheduledSendReceiver", Exported = false)]
 public sealed class ScheduledSendReceiver : BroadcastReceiver
 {
     public override void OnReceive(Context? context, Intent? intent)
