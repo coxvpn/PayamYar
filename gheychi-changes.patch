@@ -1,0 +1,1044 @@
+diff -ruN a/src/Gheychi.App/Controls/ProfileView.axaml b/src/Gheychi.App/Controls/ProfileView.axaml
+--- a/src/Gheychi.App/Controls/ProfileView.axaml	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Controls/ProfileView.axaml	2026-11-28 04:20:58.419756316 +0000
+@@ -216,18 +216,18 @@
+                     <TextBlock Classes="sectionTitle" Text="{loc:Translate Profile_SectionPhone}" />
+                     <Border Classes="card">
+                         <StackPanel>
+-                            <Border Classes="row" Padding="20,16">
++                            <Border Classes="row" Padding="20,16" Tapped="OnNumberTapped">
+                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                     <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                         <TextBlock x:Name="NumberLabel" Classes="rowTitle" />
+                                         <TextBlock x:Name="NumberKindLabel" Classes="rowSubtitle" />
+                                     </StackPanel>
+-                                    <Border x:Name="NumberCallButton"
++                                    <Border x:Name="NumberTagButton"
+                                             Grid.Column="1"
+                                             Classes="rowBadge"
+-                                            Tapped="OnCallTapped"
+-                                            AutomationProperties.Name="{loc:Translate Profile_Call}">
+-                                        <ui:Icon Data="{StaticResource Icon.Phone}" Width="20" Height="20"
++                                            Tapped="OnTagTapped"
++                                            AutomationProperties.Name="{loc:Translate Profile_Tag}">
++                                        <ui:Icon Data="{StaticResource Icon.Tag}" Width="20" Height="20"
+                                                  Foreground="{theme:AccentBrush Role=Text}" />
+                                     </Border>
+                                 </Grid>
+diff -ruN a/src/Gheychi.App/Controls/ProfileView.axaml.cs b/src/Gheychi.App/Controls/ProfileView.axaml.cs
+--- a/src/Gheychi.App/Controls/ProfileView.axaml.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Controls/ProfileView.axaml.cs	2026-11-28 04:20:58.420274744 +0000
+@@ -91,6 +91,9 @@
+     /// <summary>A starred message was tapped; the host goes back to the chat and scrolls to it.</summary>
+     public event EventHandler<StarredMessageItem>? MessageRequested;
+ 
++    /// <summary>The user gave the number a name of its own (or removed it); carries the thread id. The host refreshes the lists.</summary>
++    public event EventHandler<long>? AliasChanged;
++
+     /// <summary>Shows <paramref name="thread"/>; call before the page slides in.</summary>
+     public void Bind(ThreadItem thread, bool isArchived)
+     {
+@@ -109,6 +112,7 @@
+         BindIdentity();
+         ApplyActions();
+         BindNumber();
++        BindAlias();
+         BindArchive();
+         BindBlocked();
+         UpdateSnooze();
+@@ -132,6 +136,19 @@
+         MainActivity.Resumed += OnAppResumed;
+     }
+ 
++    /// <summary>Swaps in the rebuilt thread after its name changed, without reopening the page.</summary>
++    public void UpdateThread(ThreadItem thread)
++    {
++        if (thread.ThreadId != _thread.ThreadId)
++            return;
++
++        _thread = thread;
++        BindIdentity();
++        BindNumber();
++        BindAlias();
++        UpdateSpam();
++    }
++
+     /// <summary>Opens a list of the page at once, as if its row had been tapped; the back arrow then leaves the profile.</summary>
+     public void ShowSection(ProfileSection section)
+     {
+@@ -241,7 +258,47 @@
+         var loc = LocalizationManager.Instance;
+         NumberLabel.Text = _thread.Phone;
+         NumberKindLabel.Text = _actions.Call ? loc["Profile_NumberMobile"] : loc["Profile_NumberSender"];
+-        NumberCallButton.IsVisible = _actions.Call;
++    }
++
++    // ---- Tag (a name kept inside the app, never written to the address book) ---------------------------
++
++    // Only a real phone number that is not in the address book can take one: a saved contact keeps its own name.
++    private bool CanSetAlias =>
++        _actions.Call && (HasAliasName || string.Equals(_thread.Name, _thread.Phone, StringComparison.Ordinal));
++
++    // The tag button sits by the number; there is nothing to tag on a saved contact or a sender name.
++    private void BindAlias() => NumberTagButton.IsVisible = CanSetAlias;
++
++    private async void OnTagTapped(object? sender, TappedEventArgs e)
++    {
++        // The button sits inside the number row, whose tap copies the number.
++        e.Handled = true;
++        try
++        {
++            if (!CanSetAlias)
++                return;
++
++            var loc = LocalizationManager.Instance;
++            var address = _sendAddress;
++            var threadId = _thread.ThreadId;
++            var current = HasAliasName ? _thread.Name : string.Empty;
++
++            // Blank is allowed here: saving an empty name removes the alias.
++            var typed = await Sheet.PromptAsync(
++                loc["Profile_TagTitle"], null, current, loc["Profile_TagHint"],
++                loc["Folder_Save"], loc["Chat_Cancel"], NumberAliases.MaxNameLength, required: false);
++            if (typed is null || address != _sendAddress)
++                return;
++
++            NumberAliases.Set(address, typed);
++
++            // The thread list is rebuilt by the host, which then calls UpdateThread with the new name.
++            AliasChanged?.Invoke(this, threadId);
++        }
++        catch (Exception ex)
++        {
++            System.Diagnostics.Debug.WriteLine($"Naming the number failed: {ex}");
++        }
+     }
+ 
+     // ---- SIM -----------------------------------------------------------------------------------
+@@ -491,7 +548,11 @@
+ 
+     // The profile shows a contact by name; a number or sender id is shown as itself.
+     private bool IsContact =>
+-        _thread != ThreadItem.Empty && !string.Equals(_thread.Name, _thread.Phone, StringComparison.Ordinal);
++        _thread != ThreadItem.Empty && !string.Equals(_thread.Name, _thread.Phone, StringComparison.Ordinal) && !HasAliasName;
++
++    // The name shown is the alias the user gave in this app, not an address-book name.
++    private bool HasAliasName =>
++        NumberAliases.Get(_sendAddress) is { } alias && string.Equals(alias, _thread.Name, StringComparison.Ordinal);
+ 
+     private void UpdateSpam()
+     {
+@@ -702,6 +763,24 @@
+ 
+     private void OnCallTapped(object? sender, TappedEventArgs e) => ProfileLauncher.Dial(_sendAddress);
+ 
++    // Tapping the number copies it.
++    private async void OnNumberTapped(object? sender, TappedEventArgs e)
++    {
++        try
++        {
++            var number = string.IsNullOrWhiteSpace(_sendAddress) ? _thread.Phone : _sendAddress;
++            if (string.IsNullOrWhiteSpace(number))
++                return;
++
++            await Clipboard.Default.SetTextAsync(number);
++            Toast.Show(LocalizationManager.Instance["Chat_Copied"]);
++        }
++        catch (Exception ex)
++        {
++            System.Diagnostics.Debug.WriteLine($"Copying the number failed: {ex}");
++        }
++    }
++
+     private void OnTextTapped(object? sender, TappedEventArgs e) => TextRequested?.Invoke(this, EventArgs.Empty);
+ 
+     private void OnDetailsTapped(object? sender, TappedEventArgs e) => ProfileLauncher.ShowContact(_sendAddress);
+diff -ruN a/src/Gheychi.App/Controls/Settings/BlockedSendersScreen.axaml.cs b/src/Gheychi.App/Controls/Settings/BlockedSendersScreen.axaml.cs
+--- a/src/Gheychi.App/Controls/Settings/BlockedSendersScreen.axaml.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Controls/Settings/BlockedSendersScreen.axaml.cs	2026-11-28 04:10:26.779519518 +0000
+@@ -48,7 +48,7 @@
+     private static BlockedSenderRow ToRow(string key)
+     {
+         var display = PhoneNumberNormalizer.FormatDisplay(key);
+-        var name = ConversationReader.ReadContactName(Platform.AppContext, key);
++        var name = ConversationReader.ReadDisplayName(Platform.AppContext, key);
+         return name is null ? new BlockedSenderRow(key, display, string.Empty) : new BlockedSenderRow(key, name, display);
+     }
+ 
+diff -ruN a/src/Gheychi.App/Controls/Settings/TrashScreen.axaml.cs b/src/Gheychi.App/Controls/Settings/TrashScreen.axaml.cs
+--- a/src/Gheychi.App/Controls/Settings/TrashScreen.axaml.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Controls/Settings/TrashScreen.axaml.cs	2026-11-28 04:10:26.779354248 +0000
+@@ -71,7 +71,7 @@
+                 return known;
+         }
+ 
+-        var name = ConversationReader.ReadContactName(Platform.AppContext, address)
++        var name = ConversationReader.ReadDisplayName(Platform.AppContext, address)
+                    ?? (PhoneNumberNormalizer.IsAlphanumeric(address) ? address : PhoneNumberNormalizer.FormatDisplay(address));
+         lock (_names)
+             _names[address] = name;
+diff -ruN a/src/Gheychi.App/Localization/AppResources.fa.resx b/src/Gheychi.App/Localization/AppResources.fa.resx
+--- a/src/Gheychi.App/Localization/AppResources.fa.resx	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Localization/AppResources.fa.resx	2026-11-28 04:31:21.885451444 +0000
+@@ -1893,4 +1893,46 @@
+   <data name="Scan_RestoreAllBody" xml:space="preserve">
+     <value>این پیام‌ها به صندوق پیام برمی‌گردند و بررسی‌های بعدی آن‌ها را نادیده می‌گیرند.</value>
+   </data>
++  <data name="Profile_Tag" xml:space="preserve">
++    <value>تگ</value>
++  </data>
++  <data name="Profile_TagTitle" xml:space="preserve">
++    <value>تگ برای این شماره</value>
++  </data>
++  <data name="Profile_TagHint" xml:space="preserve">
++    <value>تگ (خالی بگذارید تا حذف شود)</value>
++  </data>
++  <data name="Settings_Tags" xml:space="preserve">
++    <value>تگ‌ها</value>
++  </data>
++  <data name="Settings_TagsNone" xml:space="preserve">
++    <value>هنوز تگی نیست. برای نگه‌داری، تگ‌ها را در یک فایل ذخیره کنید</value>
++  </data>
++  <data name="Settings_TagsHint" xml:space="preserve">
++    <value>{0} تگ ثبت شده. پشتیبان‌گیری یا بازیابی</value>
++  </data>
++  <data name="Tags_Export" xml:space="preserve">
++    <value>ذخیره‌ی تگ‌ها در فایل</value>
++  </data>
++  <data name="Tags_Import" xml:space="preserve">
++    <value>بازیابی تگ‌ها از فایل</value>
++  </data>
++  <data name="Tags_Exported" xml:space="preserve">
++    <value>{0} تگ در فایل ذخیره شد</value>
++  </data>
++  <data name="Tags_Imported" xml:space="preserve">
++    <value>{0} تگ بازیابی شد</value>
++  </data>
++  <data name="Tags_NoneToExport" xml:space="preserve">
++    <value>هنوز تگی برای ذخیره وجود ندارد</value>
++  </data>
++  <data name="Tags_ImportEmpty" xml:space="preserve">
++    <value>در این فایل تگی پیدا نشد</value>
++  </data>
++  <data name="Tags_Failed" xml:space="preserve">
++    <value>خواندن یا نوشتن فایل انجام نشد</value>
++  </data>
++  <data name="Settings_CreditModifiedBy" xml:space="preserve">
++    <value>ویرایش‌شده توسط مصطفی ماندگاری</value>
++  </data>
+ </root>
+diff -ruN a/src/Gheychi.App/Localization/AppResources.resx b/src/Gheychi.App/Localization/AppResources.resx
+--- a/src/Gheychi.App/Localization/AppResources.resx	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Localization/AppResources.resx	2026-11-28 04:31:21.884659896 +0000
+@@ -1893,4 +1893,46 @@
+   <data name="Scan_RestoreAllBody" xml:space="preserve">
+     <value>They go back to the inbox, and later scans leave them out.</value>
+   </data>
++  <data name="Profile_Tag" xml:space="preserve">
++    <value>Tag</value>
++  </data>
++  <data name="Profile_TagTitle" xml:space="preserve">
++    <value>Tag for this number</value>
++  </data>
++  <data name="Profile_TagHint" xml:space="preserve">
++    <value>Tag (leave empty to remove)</value>
++  </data>
++  <data name="Settings_Tags" xml:space="preserve">
++    <value>Tags</value>
++  </data>
++  <data name="Settings_TagsNone" xml:space="preserve">
++    <value>No tags yet. Save them to a file to keep them safe</value>
++  </data>
++  <data name="Settings_TagsHint" xml:space="preserve">
++    <value>{0} saved. Back up or restore them</value>
++  </data>
++  <data name="Tags_Export" xml:space="preserve">
++    <value>Save tags to a file</value>
++  </data>
++  <data name="Tags_Import" xml:space="preserve">
++    <value>Restore tags from a file</value>
++  </data>
++  <data name="Tags_Exported" xml:space="preserve">
++    <value>{0} tags saved to the file</value>
++  </data>
++  <data name="Tags_Imported" xml:space="preserve">
++    <value>{0} tags restored</value>
++  </data>
++  <data name="Tags_NoneToExport" xml:space="preserve">
++    <value>There are no tags to save yet</value>
++  </data>
++  <data name="Tags_ImportEmpty" xml:space="preserve">
++    <value>No tags found in that file</value>
++  </data>
++  <data name="Tags_Failed" xml:space="preserve">
++    <value>Could not read or write that file</value>
++  </data>
++  <data name="Settings_CreditModifiedBy" xml:space="preserve">
++    <value>Modified by Mostafa Mandegari</value>
++  </data>
+ </root>
+diff -ruN a/src/Gheychi.App/Pages/MessagesPage.axaml.cs b/src/Gheychi.App/Pages/MessagesPage.axaml.cs
+--- a/src/Gheychi.App/Pages/MessagesPage.axaml.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Pages/MessagesPage.axaml.cs	2026-11-28 04:10:56.108285695 +0000
+@@ -204,6 +204,7 @@
+         profile.SearchRequested += OnProfileSearchRequested;
+         profile.ArchiveRequested += OnProfileArchiveRequested;
+         profile.MessageRequested += OnProfileMessageRequested;
++        profile.AliasChanged += OnProfileAliasChanged;
+         profile.SpamMenuRequested += (_, item) => SpamPopup.ShowMenu(item);
+         Overlays.Children.Add(profile);
+         return profile;
+@@ -754,7 +755,7 @@
+         if (thread is null)
+         {
+             var context = Platform.AppContext;
+-            var name = await Task.Run(() => ConversationReader.ReadContactName(context, address));
++            var name = await Task.Run(() => ConversationReader.ReadDisplayName(context, address));
+             thread = CreateNewThreadItem(threadId, new ComposeRecipient(address, name, null));
+         }
+ 
+@@ -1369,6 +1370,30 @@
+         ProfileOverlay.Reset();
+     }
+ 
++    // A name given to a number changes what the inbox, the chat header and the profile show for it.
++    private async void OnProfileAliasChanged(object? sender, long threadId)
++    {
++        try
++        {
++            ChatViewModel.EvictCache(threadId);
++            if (Vm is not { } vm)
++                return;
++
++            await vm.LoadThreadsAsync();
++            var fresh = vm.Threads.Concat(vm.ArchivedThreads).FirstOrDefault(t => t.ThreadId == threadId);
++            if (fresh is null)
++                return;
++
++            if (ChatOverlay.Vm.Thread.ThreadId == threadId)
++                ChatOverlay.Vm.Thread = fresh;
++            ProfileOverlay.UpdateThread(fresh);
++        }
++        catch (Exception ex)
++        {
++            System.Diagnostics.Debug.WriteLine($"Refreshing after a name change failed: {ex}");
++        }
++    }
++
+     private bool IsArchived(long threadId) => Vm?.ArchivedThreads.Any(t => t.ThreadId == threadId) == true;
+ 
+     private async void OnProfileTextRequested(object? sender, EventArgs e)
+diff -ruN a/src/Gheychi.App/Pages/SettingsPage.axaml b/src/Gheychi.App/Pages/SettingsPage.axaml
+--- a/src/Gheychi.App/Pages/SettingsPage.axaml	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Pages/SettingsPage.axaml	2026-11-28 04:31:11.495416983 +0000
+@@ -230,6 +230,20 @@
+                                 <ui:Icon Grid.Column="2" Classes="chevron" Data="{StaticResource Icon.ChevronRight}" />
+                             </Grid>
+                         </Border>
++                        <Border Classes="divider" />
++                        <Border Classes="row" Tapped="OnTagsTapped">
++                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
++                                <Border Classes="badge">
++                                    <ui:Icon Classes="badgeIcon" Data="{StaticResource Icon.Tag}"
++                                             Foreground="{theme:ThemeBrush Light=#393B3E, Dark=#DDDEDF}" />
++                                </Border>
++                                <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
++                                    <TextBlock Text="{loc:Translate Settings_Tags}" Classes="rowTitle" />
++                                    <TextBlock x:Name="TagsHint" Classes="rowSubtitle" />
++                                </StackPanel>
++                                <ui:Icon Grid.Column="2" Classes="chevron" Data="{StaticResource Icon.ChevronRight}" />
++                            </Grid>
++                        </Border>
+                         <StackPanel x:Name="SimsRow" IsVisible="False">
+                             <Border Classes="divider" />
+                             <Border Classes="row" Tapped="OnSimsTapped">
+@@ -349,6 +363,13 @@
+                                    VerticalAlignment="Center" />
+                     </StackPanel>
+                 </Border>
++
++                <TextBlock Margin="0,10,0,0"
++                           Text="{loc:Translate Settings_CreditModifiedBy}"
++                           FontSize="11"
++                           Foreground="#8A8F98"
++                           HorizontalAlignment="Center"
++                           TextAlignment="Center" />
+             </StackPanel>
+         </ScrollViewer>
+     </Grid>
+diff -ruN a/src/Gheychi.App/Pages/SettingsPage.axaml.cs b/src/Gheychi.App/Pages/SettingsPage.axaml.cs
+--- a/src/Gheychi.App/Pages/SettingsPage.axaml.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Pages/SettingsPage.axaml.cs	2026-11-28 04:31:21.883649011 +0000
+@@ -9,6 +9,8 @@
+ using Gheychi.App.Gestures;
+ using Gheychi.App.Localization;
+ using Gheychi.App.Platforms.Android;
++using Gheychi.App.Platforms.Android.Services;
++using Gheychi.App.Services;
+ using Gheychi.App.Ui;
+ using Gheychi.App.ViewModels;
+ using Gheychi.Core.Services;
+@@ -101,6 +103,7 @@
+         UpdateSpamSummary();
+         ShowAboutHint();
+         ShowBlockedHint();
++        ShowTagsHint();
+         if (!_modelShown)
+             _ = ShowModelVersionAsync();
+         _ = ShowModelUpdateAsync();
+@@ -266,6 +269,7 @@
+         UpdateSpamSummary();
+         ShowAboutHint();
+         ShowBlockedHint();
++        ShowTagsHint();
+         _ = ShowModelVersionAsync();
+         _ = ShowModelUpdateAsync();
+     }
+@@ -433,6 +437,52 @@
+         }
+     }
+ 
++    private void ShowTagsHint()
++    {
++        var loc = LocalizationManager.Instance;
++        var count = NumberAliases.Count;
++        TagsHint.Text = count == 0
++            ? loc["Settings_TagsNone"]
++            : string.Format(loc["Settings_TagsHint"], SettingsUi.Number(count));
++    }
++
++    private async void OnTagsTapped(object? sender, TappedEventArgs e)
++    {
++        try
++        {
++            var loc = LocalizationManager.Instance;
++            var export = loc["Tags_Export"];
++            var import = loc["Tags_Import"];
++            var choice = await Dialogs.ActionSheetAsync(loc["Settings_Tags"], loc["Chat_Cancel"], null, export, import);
++            if (choice == export)
++                TagBackup.Export(r => OnTagBackupDone(r, exported: true));
++            else if (choice == import)
++                TagBackup.Import(r => OnTagBackupDone(r, exported: false));
++        }
++        catch (Exception ex)
++        {
++            System.Diagnostics.Debug.WriteLine($"Opening the tags backup failed: {ex}");
++        }
++    }
++
++    private void OnTagBackupDone(TagBackupResult result, bool exported)
++    {
++        var loc = LocalizationManager.Instance;
++        ShowTagsHint();
++        switch (result.Outcome)
++        {
++            case TagBackupOutcome.Done when result.Count > 0:
++                Toast.Show(string.Format(loc[exported ? "Tags_Exported" : "Tags_Imported"], SettingsUi.Number(result.Count)));
++                break;
++            case TagBackupOutcome.Empty:
++                Toast.Show(loc[exported ? "Tags_NoneToExport" : "Tags_ImportEmpty"]);
++                break;
++            case TagBackupOutcome.Failed:
++                Toast.Show(loc["Tags_Failed"]);
++                break;
++        }
++    }
++
+     private void ShowBlockedHint()
+     {
+         var loc = LocalizationManager.Instance;
+diff -ruN a/src/Gheychi.App/Platforms/Android/MainActivity.cs b/src/Gheychi.App/Platforms/Android/MainActivity.cs
+--- a/src/Gheychi.App/Platforms/Android/MainActivity.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Platforms/Android/MainActivity.cs	2026-11-28 04:31:11.480455929 +0000
+@@ -37,6 +37,8 @@
+ {
+     public const int VoiceSearchRequestCode = 7301;
+     public const int DefaultSmsRequestCode = 7302;
++    public const int TagsExportRequestCode = 7303;
++    public const int TagsImportRequestCode = 7304;
+ 
+     /// <summary>Raised whenever the app comes back to the front, e.g. from a system prompt such as the default-SMS-app dialog.</summary>
+     public static event Action? Resumed;
+@@ -44,6 +46,12 @@
+     /// <summary>Raised with the recognised text, or null when the user cancelled / nothing was heard.</summary>
+     public static event Action<string?>? VoiceSearchCompleted;
+ 
++    /// <summary>Raised with the file the user chose to save the tags to, or null when they backed out.</summary>
++    public static event Action<global::Android.Net.Uri?>? TagsExportPicked;
++
++    /// <summary>Raised with the file the user chose to restore the tags from, or null when they backed out.</summary>
++    public static event Action<global::Android.Net.Uri?>? TagsImportPicked;
++
+     protected override void OnCreate(Bundle? savedInstanceState)
+     {
+         // The first view is built during base.OnCreate, and has to know a notified chat is coming.
+@@ -202,6 +210,18 @@
+     {
+         base.OnActivityResult(requestCode, resultCode, data);
+ 
++        if (requestCode == TagsExportRequestCode)
++        {
++            TagsExportPicked?.Invoke(resultCode == Result.Ok ? data?.Data : null);
++            return;
++        }
++
++        if (requestCode == TagsImportRequestCode)
++        {
++            TagsImportPicked?.Invoke(resultCode == Result.Ok ? data?.Data : null);
++            return;
++        }
++
+         if (requestCode != VoiceSearchRequestCode)
+             return;
+ 
+diff -ruN a/src/Gheychi.App/Platforms/Android/Notifications/ConversationReader.cs b/src/Gheychi.App/Platforms/Android/Notifications/ConversationReader.cs
+--- a/src/Gheychi.App/Platforms/Android/Notifications/ConversationReader.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Platforms/Android/Notifications/ConversationReader.cs	2026-11-28 04:10:26.778680182 +0000
+@@ -80,6 +80,10 @@
+         return result;
+     }
+ 
++    /// <summary>What to call the number: its address-book name, else the alias the user gave it in this app, else null.</summary>
++    public static string? ReadDisplayName(Context context, string address) =>
++        ReadContactName(context, address) ?? global::Gheychi.App.Services.NumberAliases.Get(address);
++
+     /// <summary>Address-book name for the number, or null. Alphanumeric senders are never contacts, so they cost no query.</summary>
+     public static string? ReadContactName(Context context, string address)
+     {
+diff -ruN a/src/Gheychi.App/Platforms/Android/Notifications/DeliveryNotifier.cs b/src/Gheychi.App/Platforms/Android/Notifications/DeliveryNotifier.cs
+--- a/src/Gheychi.App/Platforms/Android/Notifications/DeliveryNotifier.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Platforms/Android/Notifications/DeliveryNotifier.cs	2026-11-28 04:10:26.778962442 +0000
+@@ -29,7 +29,7 @@
+ 
+             NotificationChannels.EnsureDelivery(context);
+             var loc = LocalizationManager.Instance;
+-            var name = ConversationReader.ReadContactName(context, message.Address)
++            var name = ConversationReader.ReadDisplayName(context, message.Address)
+                        ?? (PhoneNumberNormalizer.IsAlphanumeric(message.Address) ? message.Address : PhoneNumberNormalizer.FormatDisplay(message.Address));
+             var shownName = LtrNumbers.Wrap(name);
+             var title = string.Format(loc[delivered ? "Notification_DeliveredTo" : "Notification_NotDeliveredTo"], shownName);
+diff -ruN a/src/Gheychi.App/Platforms/Android/Notifications/MessageNotifier.cs b/src/Gheychi.App/Platforms/Android/Notifications/MessageNotifier.cs
+--- a/src/Gheychi.App/Platforms/Android/Notifications/MessageNotifier.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Platforms/Android/Notifications/MessageNotifier.cs	2026-11-28 04:10:26.778816340 +0000
+@@ -100,7 +100,7 @@
+ 
+         NotificationChannels.Ensure(context);
+ 
+-        var name = ConversationReader.ReadContactName(context, address)
++        var name = ConversationReader.ReadDisplayName(context, address)
+                    ?? (PhoneNumberNormalizer.IsAlphanumeric(address) ? address : PhoneNumberNormalizer.FormatDisplay(address));
+         // Drawn by the system in the phone's direction; the plain name still goes into the open intent below.
+         var shownName = LtrNumbers.Wrap(name);
+diff -ruN a/src/Gheychi.App/Platforms/Android/Services/AndroidSmsService.cs b/src/Gheychi.App/Platforms/Android/Services/AndroidSmsService.cs
+--- a/src/Gheychi.App/Platforms/Android/Services/AndroidSmsService.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Platforms/Android/Services/AndroidSmsService.cs	2026-11-28 04:10:26.778447725 +0000
+@@ -504,7 +504,8 @@
+             foreach (var (threadId, thread) in candidates)
+             {
+                 // An alphanumeric sender carries its own id as ContactName, which does not make it a saved contact.
+-                var isKnown = !PhoneNumberNormalizer.IsAlphanumeric(thread.Address) && !string.IsNullOrWhiteSpace(thread.ContactName);
++                var isKnown = !PhoneNumberNormalizer.IsAlphanumeric(thread.Address) && !string.IsNullOrWhiteSpace(thread.ContactName) &&
++                              !string.Equals(thread.ContactName, global::Gheychi.App.Services.NumberAliases.Get(thread.Address), StringComparison.Ordinal);
+                 if (kind == SearchFilterKind.Known && !isKnown)
+                     continue;
+                 if (kind == SearchFilterKind.Unknown && isKnown)
+@@ -1407,7 +1408,7 @@
+             if (smsUri == null)
+                 return [];
+ 
+-            var contacts = LoadContacts(context);
++            var contacts = LoadContacts(context, includeAliases: false);
+             var list = new List<ReceivedSms>();
+             using var cursor = context.ContentResolver?.Query(
+                 smsUri,
+@@ -2373,7 +2374,28 @@
+     private static Dictionary<string, string>? _cachedContactMap;
+     private static long _lastContactsLoadTick;
+ 
+-    private static Dictionary<string, string> LoadContacts(Context context)
++    /// <summary>
++    /// Names by number: the address book, plus the names the user gave to other numbers inside this app.
++    /// The address book wins when a number is in both. Pass <paramref name="includeAliases"/> = false where only
++    /// real saved contacts count (the spam checks).
++    /// </summary>
++    private static Dictionary<string, string> LoadContacts(Context context, bool includeAliases = true)
++    {
++        var book = LoadAddressBook(context);
++        if (!includeAliases)
++            return book;
++
++        var aliases = global::Gheychi.App.Services.NumberAliases.All();
++        if (aliases.Count == 0)
++            return book;
++
++        var merged = new Dictionary<string, string>(book, StringComparer.OrdinalIgnoreCase);
++        foreach (var (key, name) in aliases)
++            merged.TryAdd(key, name);
++        return merged;
++    }
++
++    private static Dictionary<string, string> LoadAddressBook(Context context)
+     {
+         lock (ContactsLock)
+         {
+diff -ruN a/src/Gheychi.App/Platforms/Android/Services/TagBackup.cs b/src/Gheychi.App/Platforms/Android/Services/TagBackup.cs
+--- a/src/Gheychi.App/Platforms/Android/Services/TagBackup.cs	1970-01-01 00:00:00.000000000 +0000
++++ b/src/Gheychi.App/Platforms/Android/Services/TagBackup.cs	2026-11-28 04:31:11.482706808 +0000
+@@ -0,0 +1,169 @@
++using System.Text;
++using Android.Content;
++using Gheychi.App.Services;
++using Gheychi.Core.Services;
++using AndroidUri = global::Android.Net.Uri;
++
++namespace Gheychi.App.Platforms.Android.Services;
++
++internal enum TagBackupOutcome
++{
++    Cancelled,
++    Done,
++    Empty,
++    Failed
++}
++
++internal readonly record struct TagBackupResult(TagBackupOutcome Outcome, int Count);
++
++/// <summary>
++/// Saves the tags to a text file the user picks (Downloads, Drive, anywhere) and restores them from one, so they
++/// survive an uninstall. The system file picker does the choosing, so no storage permission is needed.
++/// </summary>
++internal static class TagBackup
++{
++    private const int MaxFileChars = 2_000_000;
++
++    /// <summary>Asks where to save the file, then writes it. <paramref name="done"/> runs on the main thread.</summary>
++    public static void Export(Action<TagBackupResult> done)
++    {
++        if (NumberAliases.Count == 0)
++        {
++            done(new TagBackupResult(TagBackupOutcome.Empty, 0));
++            return;
++        }
++
++        void OnPicked(AndroidUri? uri)
++        {
++            MainActivity.TagsExportPicked -= OnPicked;
++            if (uri is null)
++            {
++                done(new TagBackupResult(TagBackupOutcome.Cancelled, 0));
++                return;
++            }
++
++            _ = Task.Run(() =>
++            {
++                var result = Write(uri);
++                MainThread.BeginInvokeOnMainThread(() => done(result));
++            });
++        }
++
++        try
++        {
++            var activity = Platform.CurrentActivity;
++            if (activity is null)
++            {
++                done(new TagBackupResult(TagBackupOutcome.Failed, 0));
++                return;
++            }
++
++            var intent = new Intent(Intent.ActionCreateDocument);
++            intent.AddCategory(Intent.CategoryOpenable);
++            intent.SetType("text/plain");
++            intent.PutExtra(Intent.ExtraTitle, NumberAliasFile.FileName);
++
++            MainActivity.TagsExportPicked += OnPicked;
++            activity.StartActivityForResult(intent, MainActivity.TagsExportRequestCode);
++        }
++        catch (Exception ex)
++        {
++            MainActivity.TagsExportPicked -= OnPicked;
++            System.Diagnostics.Debug.WriteLine($"Opening the file picker to save the tags failed: {ex}");
++            done(new TagBackupResult(TagBackupOutcome.Failed, 0));
++        }
++    }
++
++    /// <summary>Asks which file to restore from, then merges its tags in. <paramref name="done"/> runs on the main thread.</summary>
++    public static void Import(Action<TagBackupResult> done)
++    {
++        void OnPicked(AndroidUri? uri)
++        {
++            MainActivity.TagsImportPicked -= OnPicked;
++            if (uri is null)
++            {
++                done(new TagBackupResult(TagBackupOutcome.Cancelled, 0));
++                return;
++            }
++
++            _ = Task.Run(() =>
++            {
++                var result = Read(uri);
++                MainThread.BeginInvokeOnMainThread(() => done(result));
++            });
++        }
++
++        try
++        {
++            var activity = Platform.CurrentActivity;
++            if (activity is null)
++            {
++                done(new TagBackupResult(TagBackupOutcome.Failed, 0));
++                return;
++            }
++
++            var intent = new Intent(Intent.ActionOpenDocument);
++            intent.AddCategory(Intent.CategoryOpenable);
++            intent.SetType("*/*");
++
++            MainActivity.TagsImportPicked += OnPicked;
++            activity.StartActivityForResult(intent, MainActivity.TagsImportRequestCode);
++        }
++        catch (Exception ex)
++        {
++            MainActivity.TagsImportPicked -= OnPicked;
++            System.Diagnostics.Debug.WriteLine($"Opening the file picker to restore the tags failed: {ex}");
++            done(new TagBackupResult(TagBackupOutcome.Failed, 0));
++        }
++    }
++
++    private static TagBackupResult Write(AndroidUri uri)
++    {
++        try
++        {
++            var all = NumberAliases.All();
++            var bytes = new UTF8Encoding(false).GetBytes(NumberAliasFile.Write(all));
++
++            // "wt" truncates: saving over an older, longer file must not leave its tail behind.
++            using var output = Platform.AppContext.ContentResolver?.OpenOutputStream(uri, "wt");
++            if (output is null)
++                return new TagBackupResult(TagBackupOutcome.Failed, 0);
++
++            output.Write(bytes, 0, bytes.Length);
++            output.Flush();
++            return new TagBackupResult(TagBackupOutcome.Done, all.Count);
++        }
++        catch (Exception ex)
++        {
++            System.Diagnostics.Debug.WriteLine($"Saving the tags failed: {ex}");
++            return new TagBackupResult(TagBackupOutcome.Failed, 0);
++        }
++    }
++
++    private static TagBackupResult Read(AndroidUri uri)
++    {
++        try
++        {
++            using var input = Platform.AppContext.ContentResolver?.OpenInputStream(uri);
++            if (input is null)
++                return new TagBackupResult(TagBackupOutcome.Failed, 0);
++
++            using var reader = new StreamReader(input, Encoding.UTF8);
++            var buffer = new char[MaxFileChars + 1];
++            var read = reader.ReadBlock(buffer, 0, buffer.Length);
++            if (read > MaxFileChars)
++                return new TagBackupResult(TagBackupOutcome.Failed, 0);
++
++            var tags = NumberAliasFile.Parse(new string(buffer, 0, read));
++            if (tags.Count == 0)
++                return new TagBackupResult(TagBackupOutcome.Empty, 0);
++
++            return new TagBackupResult(TagBackupOutcome.Done, NumberAliases.Merge(tags));
++        }
++        catch (Exception ex)
++        {
++            System.Diagnostics.Debug.WriteLine($"Restoring the tags failed: {ex}");
++            return new TagBackupResult(TagBackupOutcome.Failed, 0);
++        }
++    }
++}
+diff -ruN a/src/Gheychi.App/Services/NumberAliases.cs b/src/Gheychi.App/Services/NumberAliases.cs
+--- a/src/Gheychi.App/Services/NumberAliases.cs	1970-01-01 00:00:00.000000000 +0000
++++ b/src/Gheychi.App/Services/NumberAliases.cs	2026-11-28 04:31:11.480243520 +0000
+@@ -0,0 +1,153 @@
++using Gheychi.Core.Services;
++
++namespace Gheychi.App.Services;
++
++/// <summary>
++/// Names the user gave to numbers inside this app. They never touch the phone's address book: a number with an
++/// alias is shown by that name in the inbox, the chat, the profile and the notifications, while the address book
++/// (and so the "saved contact" logic, e.g. for spam) stays exactly as it was.
++/// </summary>
++public static class NumberAliases
++{
++    public const int MaxNameLength = 40;
++
++    private const string StoreKey = "number_aliases_v1";
++    private const char EntrySeparator = '\n';
++    private const char FieldSeparator = '\t';
++
++    private static readonly object Gate = new();
++    private static Dictionary<string, string>? _cache;
++
++    /// <summary>The alias of <paramref name="address"/>, or null when it has none.</summary>
++    public static string? Get(string? address)
++    {
++        if (string.IsNullOrWhiteSpace(address))
++            return null;
++
++        var key = PhoneNumberNormalizer.ToLookupKey(address);
++        if (key.Length == 0)
++            return null;
++
++        lock (Gate)
++            return Load().TryGetValue(key, out var name) ? name : null;
++    }
++
++    public static int Count
++    {
++        get
++        {
++            lock (Gate)
++                return Load().Count;
++        }
++    }
++
++    /// <summary>Adds the given tags (number key, tag) in one write; a number that has one already takes the new tag. Returns how many were taken.</summary>
++    public static int Merge(IEnumerable<KeyValuePair<string, string>> tags)
++    {
++        var taken = 0;
++        lock (Gate)
++        {
++            var map = Load();
++            foreach (var (number, tag) in tags)
++            {
++                var key = Clean(PhoneNumberNormalizer.ToLookupKey(number), int.MaxValue);
++                var name = Clean(tag, MaxNameLength);
++                if (key.Length == 0 || name.Length == 0)
++                    continue;
++
++                map[key] = name;
++                taken++;
++            }
++
++            if (taken > 0)
++                Save(map);
++        }
++
++        return taken;
++    }
++
++    /// <summary>Every alias, by the number's lookup key (the same key the address-book map uses).</summary>
++    public static IReadOnlyDictionary<string, string> All()
++    {
++        lock (Gate)
++            return new Dictionary<string, string>(Load(), StringComparer.OrdinalIgnoreCase);
++    }
++
++    /// <summary>Gives <paramref name="address"/> the alias <paramref name="name"/>; a blank name removes it.</summary>
++    public static void Set(string address, string? name)
++    {
++        var key = Clean(PhoneNumberNormalizer.ToLookupKey(address), int.MaxValue);
++        if (key.Length == 0)
++            return;
++
++        var cleaned = Clean(name, MaxNameLength);
++        lock (Gate)
++        {
++            var map = Load();
++            if (cleaned.Length == 0)
++            {
++                if (!map.Remove(key))
++                    return;
++            }
++            else
++            {
++                map[key] = cleaned;
++            }
++
++            Save(map);
++        }
++    }
++
++    public static void Remove(string address) => Set(address, null);
++
++    private static string Clean(string? text, int maxLength)
++    {
++        if (string.IsNullOrWhiteSpace(text))
++            return string.Empty;
++
++        var flat = text.Replace(FieldSeparator, ' ').Replace('\r', ' ').Replace(EntrySeparator, ' ').Trim();
++        return flat.Length > maxLength ? flat[..maxLength].TrimEnd() : flat;
++    }
++
++    private static Dictionary<string, string> Load()
++    {
++        if (_cache is not null)
++            return _cache;
++
++        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
++        try
++        {
++            var raw = Preferences.Default.Get<string>(StoreKey, string.Empty);
++            foreach (var line in raw.Split(EntrySeparator, StringSplitOptions.RemoveEmptyEntries))
++            {
++                var split = line.IndexOf(FieldSeparator);
++                if (split <= 0 || split == line.Length - 1)
++                    continue;
++
++                map[line[..split]] = line[(split + 1)..];
++            }
++        }
++        catch (Exception ex)
++        {
++            System.Diagnostics.Debug.WriteLine($"Reading the number aliases failed: {ex}");
++        }
++
++        _cache = map;
++        return map;
++    }
++
++    private static void Save(Dictionary<string, string> map)
++    {
++        try
++        {
++            if (map.Count == 0)
++                Preferences.Default.Remove(StoreKey);
++            else
++                Preferences.Default.Set(StoreKey, string.Join(EntrySeparator, map.Select(p => p.Key + FieldSeparator + p.Value)));
++        }
++        catch (Exception ex)
++        {
++            System.Diagnostics.Debug.WriteLine($"Saving the number aliases failed: {ex}");
++        }
++    }
++}
+diff -ruN a/src/Gheychi.App/Styles/Icons.axaml b/src/Gheychi.App/Styles/Icons.axaml
+--- a/src/Gheychi.App/Styles/Icons.axaml	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Styles/Icons.axaml	2026-11-28 04:20:58.419992150 +0000
+@@ -45,6 +45,7 @@
+     <StreamGeometry x:Key="Icon.Snooze">F0 M12 3 Q8.27 3 5.64 5.64 Q3 8.27 3 12 Q3 15.73 5.64 18.36 Q8.27 21 12 21 Q15.73 21 18.36 18.36 Q21 15.73 21 12 C21 11.54 20.96 11.08 20.9 10.64 Q20.14 11.71 18.97 12.3 Q17.81 12.9 16.5 12.9 Q14.74 12.9 13.32 11.86 Q11.89 10.82 11.35 9.15 Q10.82 7.47 11.37 5.8 Q11.93 4.12 13.36 3.1 C12.92 3.04 12.46 3 12 3 Z</StreamGeometry>
+     <StreamGeometry x:Key="Icon.SpamHidden">F0 M3.3 3.3 L2 4.6 L5.14 7.74 C2.98 9.7 2 12 2 12 C2 12 5 19 12 19 C13.9 19 15.5 18.48 16.83 17.73 L22.7 23.6 L24 22.3 L18.11 16.89 C20.79 14.83 22 12 22 12 C22 12 19 5 12 5 C9.91 5 8.18 5.62 6.78 6.49 L3.3 3.3 Z M16.5 12 Q16.5 12.71 16.28 13.38 Q16.06 14.06 15.65 14.63 L14.16 13.26 Q14.33 12.98 14.41 12.66 Q14.5 12.33 14.5 12 Q14.5 10.96 13.77 10.23 Q13.04 9.5 12 9.5 Q11.61 9.5 11.24 9.62 Q10.87 9.74 10.56 9.96 L9.06 8.59 Q9.68 8.06 10.43 7.78 Q11.19 7.5 12 7.5 Q13.86 7.5 15.18 8.82 Q16.5 10.14 16.5 12 Z</StreamGeometry>
+     <StreamGeometry x:Key="Icon.SpamRow">F0 M19.4 3 L21 4.6 L20.48 5.12 Q20.72 5.25 20.86 5.49 Q21 5.73 21 6 L21 18 Q21 18.41 20.71 18.71 Q20.41 19 20 19 L4 19 Q3.59 19 3.29 18.71 Q3 18.41 3 18 L3 6 Q3 5.59 3.29 5.29 Q3.59 5 4 5 L17.4 5 L19.4 3 Z M4 7.2 L10.74 11.66 L5.8 16.6 L6.2 17 L4 17 L4 7.2 Z M15.26 10.34 L8.6 17 L20 17 L20 7.2 L15.26 10.34 Z</StreamGeometry>
++    <StreamGeometry x:Key="Icon.Tag">F0 M21.41 11.41 L12.58 2.58 C12.21 2.21 11.7 2 11.17 2 L4 2 C2.9 2 2 2.9 2 4 L2 11.17 C2 11.7 2.21 12.21 2.59 12.58 L11.42 21.41 C12.2 22.19 13.47 22.19 14.25 21.41 L21.42 14.24 C22.2 13.46 22.2 12.2 21.41 11.41 Z M6.5 8 C5.67 8 5 7.33 5 6.5 C5 5.67 5.67 5 6.5 5 C7.33 5 8 5.67 8 6.5 C8 7.33 7.33 8 6.5 8 Z</StreamGeometry>
+     <StreamGeometry x:Key="Icon.Pin">F0 M8 2 L16 2 L16 4 L15 4 L15 9 L18 12 L18 14 L13 14 L13 21 L12 22 L11 21 L11 14 L6 14 L6 12 L9 9 L9 4 L8 4 Z</StreamGeometry>
+     <StreamGeometry x:Key="Icon.Star">F0 M12.9 1.56 L15.75 7.35 L22.14 8.28 Q22.55 8.34 22.8 8.67 Q23.05 9 22.99 9.41 Q22.97 9.58 22.89 9.72 Q22.82 9.87 22.7 9.99 L18.07 14.49 L19.17 20.85 Q19.24 21.26 19 21.6 Q18.76 21.94 18.35 22.01 Q18.19 22.03 18.02 22.01 Q17.86 21.98 17.71 21.91 L12 18.9 L6.29 21.91 Q6.11 22 5.91 22.02 Q5.71 22.03 5.52 21.97 Q5.33 21.92 5.18 21.79 Q5.03 21.66 4.93 21.49 Q4.86 21.34 4.83 21.18 Q4.81 21.01 4.83 20.85 L5.93 14.49 L1.3 9.99 Q1.01 9.7 1 9.28 Q0.99 8.87 1.28 8.57 Q1.4 8.45 1.55 8.38 Q1.69 8.3 1.86 8.28 L8.25 7.35 L11.1 1.56 Q11.29 1.19 11.68 1.05 Q12.07 0.92 12.44 1.1 Q12.59 1.18 12.71 1.29 Q12.82 1.41 12.9 1.56 Z M9.81 8.7 L12 4.26 L14.19 8.7 Q14.3 8.92 14.5 9.07 Q14.7 9.21 14.95 9.25 L19.85 9.97 L16.3 13.42 Q16.13 13.6 16.05 13.83 Q15.97 14.07 16.01 14.31 L16.85 19.19 L12.47 16.88 Q12.25 16.77 12 16.77 Q11.75 16.77 11.53 16.88 L7.15 19.19 L7.99 14.31 Q8.03 14.07 7.95 13.83 Q7.87 13.6 7.7 13.42 L4.15 9.97 L9.05 9.25 Q9.3 9.21 9.5 9.07 Q9.7 8.92 9.81 8.7 Z</StreamGeometry>
+     <StreamGeometry x:Key="Icon.StarFill">F0 M15.42 7.8 L12.45 1.78 Q12.41 1.7 12.35 1.65 Q12.3 1.59 12.22 1.55 Q12.04 1.46 11.84 1.53 Q11.64 1.59 11.55 1.78 L8.58 7.8 L1.93 8.78 Q1.85 8.79 1.77 8.82 Q1.7 8.86 1.64 8.92 Q1.5 9.07 1.5 9.28 Q1.5 9.48 1.65 9.63 L6.46 14.31 L5.33 20.94 Q5.31 21.02 5.33 21.1 Q5.34 21.18 5.38 21.25 Q5.47 21.44 5.67 21.5 Q5.87 21.56 6.05 21.46 L12 18.33 L17.95 21.46 Q18.02 21.5 18.1 21.51 Q18.18 21.53 18.26 21.51 Q18.36 21.5 18.45 21.44 Q18.53 21.39 18.59 21.31 Q18.65 21.23 18.67 21.13 Q18.69 21.03 18.67 20.94 L17.54 14.31 L22.35 9.63 Q22.41 9.57 22.45 9.5 Q22.48 9.42 22.49 9.34 Q22.52 9.14 22.4 8.97 Q22.28 8.81 22.07 8.78 L15.42 7.8 Z</StreamGeometry>
+diff -ruN a/src/Gheychi.App/ViewModels/MessagesViewModel.cs b/src/Gheychi.App/ViewModels/MessagesViewModel.cs
+--- a/src/Gheychi.App/ViewModels/MessagesViewModel.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/ViewModels/MessagesViewModel.cs	2026-11-28 04:10:32.334525366 +0000
+@@ -769,7 +769,8 @@
+                 HasFailed = t.HasFailed,
+                 // The thread reader fills ContactName with the sender id itself for alphanumeric senders, so the
+                 // name alone does not make a contact: only a phone number with a saved name does.
+-                IsContact = !isSender && !string.IsNullOrWhiteSpace(t.ContactName),
++                IsContact = !isSender && !string.IsNullOrWhiteSpace(t.ContactName) &&
++                            !string.Equals(t.ContactName, NumberAliases.Get(t.Address), StringComparison.Ordinal),
+                 IsSender = isSender,
+                 HasCode = findCodes && OtpDetector.Find(t.Snippet) is not null
+             });
+diff -ruN a/src/Gheychi.Core/Services/NumberAliasFile.cs b/src/Gheychi.Core/Services/NumberAliasFile.cs
+--- a/src/Gheychi.Core/Services/NumberAliasFile.cs	1970-01-01 00:00:00.000000000 +0000
++++ b/src/Gheychi.Core/Services/NumberAliasFile.cs	2026-11-28 04:31:11.430549310 +0000
+@@ -0,0 +1,51 @@
++using System.Text;
++
++namespace Gheychi.Core.Services;
++
++/// <summary>
++/// The text file the user's tags are exported to and restored from: one tag per line, the number, a tab, the tag.
++/// Lines starting with "#" and blank lines are ignored, so the file can be edited by hand.
++/// </summary>
++public static class NumberAliasFile
++{
++    public const string FileName = "gheychi-tags.txt";
++
++    private const string Header = "# Gheychi tags. One per line: number, a tab, then the tag.";
++
++    public static string Write(IEnumerable<KeyValuePair<string, string>> tags)
++    {
++        var text = new StringBuilder();
++        text.Append(Header).Append('\n');
++        foreach (var (number, tag) in tags.OrderBy(t => t.Key, StringComparer.Ordinal))
++            text.Append(number).Append('\t').Append(tag).Append('\n');
++        return text.ToString();
++    }
++
++    /// <summary>The tags in the file by number lookup key; lines that are not a number and a tag are skipped.</summary>
++    public static IReadOnlyList<KeyValuePair<string, string>> Parse(string? text)
++    {
++        if (string.IsNullOrWhiteSpace(text))
++            return [];
++
++        var tags = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
++        foreach (var raw in text.TrimStart('\uFEFF').Split('\n'))
++        {
++            var line = raw.TrimEnd('\r');
++            if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith('#'))
++                continue;
++
++            var tab = line.IndexOf('\t');
++            if (tab <= 0)
++                continue;
++
++            var key = PhoneNumberNormalizer.ToLookupKey(line[..tab]);
++            var tag = line[(tab + 1)..].Trim();
++            if (key.Length == 0 || tag.Length == 0)
++                continue;
++
++            tags[key] = tag;
++        }
++
++        return tags.ToList();
++    }
++}
+diff -ruN a/tests/Gheychi.Core.Tests/NumberAliasFileTests.cs b/tests/Gheychi.Core.Tests/NumberAliasFileTests.cs
+--- a/tests/Gheychi.Core.Tests/NumberAliasFileTests.cs	1970-01-01 00:00:00.000000000 +0000
++++ b/tests/Gheychi.Core.Tests/NumberAliasFileTests.cs	2026-11-28 04:31:11.436085047 +0000
+@@ -0,0 +1,48 @@
++using Gheychi.Core.Services;
++using Xunit;
++
++namespace Gheychi.Core.Tests;
++
++public class NumberAliasFileTests
++{
++    [Fact]
++    public void WrittenTags_ComeBackUnchanged()
++    {
++        var tags = new Dictionary<string, string>
++        {
++            ["9120000001"] = "Ali (delivery)",
++            ["9350000002"] = "علی رضایی",
++            ["MYBANK"] = "Bank"
++        };
++
++        var back = NumberAliasFile.Parse(NumberAliasFile.Write(tags));
++
++        Assert.Equal(tags.OrderBy(t => t.Key), back.OrderBy(t => t.Key));
++    }
++
++    [Fact]
++    public void Parse_NormalisesNumbersAndSkipsNoise()
++    {
++        const string text = "\uFEFF# comment\r\n\r\n+98 912 000 0001\t Sara \r\nno tab here\r\n09350000002\t\r\n\t nobody\r\n09350000003\tKian\r\n";
++
++        var tags = NumberAliasFile.Parse(text);
++
++        Assert.Equal(
++            [new KeyValuePair<string, string>("9120000001", "Sara"), new KeyValuePair<string, string>("9350000003", "Kian")],
++            tags.OrderBy(t => t.Key));
++    }
++
++    [Fact]
++    public void Parse_LastLineWinsForTheSameNumber()
++    {
++        var tags = NumberAliasFile.Parse("09120000001\tOld\n+989120000001\tNew\n");
++
++        Assert.Equal([new KeyValuePair<string, string>("9120000001", "New")], tags);
++    }
++
++    [Theory]
++    [InlineData(null)]
++    [InlineData("")]
++    [InlineData("   \n  ")]
++    public void Parse_EmptyInput_GivesNothing(string? text) => Assert.Empty(NumberAliasFile.Parse(text));
++}
