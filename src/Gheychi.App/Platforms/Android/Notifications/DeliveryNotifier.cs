@@ -29,7 +29,7 @@ internal static class DeliveryNotifier
 
             NotificationChannels.EnsureDelivery(context);
             var loc = LocalizationManager.Instance;
-            var name = ConversationReader.ReadContactName(context, message.Address)
+            var name = ConversationReader.ReadDisplayName(context, message.Address)
                        ?? (PhoneNumberNormalizer.IsAlphanumeric(message.Address) ? message.Address : PhoneNumberNormalizer.FormatDisplay(message.Address));
             var shownName = LtrNumbers.Wrap(name);
             var title = string.Format(loc[delivered ? "Notification_DeliveredTo" : "Notification_NotDeliveredTo"], shownName);

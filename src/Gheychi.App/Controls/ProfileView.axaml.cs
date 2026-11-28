@@ -91,6 +91,9 @@ public partial class ProfileView : UserControl
     /// <summary>A starred message was tapped; the host goes back to the chat and scrolls to it.</summary>
     public event EventHandler<StarredMessageItem>? MessageRequested;
 
+    /// <summary>The user gave the number a name of its own (or removed it); carries the thread id. The host refreshes the lists.</summary>
+    public event EventHandler<long>? AliasChanged;
+
     /// <summary>Shows <paramref name="thread"/>; call before the page slides in.</summary>
     public void Bind(ThreadItem thread, bool isArchived)
     {
@@ -109,6 +112,7 @@ public partial class ProfileView : UserControl
         BindIdentity();
         ApplyActions();
         BindNumber();
+        BindAlias();
         BindArchive();
         BindBlocked();
         UpdateSnooze();
@@ -130,6 +134,19 @@ public partial class ProfileView : UserControl
         // Back from the system's notification settings the "Custom" tag may have changed.
         MainActivity.Resumed -= OnAppResumed;
         MainActivity.Resumed += OnAppResumed;
+    }
+
+    /// <summary>Swaps in the rebuilt thread after its name changed, without reopening the page.</summary>
+    public void UpdateThread(ThreadItem thread)
+    {
+        if (thread.ThreadId != _thread.ThreadId)
+            return;
+
+        _thread = thread;
+        BindIdentity();
+        BindNumber();
+        BindAlias();
+        UpdateSpam();
     }
 
     /// <summary>Opens a list of the page at once, as if its row had been tapped; the back arrow then leaves the profile.</summary>
@@ -241,7 +258,47 @@ public partial class ProfileView : UserControl
         var loc = LocalizationManager.Instance;
         NumberLabel.Text = _thread.Phone;
         NumberKindLabel.Text = _actions.Call ? loc["Profile_NumberMobile"] : loc["Profile_NumberSender"];
-        NumberCallButton.IsVisible = _actions.Call;
+    }
+
+    // ---- Tag (a name kept inside the app, never written to the address book) ---------------------------
+
+    // Only a real phone number that is not in the address book can take one: a saved contact keeps its own name.
+    private bool CanSetAlias =>
+        _actions.Call && (HasAliasName || string.Equals(_thread.Name, _thread.Phone, StringComparison.Ordinal));
+
+    // The tag button sits by the number; there is nothing to tag on a saved contact or a sender name.
+    private void BindAlias() => NumberTagButton.IsVisible = CanSetAlias;
+
+    private async void OnTagTapped(object? sender, TappedEventArgs e)
+    {
+        // The button sits inside the number row, whose tap copies the number.
+        e.Handled = true;
+        try
+        {
+            if (!CanSetAlias)
+                return;
+
+            var loc = LocalizationManager.Instance;
+            var address = _sendAddress;
+            var threadId = _thread.ThreadId;
+            var current = HasAliasName ? _thread.Name : string.Empty;
+
+            // Blank is allowed here: saving an empty name removes the alias.
+            var typed = await Sheet.PromptAsync(
+                loc["Profile_TagTitle"], null, current, loc["Profile_TagHint"],
+                loc["Folder_Save"], loc["Chat_Cancel"], NumberAliases.MaxNameLength, required: false);
+            if (typed is null || address != _sendAddress)
+                return;
+
+            NumberAliases.Set(address, typed);
+
+            // The thread list is rebuilt by the host, which then calls UpdateThread with the new name.
+            AliasChanged?.Invoke(this, threadId);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Naming the number failed: {ex}");
+        }
     }
 
     // ---- SIM -----------------------------------------------------------------------------------
@@ -491,7 +548,11 @@ public partial class ProfileView : UserControl
 
     // The profile shows a contact by name; a number or sender id is shown as itself.
     private bool IsContact =>
-        _thread != ThreadItem.Empty && !string.Equals(_thread.Name, _thread.Phone, StringComparison.Ordinal);
+        _thread != ThreadItem.Empty && !string.Equals(_thread.Name, _thread.Phone, StringComparison.Ordinal) && !HasAliasName;
+
+    // The name shown is the alias the user gave in this app, not an address-book name.
+    private bool HasAliasName =>
+        NumberAliases.Get(_sendAddress) is { } alias && string.Equals(alias, _thread.Name, StringComparison.Ordinal);
 
     private void UpdateSpam()
     {
@@ -701,6 +762,24 @@ public partial class ProfileView : UserControl
     private void OnBackTapped(object? sender, TappedEventArgs e) => BackRequested?.Invoke(this, EventArgs.Empty);
 
     private void OnCallTapped(object? sender, TappedEventArgs e) => ProfileLauncher.Dial(_sendAddress);
+
+    // Tapping the number copies it.
+    private async void OnNumberTapped(object? sender, TappedEventArgs e)
+    {
+        try
+        {
+            var number = string.IsNullOrWhiteSpace(_sendAddress) ? _thread.Phone : _sendAddress;
+            if (string.IsNullOrWhiteSpace(number))
+                return;
+
+            await Clipboard.Default.SetTextAsync(number);
+            Toast.Show(LocalizationManager.Instance["Chat_Copied"]);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Copying the number failed: {ex}");
+        }
+    }
 
     private void OnTextTapped(object? sender, TappedEventArgs e) => TextRequested?.Invoke(this, EventArgs.Empty);
 

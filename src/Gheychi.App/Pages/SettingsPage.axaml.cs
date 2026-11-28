@@ -9,6 +9,8 @@ using Gheychi.App.Controls.Settings;
 using Gheychi.App.Gestures;
 using Gheychi.App.Localization;
 using Gheychi.App.Platforms.Android;
+using Gheychi.App.Platforms.Android.Services;
+using Gheychi.App.Services;
 using Gheychi.App.Ui;
 using Gheychi.App.ViewModels;
 using Gheychi.Core.Services;
@@ -101,6 +103,7 @@ public partial class SettingsPage : UserControl
         UpdateSpamSummary();
         ShowAboutHint();
         ShowBlockedHint();
+        ShowTagsHint();
         if (!_modelShown)
             _ = ShowModelVersionAsync();
         _ = ShowModelUpdateAsync();
@@ -266,6 +269,7 @@ public partial class SettingsPage : UserControl
         UpdateSpamSummary();
         ShowAboutHint();
         ShowBlockedHint();
+        ShowTagsHint();
         _ = ShowModelVersionAsync();
         _ = ShowModelUpdateAsync();
     }
@@ -430,6 +434,52 @@ public partial class SettingsPage : UserControl
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Reading spam analytics failed: {ex}");
+        }
+    }
+
+    private void ShowTagsHint()
+    {
+        var loc = LocalizationManager.Instance;
+        var count = NumberAliases.Count;
+        TagsHint.Text = count == 0
+            ? loc["Settings_TagsNone"]
+            : string.Format(loc["Settings_TagsHint"], SettingsUi.Number(count));
+    }
+
+    private async void OnTagsTapped(object? sender, TappedEventArgs e)
+    {
+        try
+        {
+            var loc = LocalizationManager.Instance;
+            var export = loc["Tags_Export"];
+            var import = loc["Tags_Import"];
+            var choice = await Dialogs.ActionSheetAsync(loc["Settings_Tags"], loc["Chat_Cancel"], null, export, import);
+            if (choice == export)
+                TagBackup.Export(r => OnTagBackupDone(r, exported: true));
+            else if (choice == import)
+                TagBackup.Import(r => OnTagBackupDone(r, exported: false));
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Opening the tags backup failed: {ex}");
+        }
+    }
+
+    private void OnTagBackupDone(TagBackupResult result, bool exported)
+    {
+        var loc = LocalizationManager.Instance;
+        ShowTagsHint();
+        switch (result.Outcome)
+        {
+            case TagBackupOutcome.Done when result.Count > 0:
+                Toast.Show(string.Format(loc[exported ? "Tags_Exported" : "Tags_Imported"], SettingsUi.Number(result.Count)));
+                break;
+            case TagBackupOutcome.Empty:
+                Toast.Show(loc[exported ? "Tags_NoneToExport" : "Tags_ImportEmpty"]);
+                break;
+            case TagBackupOutcome.Failed:
+                Toast.Show(loc["Tags_Failed"]);
+                break;
         }
     }
 

@@ -100,7 +100,7 @@ internal static class MessageNotifier
 
         NotificationChannels.Ensure(context);
 
-        var name = ConversationReader.ReadContactName(context, address)
+        var name = ConversationReader.ReadDisplayName(context, address)
                    ?? (PhoneNumberNormalizer.IsAlphanumeric(address) ? address : PhoneNumberNormalizer.FormatDisplay(address));
         // Drawn by the system in the phone's direction; the plain name still goes into the open intent below.
         var shownName = LtrNumbers.Wrap(name);

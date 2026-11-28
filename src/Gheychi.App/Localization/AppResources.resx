@@ -1893,4 +1893,46 @@
   <data name="Scan_RestoreAllBody" xml:space="preserve">
     <value>They go back to the inbox, and later scans leave them out.</value>
   </data>
+  <data name="Profile_Tag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Profile_TagTitle" xml:space="preserve">
+    <value>Tag for this number</value>
+  </data>
+  <data name="Profile_TagHint" xml:space="preserve">
+    <value>Tag (leave empty to remove)</value>
+  </data>
+  <data name="Settings_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Settings_TagsNone" xml:space="preserve">
+    <value>No tags yet. Save them to a file to keep them safe</value>
+  </data>
+  <data name="Settings_TagsHint" xml:space="preserve">
+    <value>{0} saved. Back up or restore them</value>
+  </data>
+  <data name="Tags_Export" xml:space="preserve">
+    <value>Save tags to a file</value>
+  </data>
+  <data name="Tags_Import" xml:space="preserve">
+    <value>Restore tags from a file</value>
+  </data>
+  <data name="Tags_Exported" xml:space="preserve">
+    <value>{0} tags saved to the file</value>
+  </data>
+  <data name="Tags_Imported" xml:space="preserve">
+    <value>{0} tags restored</value>
+  </data>
+  <data name="Tags_NoneToExport" xml:space="preserve">
+    <value>There are no tags to save yet</value>
+  </data>
+  <data name="Tags_ImportEmpty" xml:space="preserve">
+    <value>No tags found in that file</value>
+  </data>
+  <data name="Tags_Failed" xml:space="preserve">
+    <value>Could not read or write that file</value>
+  </data>
+  <data name="Settings_CreditModifiedBy" xml:space="preserve">
+    <value>Modified by Mostafa Mandegari</value>
+  </data>
 </root>

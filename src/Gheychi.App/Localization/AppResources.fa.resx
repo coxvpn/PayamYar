@@ -1893,4 +1893,46 @@
   <data name="Scan_RestoreAllBody" xml:space="preserve">
     <value>این پیام‌ها به صندوق پیام برمی‌گردند و بررسی‌های بعدی آن‌ها را نادیده می‌گیرند.</value>
   </data>
+  <data name="Profile_Tag" xml:space="preserve">
+    <value>تگ</value>
+  </data>
+  <data name="Profile_TagTitle" xml:space="preserve">
+    <value>تگ برای این شماره</value>
+  </data>
+  <data name="Profile_TagHint" xml:space="preserve">
+    <value>تگ (خالی بگذارید تا حذف شود)</value>
+  </data>
+  <data name="Settings_Tags" xml:space="preserve">
+    <value>تگ‌ها</value>
+  </data>
+  <data name="Settings_TagsNone" xml:space="preserve">
+    <value>هنوز تگی نیست. برای نگه‌داری، تگ‌ها را در یک فایل ذخیره کنید</value>
+  </data>
+  <data name="Settings_TagsHint" xml:space="preserve">
+    <value>{0} تگ ثبت شده. پشتیبان‌گیری یا بازیابی</value>
+  </data>
+  <data name="Tags_Export" xml:space="preserve">
+    <value>ذخیره‌ی تگ‌ها در فایل</value>
+  </data>
+  <data name="Tags_Import" xml:space="preserve">
+    <value>بازیابی تگ‌ها از فایل</value>
+  </data>
+  <data name="Tags_Exported" xml:space="preserve">
+    <value>{0} تگ در فایل ذخیره شد</value>
+  </data>
+  <data name="Tags_Imported" xml:space="preserve">
+    <value>{0} تگ بازیابی شد</value>
+  </data>
+  <data name="Tags_NoneToExport" xml:space="preserve">
+    <value>هنوز تگی برای ذخیره وجود ندارد</value>
+  </data>
+  <data name="Tags_ImportEmpty" xml:space="preserve">
+    <value>در این فایل تگی پیدا نشد</value>
+  </data>
+  <data name="Tags_Failed" xml:space="preserve">
+    <value>خواندن یا نوشتن فایل انجام نشد</value>
+  </data>
+  <data name="Settings_CreditModifiedBy" xml:space="preserve">
+    <value>ویرایش‌شده توسط مصطفی ماندگاری</value>
+  </data>
 </root>

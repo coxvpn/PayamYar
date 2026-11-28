@@ -230,6 +230,20 @@
                                 <ui:Icon Grid.Column="2" Classes="chevron" Data="{StaticResource Icon.ChevronRight}" />
                             </Grid>
                         </Border>
+                        <Border Classes="divider" />
+                        <Border Classes="row" Tapped="OnTagsTapped">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Border Classes="badge">
+                                    <ui:Icon Classes="badgeIcon" Data="{StaticResource Icon.Tag}"
+                                             Foreground="{theme:ThemeBrush Light=#393B3E, Dark=#DDDEDF}" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{loc:Translate Settings_Tags}" Classes="rowTitle" />
+                                    <TextBlock x:Name="TagsHint" Classes="rowSubtitle" />
+                                </StackPanel>
+                                <ui:Icon Grid.Column="2" Classes="chevron" Data="{StaticResource Icon.ChevronRight}" />
+                            </Grid>
+                        </Border>
                         <StackPanel x:Name="SimsRow" IsVisible="False">
                             <Border Classes="divider" />
                             <Border Classes="row" Tapped="OnSimsTapped">
@@ -349,6 +363,13 @@
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
+
+                <TextBlock Margin="0,10,0,0"
+                           Text="{loc:Translate Settings_CreditModifiedBy}"
+                           FontSize="11"
+                           Foreground="#8A8F98"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center" />
             </StackPanel>
         </ScrollViewer>
     </Grid>

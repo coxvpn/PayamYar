@@ -504,7 +504,8 @@ public sealed class AndroidSmsService : ISmsService
             foreach (var (threadId, thread) in candidates)
             {
                 // An alphanumeric sender carries its own id as ContactName, which does not make it a saved contact.
-                var isKnown = !PhoneNumberNormalizer.IsAlphanumeric(thread.Address) && !string.IsNullOrWhiteSpace(thread.ContactName);
+                var isKnown = !PhoneNumberNormalizer.IsAlphanumeric(thread.Address) && !string.IsNullOrWhiteSpace(thread.ContactName) &&
+                              !string.Equals(thread.ContactName, global::Gheychi.App.Services.NumberAliases.Get(thread.Address), StringComparison.Ordinal);
                 if (kind == SearchFilterKind.Known && !isKnown)
                     continue;
                 if (kind == SearchFilterKind.Unknown && isKnown)
@@ -1407,7 +1408,7 @@ public sealed class AndroidSmsService : ISmsService
             if (smsUri == null)
                 return [];
 
-            var contacts = LoadContacts(context);
+            var contacts = LoadContacts(context, includeAliases: false);
             var list = new List<ReceivedSms>();
             using var cursor = context.ContentResolver?.Query(
                 smsUri,
@@ -2373,7 +2374,28 @@ public sealed class AndroidSmsService : ISmsService
     private static Dictionary<string, string>? _cachedContactMap;
     private static long _lastContactsLoadTick;
 
-    private static Dictionary<string, string> LoadContacts(Context context)
+    /// <summary>
+    /// Names by number: the address book, plus the names the user gave to other numbers inside this app.
+    /// The address book wins when a number is in both. Pass <paramref name="includeAliases"/> = false where only
+    /// real saved contacts count (the spam checks).
+    /// </summary>
+    private static Dictionary<string, string> LoadContacts(Context context, bool includeAliases = true)
+    {
+        var book = LoadAddressBook(context);
+        if (!includeAliases)
+            return book;
+
+        var aliases = global::Gheychi.App.Services.NumberAliases.All();
+        if (aliases.Count == 0)
+            return book;
+
+        var merged = new Dictionary<string, string>(book, StringComparer.OrdinalIgnoreCase);
+        foreach (var (key, name) in aliases)
+            merged.TryAdd(key, name);
+        return merged;
+    }
+
+    private static Dictionary<string, string> LoadAddressBook(Context context)
     {
         lock (ContactsLock)
         {

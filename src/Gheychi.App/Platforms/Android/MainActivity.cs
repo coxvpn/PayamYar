@@ -37,12 +37,20 @@ public class MainActivity : AvaloniaMainActivity
 {
     public const int VoiceSearchRequestCode = 7301;
     public const int DefaultSmsRequestCode = 7302;
+    public const int TagsExportRequestCode = 7303;
+    public const int TagsImportRequestCode = 7304;
 
     /// <summary>Raised whenever the app comes back to the front, e.g. from a system prompt such as the default-SMS-app dialog.</summary>
     public static event Action? Resumed;
 
     /// <summary>Raised with the recognised text, or null when the user cancelled / nothing was heard.</summary>
     public static event Action<string?>? VoiceSearchCompleted;
+
+    /// <summary>Raised with the file the user chose to save the tags to, or null when they backed out.</summary>
+    public static event Action<global::Android.Net.Uri?>? TagsExportPicked;
+
+    /// <summary>Raised with the file the user chose to restore the tags from, or null when they backed out.</summary>
+    public static event Action<global::Android.Net.Uri?>? TagsImportPicked;
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {
@@ -201,6 +209,18 @@ public class MainActivity : AvaloniaMainActivity
     protected override void OnActivityResult(int requestCode, Result resultCode, Intent? data)
     {
         base.OnActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == TagsExportRequestCode)
+        {
+            TagsExportPicked?.Invoke(resultCode == Result.Ok ? data?.Data : null);
+            return;
+        }
+
+        if (requestCode == TagsImportRequestCode)
+        {
+            TagsImportPicked?.Invoke(resultCode == Result.Ok ? data?.Data : null);
+            return;
+        }
 
         if (requestCode != VoiceSearchRequestCode)
             return;

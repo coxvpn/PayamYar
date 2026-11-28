@@ -204,6 +204,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         profile.SearchRequested += OnProfileSearchRequested;
         profile.ArchiveRequested += OnProfileArchiveRequested;
         profile.MessageRequested += OnProfileMessageRequested;
+        profile.AliasChanged += OnProfileAliasChanged;
         profile.SpamMenuRequested += (_, item) => SpamPopup.ShowMenu(item);
         Overlays.Children.Add(profile);
         return profile;
@@ -754,7 +755,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         if (thread is null)
         {
             var context = Platform.AppContext;
-            var name = await Task.Run(() => ConversationReader.ReadContactName(context, address));
+            var name = await Task.Run(() => ConversationReader.ReadDisplayName(context, address));
             thread = CreateNewThreadItem(threadId, new ComposeRecipient(address, name, null));
         }
 
@@ -1367,6 +1368,30 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
     {
         Park(ProfileOverlay);
         ProfileOverlay.Reset();
+    }
+
+    // A name given to a number changes what the inbox, the chat header and the profile show for it.
+    private async void OnProfileAliasChanged(object? sender, long threadId)
+    {
+        try
+        {
+            ChatViewModel.EvictCache(threadId);
+            if (Vm is not { } vm)
+                return;
+
+            await vm.LoadThreadsAsync();
+            var fresh = vm.Threads.Concat(vm.ArchivedThreads).FirstOrDefault(t => t.ThreadId == threadId);
+            if (fresh is null)
+                return;
+
+            if (ChatOverlay.Vm.Thread.ThreadId == threadId)
+                ChatOverlay.Vm.Thread = fresh;
+            ProfileOverlay.UpdateThread(fresh);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Refreshing after a name change failed: {ex}");
+        }
     }
 
     private bool IsArchived(long threadId) => Vm?.ArchivedThreads.Any(t => t.ThreadId == threadId) == true;

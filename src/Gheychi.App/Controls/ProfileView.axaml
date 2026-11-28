@@ -216,18 +216,18 @@
                     <TextBlock Classes="sectionTitle" Text="{loc:Translate Profile_SectionPhone}" />
                     <Border Classes="card">
                         <StackPanel>
-                            <Border Classes="row" Padding="20,16">
+                            <Border Classes="row" Padding="20,16" Tapped="OnNumberTapped">
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                     <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
                                         <TextBlock x:Name="NumberLabel" Classes="rowTitle" />
                                         <TextBlock x:Name="NumberKindLabel" Classes="rowSubtitle" />
                                     </StackPanel>
-                                    <Border x:Name="NumberCallButton"
+                                    <Border x:Name="NumberTagButton"
                                             Grid.Column="1"
                                             Classes="rowBadge"
-                                            Tapped="OnCallTapped"
-                                            AutomationProperties.Name="{loc:Translate Profile_Call}">
-                                        <ui:Icon Data="{StaticResource Icon.Phone}" Width="20" Height="20"
+                                            Tapped="OnTagTapped"
+                                            AutomationProperties.Name="{loc:Translate Profile_Tag}">
+                                        <ui:Icon Data="{StaticResource Icon.Tag}" Width="20" Height="20"
                                                  Foreground="{theme:AccentBrush Role=Text}" />
                                     </Border>
                                 </Grid>

@@ -80,6 +80,10 @@ internal static class ConversationReader
         return result;
     }
 
+    /// <summary>What to call the number: its address-book name, else the alias the user gave it in this app, else null.</summary>
+    public static string? ReadDisplayName(Context context, string address) =>
+        ReadContactName(context, address) ?? global::Gheychi.App.Services.NumberAliases.Get(address);
+
     /// <summary>Address-book name for the number, or null. Alphanumeric senders are never contacts, so they cost no query.</summary>
     public static string? ReadContactName(Context context, string address)
     {

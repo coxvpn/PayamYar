@@ -48,7 +48,7 @@ public partial class BlockedSendersScreen : SettingsScreen
     private static BlockedSenderRow ToRow(string key)
     {
         var display = PhoneNumberNormalizer.FormatDisplay(key);
-        var name = ConversationReader.ReadContactName(Platform.AppContext, key);
+        var name = ConversationReader.ReadDisplayName(Platform.AppContext, key);
         return name is null ? new BlockedSenderRow(key, display, string.Empty) : new BlockedSenderRow(key, name, display);
     }
 

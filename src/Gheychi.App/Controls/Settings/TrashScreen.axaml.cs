@@ -71,7 +71,7 @@ public partial class TrashScreen : SettingsScreen
                 return known;
         }
 
-        var name = ConversationReader.ReadContactName(Platform.AppContext, address)
+        var name = ConversationReader.ReadDisplayName(Platform.AppContext, address)
                    ?? (PhoneNumberNormalizer.IsAlphanumeric(address) ? address : PhoneNumberNormalizer.FormatDisplay(address));
         lock (_names)
             _names[address] = name;

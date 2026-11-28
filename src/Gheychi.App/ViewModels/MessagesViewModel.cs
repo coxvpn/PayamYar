@@ -769,7 +769,8 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
                 HasFailed = t.HasFailed,
                 // The thread reader fills ContactName with the sender id itself for alphanumeric senders, so the
                 // name alone does not make a contact: only a phone number with a saved name does.
-                IsContact = !isSender && !string.IsNullOrWhiteSpace(t.ContactName),
+                IsContact = !isSender && !string.IsNullOrWhiteSpace(t.ContactName) &&
+                            !string.Equals(t.ContactName, NumberAliases.Get(t.Address), StringComparison.Ordinal),
                 IsSender = isSender,
                 HasCode = findCodes && OtpDetector.Find(t.Snippet) is not null
             });
