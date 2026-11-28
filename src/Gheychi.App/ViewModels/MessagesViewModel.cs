@@ -749,9 +749,14 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
                     ? t.Address
                     : PhoneNumberNormalizer.FormatDisplay(t.Address);
 
+            // The name is the tag only when nothing in the address book outranks it.
+            var alias = isSender ? null : NumberAliases.Get(t.Address);
+            var tag = alias is not null && string.Equals(alias, t.ContactName, StringComparison.Ordinal) ? alias : null;
+
             var isArchived = archivedIds.Contains(t.ThreadId);
             (isArchived ? archived : items).Add(new ThreadItem
             {
+                Tag = tag,
                 ThreadId = t.ThreadId,
                 SubId = t.SubId,
                 Name = name,

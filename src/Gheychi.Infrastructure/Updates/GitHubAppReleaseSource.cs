@@ -6,7 +6,7 @@ namespace Gheychi.Infrastructure.Updates;
 /// <summary>The app's GitHub releases, published by the release workflow.</summary>
 public sealed class GitHubAppReleaseSource : IAppReleaseSource
 {
-    public const string Repository = "MahdiyarGHD/GheychiApp";
+    public const string Repository = "coxvpn/GheychiApp";
 
     // The releases feed rather than the GitHub API, which limits unauthenticated clients to 60 requests an hour per IP.
     // It lists candidates as well; which is which is read from the tag.

@@ -42,6 +42,13 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
     private long _lastTappedThreadId;
     private long _lastTappedThreadTick;
     private bool _holdFired;
+
+    // A press that starts in the strip the system keeps for its back gesture belongs to that gesture, not to the
+    // row under it: Android ends such a touch with a cancel that arrives here like a release, which tapped or
+    // selected the row beneath the finger.
+    private const double SystemGestureEdge = 28;
+    private bool _edgePress;
+
     private bool _overlaysWarmedUp;
     private bool _earlyPreloadStarted;
     private bool _inboxShown;
@@ -117,6 +124,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             _holdFired = false;
             _toggleOnRelease = null;
             _selectedByHold = false;
+            _edgePress = StartsInSystemGestureEdge(e);
             _reorder.OnPressed(e);
         }, RoutingStrategies.Tunnel, handledEventsToo: true);
 
@@ -505,7 +513,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
 
     private void OnThreadsTapped(object? sender, TappedEventArgs e)
     {
-        if (_holdFired || _animating || _reorder.IsBusy || !IsChatClosed || ThreadFrom(e) is not { } thread)
+        if (_holdFired || _edgePress || _animating || _reorder.IsBusy || !IsChatClosed || ThreadFrom(e) is not { } thread)
             return;
 
         if (Vm?.IsSelectionMode == true)
@@ -514,9 +522,19 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             _ = OpenChatSafely(thread);
     }
 
+    private bool StartsInSystemGestureEdge(PointerPressedEventArgs e)
+    {
+        var width = Bounds.Width;
+        if (width <= 0)
+            return false;
+
+        var x = e.GetPosition(this).X;
+        return x < SystemGestureEdge || x > width - SystemGestureEdge;
+    }
+
     private void OnThreadsHolding(object? sender, HoldingRoutedEventArgs e)
     {
-        if (e.HoldingState != HoldingState.Started || _animating || _reorder.IsBusy || !IsChatClosed || Vm == null || ThreadFrom(e) is not { } thread)
+        if (e.HoldingState != HoldingState.Started || _edgePress || _animating || _reorder.IsBusy || !IsChatClosed || Vm == null || ThreadFrom(e) is not { } thread)
             return;
 
         // Avalonia cancels a started hold once the finger drifts 4 px, then reports the release, still inside the

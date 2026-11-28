@@ -227,13 +227,15 @@
                                 </Border>
 
                                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" IsHitTestVisible="False">
-                                    <TextBlock Text="{Binding Name}"
-                                               ui:TextDirection.KeepSide="True"
+                                    <TextBlock ui:TextDirection.KeepSide="True"
                                                Foreground="{Binding NameColor}"
                                                FontSize="15"
                                                FontFamily="{Binding NameFont}"
                                                TextTrimming="CharacterEllipsis"
-                                               MaxLines="1" />
+                                               MaxLines="1">
+                                        <Run Text="{Binding Name}" />
+                                        <Run Text="{Binding TagSuffix}" FontSize="12.5" Foreground="{Binding PreviewColor}" />
+                                    </TextBlock>
                                     <TextBlock Text="{Binding Preview}"
                                                ui:TextDirection.KeepSide="True"
                                                Foreground="{Binding PreviewColor}"

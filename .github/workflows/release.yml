@@ -1,8 +1,8 @@
 name: Release
 
-# Tag driven:
-#   1.2.3 / v1.2.3        stable release, the tagged commit must be on main
-#   1.2.3-rc / 1.2.3-rc.1 release candidate (GitHub pre-release), the tagged commit must be on develop
+# Tag driven, the tagged commit can be on any branch:
+#   1.2.3 / v1.2.3        stable release
+#   1.2.3-rc / 1.2.3-rc.1 release candidate (GitHub pre-release)
 on:
   push:
     tags:
@@ -48,15 +48,8 @@ jobs:
           version="${tag#v}"
           if [[ -n "${BASH_REMATCH[2]}" ]]; then
             channel=rc
-            branch=develop
           else
             channel=stable
-            branch=main
-          fi
-
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" "origin/$branch"; then
-            echo "::error::Tag '$tag' is a $channel tag, so its commit must be on '$branch'. It is not."
-            exit 1
           fi
 
           {

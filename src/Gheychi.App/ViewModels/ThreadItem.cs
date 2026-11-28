@@ -41,6 +41,12 @@ public sealed class ThreadItem : INotifyPropertyChanged
     }
     public string Phone { get; init; } = string.Empty;
 
+    /// <summary>The tag the user gave this number in the app; null when it has none (or is a saved contact).</summary>
+    public string? Tag { get; init; }
+
+    /// <summary>Shown after the tag in the inbox, so the tag and the number are both in view.</summary>
+    public string TagSuffix => Tag is null || Phone.Length == 0 ? string.Empty : "  ·  \u200E" + Phone;
+
     /// <summary>The number to look the contact's picture up by; none for a sender name, which is nobody's contact.</summary>
     public string? PhotoAddress =>
         Phone.Length == 0 || Gheychi.Core.Services.PhoneNumberNormalizer.IsAlphanumeric(Phone) ? null : Phone;
@@ -156,6 +162,7 @@ public sealed class ThreadItem : INotifyPropertyChanged
         Time == other.Time &&
         Preview == other.Preview &&
         Phone == other.Phone &&
+        Tag == other.Tag &&
         HasFailed == other.HasFailed &&
         HasDraft == other.HasDraft &&
         IsPinned == other.IsPinned &&

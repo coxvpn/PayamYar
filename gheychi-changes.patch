@@ -277,10 +277,54 @@ diff -ruN a/src/Gheychi.App/Localization/AppResources.resx b/src/Gheychi.App/Loc
 +    <value>Modified by Mostafa Mandegari</value>
 +  </data>
  </root>
+diff -ruN a/src/Gheychi.App/Pages/MessagesPage.axaml b/src/Gheychi.App/Pages/MessagesPage.axaml
+--- a/src/Gheychi.App/Pages/MessagesPage.axaml	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/Pages/MessagesPage.axaml	2026-11-28 15:49:49.115680491 +0000
+@@ -227,13 +227,15 @@
+                                 </Border>
+ 
+                                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" IsHitTestVisible="False">
+-                                    <TextBlock Text="{Binding Name}"
+-                                               ui:TextDirection.KeepSide="True"
++                                    <TextBlock ui:TextDirection.KeepSide="True"
+                                                Foreground="{Binding NameColor}"
+                                                FontSize="15"
+                                                FontFamily="{Binding NameFont}"
+                                                TextTrimming="CharacterEllipsis"
+-                                               MaxLines="1" />
++                                               MaxLines="1">
++                                        <Run Text="{Binding Name}" />
++                                        <Run Text="{Binding TagSuffix}" FontSize="12.5" Foreground="{Binding PreviewColor}" />
++                                    </TextBlock>
+                                     <TextBlock Text="{Binding Preview}"
+                                                ui:TextDirection.KeepSide="True"
+                                                Foreground="{Binding PreviewColor}"
 diff -ruN a/src/Gheychi.App/Pages/MessagesPage.axaml.cs b/src/Gheychi.App/Pages/MessagesPage.axaml.cs
 --- a/src/Gheychi.App/Pages/MessagesPage.axaml.cs	2026-11-06 18:48:51.000000000 +0000
-+++ b/src/Gheychi.App/Pages/MessagesPage.axaml.cs	2026-11-28 04:10:56.108285695 +0000
-@@ -204,6 +204,7 @@
++++ b/src/Gheychi.App/Pages/MessagesPage.axaml.cs	2026-11-28 15:54:03.635090464 +0000
+@@ -42,6 +42,13 @@
+     private long _lastTappedThreadId;
+     private long _lastTappedThreadTick;
+     private bool _holdFired;
++
++    // A press that starts in the strip the system keeps for its back gesture belongs to that gesture, not to the
++    // row under it: Android ends such a touch with a cancel that arrives here like a release, which tapped or
++    // selected the row beneath the finger.
++    private const double SystemGestureEdge = 28;
++    private bool _edgePress;
++
+     private bool _overlaysWarmedUp;
+     private bool _earlyPreloadStarted;
+     private bool _inboxShown;
+@@ -117,6 +124,7 @@
+             _holdFired = false;
+             _toggleOnRelease = null;
+             _selectedByHold = false;
++            _edgePress = StartsInSystemGestureEdge(e);
+             _reorder.OnPressed(e);
+         }, RoutingStrategies.Tunnel, handledEventsToo: true);
+ 
+@@ -204,6 +212,7 @@
          profile.SearchRequested += OnProfileSearchRequested;
          profile.ArchiveRequested += OnProfileArchiveRequested;
          profile.MessageRequested += OnProfileMessageRequested;
@@ -288,7 +332,37 @@ diff -ruN a/src/Gheychi.App/Pages/MessagesPage.axaml.cs b/src/Gheychi.App/Pages/
          profile.SpamMenuRequested += (_, item) => SpamPopup.ShowMenu(item);
          Overlays.Children.Add(profile);
          return profile;
-@@ -754,7 +755,7 @@
+@@ -504,7 +513,7 @@
+ 
+     private void OnThreadsTapped(object? sender, TappedEventArgs e)
+     {
+-        if (_holdFired || _animating || _reorder.IsBusy || !IsChatClosed || ThreadFrom(e) is not { } thread)
++        if (_holdFired || _edgePress || _animating || _reorder.IsBusy || !IsChatClosed || ThreadFrom(e) is not { } thread)
+             return;
+ 
+         if (Vm?.IsSelectionMode == true)
+@@ -513,9 +522,19 @@
+             _ = OpenChatSafely(thread);
+     }
+ 
++    private bool StartsInSystemGestureEdge(PointerPressedEventArgs e)
++    {
++        var width = Bounds.Width;
++        if (width <= 0)
++            return false;
++
++        var x = e.GetPosition(this).X;
++        return x < SystemGestureEdge || x > width - SystemGestureEdge;
++    }
++
+     private void OnThreadsHolding(object? sender, HoldingRoutedEventArgs e)
+     {
+-        if (e.HoldingState != HoldingState.Started || _animating || _reorder.IsBusy || !IsChatClosed || Vm == null || ThreadFrom(e) is not { } thread)
++        if (e.HoldingState != HoldingState.Started || _edgePress || _animating || _reorder.IsBusy || !IsChatClosed || Vm == null || ThreadFrom(e) is not { } thread)
+             return;
+ 
+         // Avalonia cancels a started hold once the finger drifts 4 px, then reports the release, still inside the
+@@ -754,7 +773,7 @@
          if (thread is null)
          {
              var context = Platform.AppContext;
@@ -297,7 +371,7 @@ diff -ruN a/src/Gheychi.App/Pages/MessagesPage.axaml.cs b/src/Gheychi.App/Pages/
              thread = CreateNewThreadItem(threadId, new ComposeRecipient(address, name, null));
          }
  
-@@ -1369,6 +1370,30 @@
+@@ -1369,6 +1388,30 @@
          ProfileOverlay.Reset();
      }
  
@@ -924,8 +998,23 @@ diff -ruN a/src/Gheychi.App/Styles/Icons.axaml b/src/Gheychi.App/Styles/Icons.ax
      <StreamGeometry x:Key="Icon.StarFill">F0 M15.42 7.8 L12.45 1.78 Q12.41 1.7 12.35 1.65 Q12.3 1.59 12.22 1.55 Q12.04 1.46 11.84 1.53 Q11.64 1.59 11.55 1.78 L8.58 7.8 L1.93 8.78 Q1.85 8.79 1.77 8.82 Q1.7 8.86 1.64 8.92 Q1.5 9.07 1.5 9.28 Q1.5 9.48 1.65 9.63 L6.46 14.31 L5.33 20.94 Q5.31 21.02 5.33 21.1 Q5.34 21.18 5.38 21.25 Q5.47 21.44 5.67 21.5 Q5.87 21.56 6.05 21.46 L12 18.33 L17.95 21.46 Q18.02 21.5 18.1 21.51 Q18.18 21.53 18.26 21.51 Q18.36 21.5 18.45 21.44 Q18.53 21.39 18.59 21.31 Q18.65 21.23 18.67 21.13 Q18.69 21.03 18.67 20.94 L17.54 14.31 L22.35 9.63 Q22.41 9.57 22.45 9.5 Q22.48 9.42 22.49 9.34 Q22.52 9.14 22.4 8.97 Q22.28 8.81 22.07 8.78 L15.42 7.8 Z</StreamGeometry>
 diff -ruN a/src/Gheychi.App/ViewModels/MessagesViewModel.cs b/src/Gheychi.App/ViewModels/MessagesViewModel.cs
 --- a/src/Gheychi.App/ViewModels/MessagesViewModel.cs	2026-11-06 18:48:51.000000000 +0000
-+++ b/src/Gheychi.App/ViewModels/MessagesViewModel.cs	2026-11-28 04:10:32.334525366 +0000
-@@ -769,7 +769,8 @@
++++ b/src/Gheychi.App/ViewModels/MessagesViewModel.cs	2026-11-28 15:49:49.115496482 +0000
+@@ -749,9 +749,14 @@
+                     ? t.Address
+                     : PhoneNumberNormalizer.FormatDisplay(t.Address);
+ 
++            // The name is the tag only when nothing in the address book outranks it.
++            var alias = isSender ? null : NumberAliases.Get(t.Address);
++            var tag = alias is not null && string.Equals(alias, t.ContactName, StringComparison.Ordinal) ? alias : null;
++
+             var isArchived = archivedIds.Contains(t.ThreadId);
+             (isArchived ? archived : items).Add(new ThreadItem
+             {
++                Tag = tag,
+                 ThreadId = t.ThreadId,
+                 SubId = t.SubId,
+                 Name = name,
+@@ -769,7 +774,8 @@
                  HasFailed = t.HasFailed,
                  // The thread reader fills ContactName with the sender id itself for alphanumeric senders, so the
                  // name alone does not make a contact: only a phone number with a saved name does.
@@ -935,6 +1024,30 @@ diff -ruN a/src/Gheychi.App/ViewModels/MessagesViewModel.cs b/src/Gheychi.App/Vi
                  IsSender = isSender,
                  HasCode = findCodes && OtpDetector.Find(t.Snippet) is not null
              });
+diff -ruN a/src/Gheychi.App/ViewModels/ThreadItem.cs b/src/Gheychi.App/ViewModels/ThreadItem.cs
+--- a/src/Gheychi.App/ViewModels/ThreadItem.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.App/ViewModels/ThreadItem.cs	2026-11-28 15:49:49.115221890 +0000
+@@ -41,6 +41,12 @@
+     }
+     public string Phone { get; init; } = string.Empty;
+ 
++    /// <summary>The tag the user gave this number in the app; null when it has none (or is a saved contact).</summary>
++    public string? Tag { get; init; }
++
++    /// <summary>Shown after the tag in the inbox, so the tag and the number are both in view.</summary>
++    public string TagSuffix => Tag is null || Phone.Length == 0 ? string.Empty : "  ·  \u200E" + Phone;
++
+     /// <summary>The number to look the contact's picture up by; none for a sender name, which is nobody's contact.</summary>
+     public string? PhotoAddress =>
+         Phone.Length == 0 || Gheychi.Core.Services.PhoneNumberNormalizer.IsAlphanumeric(Phone) ? null : Phone;
+@@ -156,6 +162,7 @@
+         Time == other.Time &&
+         Preview == other.Preview &&
+         Phone == other.Phone &&
++        Tag == other.Tag &&
+         HasFailed == other.HasFailed &&
+         HasDraft == other.HasDraft &&
+         IsPinned == other.IsPinned &&
 diff -ruN a/src/Gheychi.Core/Services/NumberAliasFile.cs b/src/Gheychi.Core/Services/NumberAliasFile.cs
 --- a/src/Gheychi.Core/Services/NumberAliasFile.cs	1970-01-01 00:00:00.000000000 +0000
 +++ b/src/Gheychi.Core/Services/NumberAliasFile.cs	2026-11-28 04:31:11.430549310 +0000
@@ -990,6 +1103,18 @@ diff -ruN a/src/Gheychi.Core/Services/NumberAliasFile.cs b/src/Gheychi.Core/Serv
 +        return tags.ToList();
 +    }
 +}
+diff -ruN a/src/Gheychi.Infrastructure/Updates/GitHubAppReleaseSource.cs b/src/Gheychi.Infrastructure/Updates/GitHubAppReleaseSource.cs
+--- a/src/Gheychi.Infrastructure/Updates/GitHubAppReleaseSource.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/src/Gheychi.Infrastructure/Updates/GitHubAppReleaseSource.cs	2026-11-28 16:05:27.170348056 +0000
+@@ -6,7 +6,7 @@
+ /// <summary>The app's GitHub releases, published by the release workflow.</summary>
+ public sealed class GitHubAppReleaseSource : IAppReleaseSource
+ {
+-    public const string Repository = "MahdiyarGHD/GheychiApp";
++    public const string Repository = "coxvpn/GheychiApp";
+ 
+     // The releases feed rather than the GitHub API, which limits unauthenticated clients to 60 requests an hour per IP.
+     // It lists candidates as well; which is which is read from the tag.
 diff -ruN a/tests/Gheychi.Core.Tests/NumberAliasFileTests.cs b/tests/Gheychi.Core.Tests/NumberAliasFileTests.cs
 --- a/tests/Gheychi.Core.Tests/NumberAliasFileTests.cs	1970-01-01 00:00:00.000000000 +0000
 +++ b/tests/Gheychi.Core.Tests/NumberAliasFileTests.cs	2026-11-28 04:31:11.436085047 +0000
@@ -1042,3 +1167,81 @@ diff -ruN a/tests/Gheychi.Core.Tests/NumberAliasFileTests.cs b/tests/Gheychi.Cor
 +    [InlineData("   \n  ")]
 +    public void Parse_EmptyInput_GivesNothing(string? text) => Assert.Empty(NumberAliasFile.Parse(text));
 +}
+diff -ruN a/tests/Gheychi.Infrastructure.Tests/GitHubAppReleaseSourceTests.cs b/tests/Gheychi.Infrastructure.Tests/GitHubAppReleaseSourceTests.cs
+--- a/tests/Gheychi.Infrastructure.Tests/GitHubAppReleaseSourceTests.cs	2026-11-06 18:48:51.000000000 +0000
++++ b/tests/Gheychi.Infrastructure.Tests/GitHubAppReleaseSourceTests.cs	2026-11-28 16:05:27.170538674 +0000
+@@ -11,17 +11,17 @@
+     private const string Feed = """
+         <?xml version="1.0" encoding="UTF-8"?>
+         <feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+-          <link type="text/html" rel="alternate" href="https://github.com/MahdiyarGHD/GheychiApp/releases"/>
++          <link type="text/html" rel="alternate" href="https://github.com/coxvpn/GheychiApp/releases"/>
+           <entry>
+-            <link rel="alternate" type="text/html" href="https://github.com/MahdiyarGHD/GheychiApp/releases/tag/1.3.0-rc.1"/>
++            <link rel="alternate" type="text/html" href="https://github.com/coxvpn/GheychiApp/releases/tag/1.3.0-rc.1"/>
+             <title>1.3.0-rc.1</title>
+           </entry>
+           <entry>
+-            <link rel="alternate" type="text/html" href="https://github.com/MahdiyarGHD/GheychiApp/releases/tag/v1.2.0"/>
++            <link rel="alternate" type="text/html" href="https://github.com/coxvpn/GheychiApp/releases/tag/v1.2.0"/>
+             <title>v1.2.0</title>
+           </entry>
+           <entry>
+-            <link rel="alternate" type="text/html" href="https://github.com/MahdiyarGHD/GheychiApp/releases/tag/nightly"/>
++            <link rel="alternate" type="text/html" href="https://github.com/coxvpn/GheychiApp/releases/tag/nightly"/>
+             <title>nightly</title>
+           </entry>
+         </feed>
+@@ -34,16 +34,16 @@
+ 
+         Assert.Equal(
+             [
+-                new AppRelease("1.3.0-rc.1", "https://github.com/MahdiyarGHD/GheychiApp/releases/tag/1.3.0-rc.1",
+-                    "https://github.com/MahdiyarGHD/GheychiApp/releases/download/1.3.0-rc.1/Gheychi-1.3.0-rc.1.apk"),
+-                new AppRelease("v1.2.0", "https://github.com/MahdiyarGHD/GheychiApp/releases/tag/v1.2.0",
+-                    "https://github.com/MahdiyarGHD/GheychiApp/releases/download/v1.2.0/Gheychi-1.2.0.apk")
++                new AppRelease("1.3.0-rc.1", "https://github.com/coxvpn/GheychiApp/releases/tag/1.3.0-rc.1",
++                    "https://github.com/coxvpn/GheychiApp/releases/download/1.3.0-rc.1/Gheychi-1.3.0-rc.1.apk"),
++                new AppRelease("v1.2.0", "https://github.com/coxvpn/GheychiApp/releases/tag/v1.2.0",
++                    "https://github.com/coxvpn/GheychiApp/releases/download/v1.2.0/Gheychi-1.2.0.apk")
+             ],
+             releases);
+     }
+ 
+-    private const string UniversalApk = "https://github.com/MahdiyarGHD/GheychiApp/releases/download/v1.2.0/Gheychi-1.2.0.apk";
+-    private const string Arm64Apk = "https://github.com/MahdiyarGHD/GheychiApp/releases/download/v1.2.0/Gheychi-1.2.0-arm64-v8a.apk";
++    private const string UniversalApk = "https://github.com/coxvpn/GheychiApp/releases/download/v1.2.0/Gheychi-1.2.0.apk";
++    private const string Arm64Apk = "https://github.com/coxvpn/GheychiApp/releases/download/v1.2.0/Gheychi-1.2.0-arm64-v8a.apk";
+ 
+     private static readonly AppRelease Release = new("v1.2.0", "https://example.test/tag/v1.2.0", UniversalApk);
+ 
+--- a/.github/workflows/release.yml	2026-11-06 18:48:51.000000000 +0000
++++ b/.github/workflows/release.yml	2026-11-28 16:05:27.170696582 +0000
+@@ -1,8 +1,8 @@
+ name: Release
+ 
+-# Tag driven:
+-#   1.2.3 / v1.2.3        stable release, the tagged commit must be on main
+-#   1.2.3-rc / 1.2.3-rc.1 release candidate (GitHub pre-release), the tagged commit must be on develop
++# Tag driven, the tagged commit can be on any branch:
++#   1.2.3 / v1.2.3        stable release
++#   1.2.3-rc / 1.2.3-rc.1 release candidate (GitHub pre-release)
+ on:
+   push:
+     tags:
+@@ -48,15 +48,8 @@
+           version="${tag#v}"
+           if [[ -n "${BASH_REMATCH[2]}" ]]; then
+             channel=rc
+-            branch=develop
+           else
+             channel=stable
+-            branch=main
+-          fi
+-
+-          if ! git merge-base --is-ancestor "$GITHUB_SHA" "origin/$branch"; then
+-            echo "::error::Tag '$tag' is a $channel tag, so its commit must be on '$branch'. It is not."
+-            exit 1
+           fi
+ 
+           {
