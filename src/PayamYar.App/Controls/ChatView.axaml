@@ -703,13 +703,29 @@
                                 VerticalAlignment="Center"
                                 Background="Transparent"
                                 Tapped="OnHeaderTapped">
-                        <TextBlock Text="{Binding Thread.Name}"
-                                   ui:TextDirection.KeepSide="True"
-                                   Foreground="{theme:ThemeBrush Light=#000000, Dark=#FFFFFF}"
-                                   FontSize="17"
-                                   FontFamily="{x:Static app:AppFonts.Regular}"
-                                   TextTrimming="CharacterEllipsis"
-                                   MaxLines="1" />
+                        <!-- Left-aligned with a star column: the grid is only as wide as the name, so the arrow sits right after it,
+                             and a long name is trimmed instead of pushing the arrow out. -->
+                        <Grid ColumnDefinitions="*,Auto" HorizontalAlignment="Left">
+                            <TextBlock Grid.Column="0"
+                                       Text="{Binding Thread.Name}"
+                                       ui:TextDirection.KeepSide="True"
+                                       Foreground="{theme:ThemeBrush Light=#000000, Dark=#FFFFFF}"
+                                       FontSize="17"
+                                       FontFamily="{x:Static app:AppFonts.Regular}"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis"
+                                       MaxLines="1" />
+                            <Panel Grid.Column="1"
+                                   Width="26" Height="32"
+                                   Background="Transparent"
+                                   AutomationProperties.Name="{loc:Translate Profile_Details}">
+                                <ui:Icon Data="{StaticResource Icon.ChevronDown}"
+                                         Width="20" Height="20"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center"
+                                         Foreground="{theme:ThemeBrush Light=#5F6368, Dark=#9AA0A6}" />
+                            </Panel>
+                        </Grid>
                     </StackPanel>
                     <Panel Grid.Column="3"
                            Width="40" Height="40"
