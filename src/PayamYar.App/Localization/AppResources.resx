@@ -1,0 +1,1944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tab_Messages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Tab_Spam" xml:space="preserve">
+    <value>Spam</value>
+  </data>
+  <data name="Tab_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Search_Messages" xml:space="preserve">
+    <value>Search messages</value>
+  </data>
+  <data name="Spam_PageTitle" xml:space="preserve">
+    <value>Spam &amp; Blocked</value>
+  </data>
+  <data name="Spam_Subtitle" xml:space="preserve">
+    <value>Isolated on-device · Auto-cleared in {0} days</value>
+  </data>
+  <data name="Spam_ClearAll" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="Spam_Placeholder" xml:space="preserve">
+    <value>Blocked messages will appear here</value>
+  </data>
+  <data name="Chat_Today" xml:space="preserve">
+    <value>Today · 10:42 AM</value>
+  </data>
+  <data name="Chat_MessageHint" xml:space="preserve">
+    <value>SMS message</value>
+  </data>
+  <data name="Chat_Delivered" xml:space="preserve">
+    <value>Delivered</value>
+  </data>
+  <data name="Chat_NotDelivered" xml:space="preserve">
+    <value>Not delivered · Retry</value>
+  </data>
+  <data name="Chat_Call" xml:space="preserve">
+    <value>Call</value>
+  </data>
+  <data name="Chat_MoreOptions" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="Chat_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Chat_Sim" xml:space="preserve">
+    <value>SIM slot</value>
+  </data>
+  <data name="Chat_Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Chat_SendLabel" xml:space="preserve">
+    <value>SMS</value>
+  </data>
+  <data name="Chat_Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Chat_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Compose" xml:space="preserve">
+    <value>Compose</value>
+  </data>
+  <data name="Failed_Send" xml:space="preserve">
+    <value>Failed to send · Tap to retry</value>
+  </data>
+  <data name="Time_Yesterday" xml:space="preserve">
+    <value>Yesterday</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>PayamYar</value>
+  </data>
+  <data name="Chat_UnreadMessages" xml:space="preserve">
+    <value>Unread Messages</value>
+  </data>
+  <data name="Chat_CopyUrl" xml:space="preserve">
+    <value>Copy URL</value>
+  </data>
+  <data name="Chat_CopyText" xml:space="preserve">
+    <value>Copy Text</value>
+  </data>
+  <data name="Chat_Star" xml:space="preserve">
+    <value>Star</value>
+  </data>
+  <data name="Chat_Unstar" xml:space="preserve">
+    <value>Unstar</value>
+  </data>
+  <data name="Chat_SelectMore" xml:space="preserve">
+    <value>Select More</value>
+  </data>
+  <data name="Chat_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Chat_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Chat_Selected" xml:space="preserve">
+    <value>Selected</value>
+  </data>
+  <data name="Chat_SelectedCount" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="Chat_SelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="Chat_DeleteSingleConfirmTitle" xml:space="preserve">
+    <value>Delete message?</value>
+  </data>
+  <data name="Chat_DeleteSingleConfirmMessage" xml:space="preserve">
+    <value>This message will be moved to the Trash, where it is kept for 30 days.</value>
+  </data>
+  <data name="Chat_DeleteMultipleConfirmTitle" xml:space="preserve">
+    <value>Delete {0} messages?</value>
+  </data>
+  <data name="Chat_DeleteMultipleConfirmMessage" xml:space="preserve">
+    <value>These messages will be moved to the Trash, where they are kept for 30 days.</value>
+  </data>
+  <data name="Chat_DeleteConfirmButton" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Chat_LinkBadge" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="Chat_InfoTitle" xml:space="preserve">
+    <value>Message details</value>
+  </data>
+  <data name="Chat_InfoType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Chat_InfoSent" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="Chat_InfoReceived" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="Chat_InfoDelivered" xml:space="preserve">
+    <value>Delivered</value>
+  </data>
+  <data name="Chat_InfoFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Chat_InfoSending" xml:space="preserve">
+    <value>Sending…</value>
+  </data>
+  <data name="Chat_InfoSim" xml:space="preserve">
+    <value>SIM</value>
+  </data>
+  <data name="Chat_InfoCarrier" xml:space="preserve">
+    <value>Carrier</value>
+  </data>
+  <data name="Chat_InfoTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Chat_InfoStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Chat_InfoReason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="Chat_SendNow" xml:space="preserve">
+    <value>Send now</value>
+  </data>
+  <data name="Chat_Copied" xml:space="preserve">
+    <value>Copied to clipboard</value>
+  </data>
+  <data name="Messages_Archive" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="Archive_Title" xml:space="preserve">
+    <value>Archived</value>
+  </data>
+  <data name="Archive_SearchHint" xml:space="preserve">
+    <value>Search archived messages or sender…</value>
+  </data>
+  <data name="Archive_EmptyTitle" xml:space="preserve">
+    <value>No archived conversations</value>
+  </data>
+  <data name="Archive_EmptyMessage" xml:space="preserve">
+    <value>Conversations you archive will rest here.</value>
+  </data>
+  <data name="Archive_NoMatches" xml:space="preserve">
+    <value>No matching conversations</value>
+  </data>
+  <data name="Messages_Unarchive" xml:space="preserve">
+    <value>Unarchive</value>
+  </data>
+  <data name="Compose_NewNumber" xml:space="preserve">
+    <value>New conversation</value>
+  </data>
+  <data name="Compose_Recent" xml:space="preserve">
+    <value>Recent</value>
+  </data>
+  <data name="Compose_OpenSettings" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="Compose_NoMatchesHint" xml:space="preserve">
+    <value>Try another name, or type a full phone number.</value>
+  </data>
+  <data name="Compose_NoPermissionHint" xml:space="preserve">
+    <value>Allow access to pick people from your contacts, or just type a number above.</value>
+  </data>
+  <data name="Compose_NoContactsHint" xml:space="preserve">
+    <value>Type a phone number above to start a conversation.</value>
+  </data>
+  <data name="Compose_Title" xml:space="preserve">
+    <value>New message</value>
+  </data>
+  <data name="Compose_To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Compose_Hint" xml:space="preserve">
+    <value>Type name, phone, or shortcode…</value>
+  </data>
+  <data name="Compose_SendTo" xml:space="preserve">
+    <value>Send to {0}</value>
+  </data>
+  <data name="Compose_NoContacts" xml:space="preserve">
+    <value>No contacts yet</value>
+  </data>
+  <data name="Compose_NoPermission" xml:space="preserve">
+    <value>Contacts access is off</value>
+  </data>
+  <data name="Compose_NoMatches" xml:space="preserve">
+    <value>No matching contacts</value>
+  </data>
+  <data name="Compose_OpenFailed" xml:space="preserve">
+    <value>Could not start this conversation.</value>
+  </data>
+  <data name="Compose_Sim" xml:space="preserve">
+    <value>Send from this SIM</value>
+  </data>
+  <data name="Contact_Mobile" xml:space="preserve">
+    <value>Mobile</value>
+  </data>
+  <data name="Contact_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Contact_Work" xml:space="preserve">
+    <value>Work</value>
+  </data>
+  <data name="Contact_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Messages_MarkAsUnread" xml:space="preserve">
+    <value>Mark as unread</value>
+  </data>
+  <data name="Messages_Pin" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="Messages_Unpin" xml:space="preserve">
+    <value>Unpin</value>
+  </data>
+  <data name="Messages_MarkAsRead" xml:space="preserve">
+    <value>Mark as read</value>
+  </data>
+  <data name="Messages_DeleteSingleConfirmTitle" xml:space="preserve">
+    <value>Delete conversation?</value>
+  </data>
+  <data name="Messages_DeleteSingleConfirmMessage" xml:space="preserve">
+    <value>This conversation will be moved to the Trash, where it is kept for 30 days.</value>
+  </data>
+  <data name="Messages_DeleteMultipleConfirmTitle" xml:space="preserve">
+    <value>Delete {0} conversations?</value>
+  </data>
+  <data name="Messages_DeleteMultipleConfirmMessage" xml:space="preserve">
+    <value>These conversations will be moved to the Trash, where they are kept for 30 days.</value>
+  </data>
+  <data name="Search_MessagesNumbers" xml:space="preserve">
+    <value>Search messages, numbers...</value>
+  </data>
+  <data name="Search_Filters" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="Search_Filter_Unread" xml:space="preserve">
+    <value>Unread</value>
+  </data>
+  <data name="Search_Filter_Starred" xml:space="preserve">
+    <value>Starred</value>
+  </data>
+  <data name="Search_Filter_Known" xml:space="preserve">
+    <value>Known</value>
+  </data>
+  <data name="Search_Filter_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Search_Filter_Links" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="Search_Filter_Places" xml:space="preserve">
+    <value>Places</value>
+  </data>
+  <data name="Search_Recent" xml:space="preserve">
+    <value>Recent</value>
+  </data>
+  <data name="Search_ClearAll" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="Search_NoRecent" xml:space="preserve">
+    <value>No recent searches</value>
+  </data>
+  <data name="Search_VoiceSearch" xml:space="preserve">
+    <value>Voice search</value>
+  </data>
+  <data name="Search_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Search_Chats" xml:space="preserve">
+    <value>Chats</value>
+  </data>
+  <data name="Search_Found" xml:space="preserve">
+    <value>{0} found</value>
+  </data>
+  <data name="Search_MatchesSingular" xml:space="preserve">
+    <value>• {0} match</value>
+  </data>
+  <data name="Search_MatchesPlural" xml:space="preserve">
+    <value>• {0} matches</value>
+  </data>
+  <data name="Search_DeepSearch" xml:space="preserve">
+    <value>Deep search in archived &amp; spam messages</value>
+  </data>
+  <data name="Search_NoResults" xml:space="preserve">
+    <value>No messages found</value>
+  </data>
+  <data name="Search_Coordinates" xml:space="preserve">
+    <value>Coordinates</value>
+  </data>
+  <data name="Search_NoLinks" xml:space="preserve">
+    <value>No links found</value>
+  </data>
+  <data name="Search_NoPlaces" xml:space="preserve">
+    <value>No places found</value>
+  </data>
+  <data name="Search_Tag_Spam" xml:space="preserve">
+    <value>Spam</value>
+  </data>
+  <data name="Search_Tag_Archived" xml:space="preserve">
+    <value>Archived</value>
+  </data>
+  <data name="Notification_ChannelMessages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Notification_ChannelMessagesDescription" xml:space="preserve">
+    <value>Alerts for new text messages</value>
+  </data>
+  <data name="Notification_ConversationCount" xml:space="preserve">
+    <value>{0} conversations</value>
+  </data>
+  <data name="Notification_Reply" xml:space="preserve">
+    <value>Reply</value>
+  </data>
+  <data name="Notification_You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="Notification_ReplyFailed" xml:space="preserve">
+    <value>Reply was not sent</value>
+  </data>
+  <data name="Chat_SearchHint" xml:space="preserve">
+    <value>Search in conversation</value>
+  </data>
+  <data name="Chat_SearchCounter" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Chat_SearchNoResults" xml:space="preserve">
+    <value>No results</value>
+  </data>
+  <data name="Chat_SearchOlder" xml:space="preserve">
+    <value>Previous match</value>
+  </data>
+  <data name="Chat_SearchNewer" xml:space="preserve">
+    <value>Next match</value>
+  </data>
+  <data name="Profile_Title" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Profile_Call" xml:space="preserve">
+    <value>Call</value>
+  </data>
+  <data name="Profile_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Profile_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Profile_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Profile_SectionPhone" xml:space="preserve">
+    <value>Phone &amp; routing</value>
+  </data>
+  <data name="Profile_NumberMobile" xml:space="preserve">
+    <value>Mobile</value>
+  </data>
+  <data name="Profile_NumberSender" xml:space="preserve">
+    <value>Sender ID</value>
+  </data>
+  <data name="Profile_PreferredSim" xml:space="preserve">
+    <value>Preferred SIM</value>
+  </data>
+  <data name="Profile_SimAutomatic" xml:space="preserve">
+    <value>Uses the SIM of the last message</value>
+  </data>
+  <data name="Profile_SimAlways" xml:space="preserve">
+    <value>Always sends from {0}</value>
+  </data>
+  <data name="Profile_SimPickerTitle" xml:space="preserve">
+    <value>Send messages from</value>
+  </data>
+  <data name="Profile_SimPickerAutomatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Profile_SectionPreferences" xml:space="preserve">
+    <value>Preferences</value>
+  </data>
+  <data name="Profile_Links" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="Profile_LinksCount" xml:space="preserve">
+    <value>{0} shared links</value>
+  </data>
+  <data name="Profile_LinksNone" xml:space="preserve">
+    <value>No shared links</value>
+  </data>
+  <data name="Profile_LinksReading" xml:space="preserve">
+    <value>Looking for links…</value>
+  </data>
+  <data name="Profile_Starred" xml:space="preserve">
+    <value>Starred messages</value>
+  </data>
+  <data name="Profile_StarredReading" xml:space="preserve">
+    <value>Looking for starred messages…</value>
+  </data>
+  <data name="Profile_StarredNone" xml:space="preserve">
+    <value>No starred messages</value>
+  </data>
+  <data name="Profile_StarredCount" xml:space="preserve">
+    <value>{0} starred</value>
+  </data>
+  <data name="Profile_SpamMessagesNone" xml:space="preserve">
+    <value>No spam from this sender</value>
+  </data>
+  <data name="Help_Feedback" xml:space="preserve">
+    <value>Help &amp; feedback</value>
+  </data>
+  <data name="Help_FeedbackHint" xml:space="preserve">
+    <value>Report a problem or share an idea on GitHub</value>
+  </data>
+  <data name="Profile_Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Profile_NotificationsHint" xml:space="preserve">
+    <value>Sound, vibration and lights for this number</value>
+  </data>
+  <data name="Profile_NotificationsCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Profile_Snooze" xml:space="preserve">
+    <value>Snooze chat</value>
+  </data>
+  <data name="Profile_SnoozeOff" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Profile_SnoozeUntil" xml:space="preserve">
+    <value>Until {0}</value>
+  </data>
+  <data name="Profile_SnoozeForever" xml:space="preserve">
+    <value>Until you turn it back on</value>
+  </data>
+  <data name="Profile_SnoozeTitle" xml:space="preserve">
+    <value>Snooze notifications for</value>
+  </data>
+  <data name="Snooze_OneHour" xml:space="preserve">
+    <value>1 hour</value>
+  </data>
+  <data name="Snooze_EightHours" xml:space="preserve">
+    <value>8 hours</value>
+  </data>
+  <data name="Snooze_TomorrowMorning" xml:space="preserve">
+    <value>Tomorrow morning</value>
+  </data>
+  <data name="Snooze_OneWeek" xml:space="preserve">
+    <value>1 week</value>
+  </data>
+  <data name="Snooze_Forever" xml:space="preserve">
+    <value>Until I turn it back on</value>
+  </data>
+  <data name="Profile_SectionActions" xml:space="preserve">
+    <value>Conversation actions</value>
+  </data>
+  <data name="Profile_Archive" xml:space="preserve">
+    <value>Archive thread</value>
+  </data>
+  <data name="Profile_ArchiveHint" xml:space="preserve">
+    <value>Move chat out of main inbox</value>
+  </data>
+  <data name="Profile_Unarchive" xml:space="preserve">
+    <value>Unarchive thread</value>
+  </data>
+  <data name="Profile_UnarchiveHint" xml:space="preserve">
+    <value>Move chat back to the inbox</value>
+  </data>
+  <data name="Chat_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Spam_VeryLikely" xml:space="preserve">
+    <value>Very likely spam</value>
+  </data>
+  <data name="Spam_Likely" xml:space="preserve">
+    <value>Likely spam</value>
+  </data>
+  <data name="Spam_SearchHint" xml:space="preserve">
+    <value>Search spam</value>
+  </data>
+  <data name="Spam_ActionRestore" xml:space="preserve">
+    <value>Restore to inbox</value>
+  </data>
+  <data name="Spam_ActionRestoreTrust" xml:space="preserve">
+    <value>Restore &amp; trust</value>
+  </data>
+  <data name="Spam_ActionInfo" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Spam_ActionDelete" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Spam_InfoTitle" xml:space="preserve">
+    <value>Spam details</value>
+  </data>
+  <data name="Spam_ClearAllTitle" xml:space="preserve">
+    <value>Clear all spam?</value>
+  </data>
+  <data name="Spam_ClearAllMessage" xml:space="preserve">
+    <value>All quarantined messages will be deleted. This cannot be undone.</value>
+  </data>
+  <data name="Spam_RestoreFailed" xml:space="preserve">
+    <value>Could not restore the message.</value>
+  </data>
+  <data name="Spam_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Profile_SpamMessages" xml:space="preserve">
+    <value>Spam messages</value>
+  </data>
+  <data name="Profile_SpamMessagesHint" xml:space="preserve">
+    <value>{0} hidden from this chat</value>
+  </data>
+  <data name="Profile_SpamImmune" xml:space="preserve">
+    <value>Never mark as spam</value>
+  </data>
+  <data name="Profile_SpamImmuneHint" xml:space="preserve">
+    <value>Messages from this sender skip the spam check</value>
+  </data>
+  <data name="Profile_SpamImmuneContact" xml:space="preserve">
+    <value>Saved contacts are never checked</value>
+  </data>
+  <data name="Spam_InfoPercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Spam_InfoExplain" xml:space="preserve">
+    <value>Flagged because it scored above the {0} threshold set when it arrived.</value>
+  </data>
+  <data name="Spam_InfoExplainUnknown" xml:space="preserve">
+    <value>Flagged because it scored above the spam threshold when it arrived.</value>
+  </data>
+  <data name="Spam_InfoFrom" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Spam_InfoReceived" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="Spam_InfoThreshold" xml:space="preserve">
+    <value>Threshold then</value>
+  </data>
+  <data name="Spam_InfoModel" xml:space="preserve">
+    <value>Detection model</value>
+  </data>
+  <data name="Spam_InfoModelValue" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Spam_InfoNotRecorded" xml:space="preserve">
+    <value>Not recorded</value>
+  </data>
+  <data name="Spam_ActionRestoreShort" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Spam_ActionReportNotSpam" xml:space="preserve">
+    <value>Report: not spam</value>
+  </data>
+  <data name="Spam_ReportThanks" xml:space="preserve">
+    <value>Thanks! Your report helps improve spam detection.</value>
+  </data>
+  <data name="Spam_ReportFailed" xml:space="preserve">
+    <value>Couldn't send the report. Check your connection and try again.</value>
+  </data>
+  <data name="Spam_ReportSpamConfirmTitle" xml:space="preserve">
+    <value>Report as spam</value>
+  </data>
+  <data name="Spam_ReportHamConfirmTitle" xml:space="preserve">
+    <value>Report as not spam</value>
+  </data>
+  <data name="Spam_ReportConfirmMessage" xml:space="preserve">
+    <value>This text is sent to improve spam detection. Remove anything personal, such as names, codes or addresses, before sending. Phone numbers and links are removed automatically.</value>
+  </data>
+  <data name="Spam_ReportConfirmSend" xml:space="preserve">
+    <value>Send report</value>
+  </data>
+  <data name="Chat_ReportSpam" xml:space="preserve">
+    <value>Report as spam</value>
+  </data>
+  <data name="Settings_Tagline" xml:space="preserve">
+    <value>Your SMS inbox without the noise. Spam is caught and set aside right here, on your phone.</value>
+  </data>
+  <data name="Settings_Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Settings_NotDefault" xml:space="preserve">
+    <value>Not default</value>
+  </data>
+  <data name="Settings_TileModel" xml:space="preserve">
+    <value>Spam model</value>
+  </data>
+  <data name="Settings_TileCaught" xml:space="preserve">
+    <value>Spam caught</value>
+  </data>
+  <data name="Settings_TileCaughtValue" xml:space="preserve">
+    <value>{0} this week</value>
+  </data>
+  <data name="Settings_SectionProtection" xml:space="preserve">
+    <value>Protection</value>
+  </data>
+  <data name="Settings_SectionMessaging" xml:space="preserve">
+    <value>Messaging</value>
+  </data>
+  <data name="Settings_Codes" xml:space="preserve">
+    <value>Verification codes</value>
+  </data>
+  <data name="Settings_CodesHint" xml:space="preserve">
+    <value>Copy buttons and auto-copy</value>
+  </data>
+  <data name="Settings_CodesCardTitle" xml:space="preserve">
+    <value>Codes made easy</value>
+  </data>
+  <data name="Settings_CodesCardText" xml:space="preserve">
+    <value>A code in a new message is shown in bold, with a Copy code button under it. The notification has the same button.</value>
+  </data>
+  <data name="Settings_SectionAutoCopy" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Settings_AutoCopyDynamicNote" xml:space="preserve">
+    <value>Only for a bank's dynamic password. Any other code is copied only when you tap Copy code.</value>
+  </data>
+  <data name="Settings_SectionPersonal" xml:space="preserve">
+    <value>Personalization</value>
+  </data>
+  <data name="Settings_SectionPrivacy" xml:space="preserve">
+    <value>Privacy &amp; about</value>
+  </data>
+  <data name="Settings_Spam" xml:space="preserve">
+    <value>Spam filter</value>
+  </data>
+  <data name="Settings_SpamHint" xml:space="preserve">
+    <value>Sensitivity {0} · Auto-clear {1}</value>
+  </data>
+  <data name="Settings_Sims" xml:space="preserve">
+    <value>SIM cards</value>
+  </data>
+  <data name="Settings_Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Settings_NotificationsHint" xml:space="preserve">
+    <value>Lock screen, sound and vibration</value>
+  </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Settings_AppearanceHint" xml:space="preserve">
+    <value>Theme, accent colour, text size and language</value>
+  </data>
+  <data name="Settings_Privacy" xml:space="preserve">
+    <value>Privacy &amp; storage</value>
+  </data>
+  <data name="Settings_PrivacyHint" xml:space="preserve">
+    <value>On-device only, clear saved data</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Settings_AboutHint" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Settings_AppUpdate" xml:space="preserve">
+    <value>Check for app updates</value>
+  </data>
+  <data name="Settings_AppUpdateHint" xml:space="preserve">
+    <value>Tap to check now</value>
+  </data>
+  <data name="Settings_AppUpdateAvailable" xml:space="preserve">
+    <value>New version available</value>
+  </data>
+  <data name="Settings_AppUpdateAvailableHint" xml:space="preserve">
+    <value>Version {0} · tap to download</value>
+  </data>
+  <data name="Settings_AppUpToDate" xml:space="preserve">
+    <value>You have the latest version</value>
+  </data>
+  <data name="Settings_AboutUpdateHint" xml:space="preserve">
+    <value>Version {0} · update available</value>
+  </data>
+  <data name="Settings_AppUpdateAvailableSizeHint" xml:space="preserve">
+    <value>Version {0} · {1} MB · tap to download</value>
+  </data>
+  <data name="Settings_AppUpdateDownloading" xml:space="preserve">
+    <value>Downloading… {0}% · tap to stop</value>
+  </data>
+  <data name="Settings_AppUpdateReady" xml:space="preserve">
+    <value>Version {0} · tap to install</value>
+  </data>
+  <data name="Settings_AppUpdateInstalling" xml:space="preserve">
+    <value>Installing…</value>
+  </data>
+  <data name="Settings_AppAutoUpdate" xml:space="preserve">
+    <value>Check for updates automatically</value>
+  </data>
+  <data name="Settings_AppAutoUpdateHint" xml:space="preserve">
+    <value>When you open the app, and once a day</value>
+  </data>
+  <data name="AppUpdate_DownloadStopped" xml:space="preserve">
+    <value>Download stopped. Tap to resume</value>
+  </data>
+  <data name="AppUpdate_Damaged" xml:space="preserve">
+    <value>The download was damaged. Tap to try again</value>
+  </data>
+  <data name="AppUpdate_AllowInstall" xml:space="preserve">
+    <value>Allow PayamYar to install updates, then come back</value>
+  </data>
+  <data name="AppUpdate_SignerMismatch" xml:space="preserve">
+    <value>This version is signed differently and can't replace the installed app</value>
+  </data>
+  <data name="AppUpdate_NoStorage" xml:space="preserve">
+    <value>Not enough storage to install the update</value>
+  </data>
+  <data name="AppUpdate_Failed" xml:space="preserve">
+    <value>Update failed. Tap to try again</value>
+  </data>
+  <data name="Settings_FooterTitle" xml:space="preserve">
+    <value>100% on-device processing</value>
+  </data>
+  <data name="Settings_FooterText" xml:space="preserve">
+    <value>Your messages never leave this phone</value>
+  </data>
+  <data name="Settings_CreditMadeWith" xml:space="preserve">
+    <value>Made with</value>
+  </data>
+  <data name="Settings_CreditBy" xml:space="preserve">
+    <value>by</value>
+  </data>
+  <data name="Settings_Days" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Settings_SpamFilter" xml:space="preserve">
+    <value>Spam filtering</value>
+  </data>
+  <data name="Settings_SpamFilterHint" xml:space="preserve">
+    <value>Checks messages from senders not in your contacts</value>
+  </data>
+  <data name="Settings_SectionSensitivity" xml:space="preserve">
+    <value>Sensitivity</value>
+  </data>
+  <data name="Settings_Relaxed" xml:space="preserve">
+    <value>Relaxed</value>
+  </data>
+  <data name="Settings_Balanced" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="Settings_Strict" xml:space="preserve">
+    <value>Strict</value>
+  </data>
+  <data name="Settings_Threshold" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
+  <data name="Settings_SensitivityExplain" xml:space="preserve">
+    <value>Messages scored {0} or higher go to Spam. A lower threshold catches more spam, but may catch real messages too.</value>
+  </data>
+  <data name="Settings_SectionSpamList" xml:space="preserve">
+    <value>Spam list</value>
+  </data>
+  <data name="Settings_AutoClear" xml:space="preserve">
+    <value>Auto-clear</value>
+  </data>
+  <data name="Settings_AutoClearHint" xml:space="preserve">
+    <value>Delete spam older than this</value>
+  </data>
+  <data name="Settings_AutoClearTitle" xml:space="preserve">
+    <value>Auto-clear spam after</value>
+  </data>
+  <data name="Settings_Trusted" xml:space="preserve">
+    <value>Trusted senders</value>
+  </data>
+  <data name="Settings_TrustedHint" xml:space="preserve">
+    <value>{0} senders skip the check</value>
+  </data>
+  <data name="Settings_TrustedNone" xml:space="preserve">
+    <value>None yet</value>
+  </data>
+  <data name="Settings_TrustedEmpty" xml:space="preserve">
+    <value>No trusted senders yet. Use "Restore &amp; trust" on a spam message, or the switch on a chat's profile.</value>
+  </data>
+  <data name="Settings_TrustedRemove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Settings_SectionModel" xml:space="preserve">
+    <value>Detection model</value>
+  </data>
+  <data name="Settings_ModelHint" xml:space="preserve">
+    <value>Runs entirely on this phone</value>
+  </data>
+  <data name="Settings_ModelNone" xml:space="preserve">
+    <value>Not loaded yet</value>
+  </data>
+  <data name="Settings_ModelUpdate" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Settings_ModelUpdateHint" xml:space="preserve">
+    <value>Get a newer detection model</value>
+  </data>
+  <data name="Settings_SectionSims" xml:space="preserve">
+    <value>Active SIM cards</value>
+  </data>
+  <data name="Settings_SimNoName" xml:space="preserve">
+    <value>No carrier name</value>
+  </data>
+  <data name="Settings_SectionSending" xml:space="preserve">
+    <value>Sending</value>
+  </data>
+  <data name="Settings_DefaultSim" xml:space="preserve">
+    <value>Default SIM for new messages</value>
+  </data>
+  <data name="Settings_DefaultSimHint" xml:space="preserve">
+    <value>A new message starts on this SIM</value>
+  </data>
+  <data name="Settings_LockScreen" xml:space="preserve">
+    <value>Show content on lock screen</value>
+  </data>
+  <data name="Settings_LockScreenHint" xml:space="preserve">
+    <value>When off, only the sender is shown while your phone hides sensitive notifications</value>
+  </data>
+  <data name="Settings_SystemNotifications" xml:space="preserve">
+    <value>System notification settings</value>
+  </data>
+  <data name="Settings_SystemNotificationsHint" xml:space="preserve">
+    <value>Sound, vibration and importance</value>
+  </data>
+  <data name="Settings_SpamSilent" xml:space="preserve">
+    <value>Spam stays silent</value>
+  </data>
+  <data name="Settings_SpamSilentHint" xml:space="preserve">
+    <value>Messages sent to Spam never notify you</value>
+  </data>
+  <data name="Settings_SectionTheme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Settings_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings_ThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings_ThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings_SectionLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_PrivacyCardTitle" xml:space="preserve">
+    <value>Everything stays on this phone</value>
+  </data>
+  <data name="Settings_PrivacyCardText" xml:space="preserve">
+    <value>Spam is detected by a model that runs on this phone. Your messages are never uploaded.</value>
+  </data>
+  <data name="Settings_SectionData" xml:space="preserve">
+    <value>Saved data</value>
+  </data>
+  <data name="Settings_ClearSearches" xml:space="preserve">
+    <value>Clear recent searches</value>
+  </data>
+  <data name="Settings_ClearSearchesHint" xml:space="preserve">
+    <value>Remove saved search queries</value>
+  </data>
+  <data name="Settings_ClearSearchesDone" xml:space="preserve">
+    <value>Recent searches cleared</value>
+  </data>
+  <data name="Settings_ClearSpam" xml:space="preserve">
+    <value>Clear spam now</value>
+  </data>
+  <data name="Settings_ClearSpamHint" xml:space="preserve">
+    <value>{0} messages in Spam</value>
+  </data>
+  <data name="Settings_ClearSpamNone" xml:space="preserve">
+    <value>Spam is empty</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>App version</value>
+  </data>
+  <data name="Settings_Licenses" xml:space="preserve">
+    <value>Open-source licenses</value>
+  </data>
+  <data name="Settings_LicensesHint" xml:space="preserve">
+    <value>Libraries this app is built on</value>
+  </data>
+  <data name="Settings_NotificationsOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Settings_NotificationsOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Settings_ContactsOn" xml:space="preserve">
+    <value>Allowed</value>
+  </data>
+  <data name="Settings_ContactsOff" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="Settings_SpamFilterOffHint" xml:space="preserve">
+    <value>Off: every message goes to the inbox</value>
+  </data>
+  <data name="Settings_SpamOffHint" xml:space="preserve">
+    <value>Off · every message goes to the inbox</value>
+  </data>
+  <data name="Settings_Analytics" xml:space="preserve">
+    <value>Spam analytics</value>
+  </data>
+  <data name="Settings_AnalyticsHint" xml:space="preserve">
+    <value>What was caught, when, and how accurately</value>
+  </data>
+  <data name="Settings_AnalyticsEmpty" xml:space="preserve">
+    <value>No spam caught yet. The numbers fill in as spam arrives.</value>
+  </data>
+  <data name="Settings_StatTotal" xml:space="preserve">
+    <value>All time</value>
+  </data>
+  <data name="Settings_StatToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Settings_StatWeek" xml:space="preserve">
+    <value>Last 7 days</value>
+  </data>
+  <data name="Settings_StatMonth" xml:space="preserve">
+    <value>Last 30 days</value>
+  </data>
+  <data name="Settings_SectionDaily" xml:space="preserve">
+    <value>Last 14 days</value>
+  </data>
+  <data name="Settings_SectionConfidence" xml:space="preserve">
+    <value>Confidence</value>
+  </data>
+  <data name="Settings_SectionAccuracy" xml:space="preserve">
+    <value>Accuracy &amp; timing</value>
+  </data>
+  <data name="Settings_SectionTopSenders" xml:space="preserve">
+    <value>Top spam senders</value>
+  </data>
+  <data name="Settings_AccuracyValue" xml:space="preserve">
+    <value>{0} accurate</value>
+  </data>
+  <data name="Settings_AccuracyHint" xml:space="preserve">
+    <value>{0} restored by you as not spam</value>
+  </data>
+  <data name="Settings_AccuracyNone" xml:space="preserve">
+    <value>You haven't restored any as not spam</value>
+  </data>
+  <data name="Settings_BusiestValue" xml:space="preserve">
+    <value>Mostly around {0}</value>
+  </data>
+  <data name="Settings_BusiestHint" xml:space="preserve">
+    <value>When most spam arrives</value>
+  </data>
+  <data name="Settings_RestartTitle" xml:space="preserve">
+    <value>Restart PayamYar?</value>
+  </data>
+  <data name="Settings_RestartMessage" xml:space="preserve">
+    <value>The new language is applied after the app restarts.</value>
+  </data>
+  <data name="Settings_Restart" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="Settings_ClearSpamNote" xml:space="preserve">
+    <value>Spam analytics are kept when spam is cleared.</value>
+  </data>
+  <data name="Notification_HiddenContent" xml:space="preserve">
+    <value>New message</value>
+  </data>
+  <data name="Messages_NotDefaultTitle" xml:space="preserve">
+    <value>PayamYar isn't your SMS app</value>
+  </data>
+  <data name="Messages_NotDefaultText" xml:space="preserve">
+    <value>Android lets only the default SMS app receive and manage your messages. Set PayamYar as the default to see your inbox.</value>
+  </data>
+  <data name="Messages_NotDefaultAction" xml:space="preserve">
+    <value>Set as default</value>
+  </data>
+  <data name="Settings_ChipSms" xml:space="preserve">
+    <value>SMS app</value>
+  </data>
+  <data name="Settings_ChipNotifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Settings_ChipContacts" xml:space="preserve">
+    <value>Contacts</value>
+  </data>
+  <data name="Settings_RestartThemeMessage" xml:space="preserve">
+    <value>The new theme is applied after the app restarts.</value>
+  </data>
+  <data name="Settings_RestartHint" xml:space="preserve">
+    <value>The app restarts to apply a new theme, accent colour, text size, language or calendar.</value>
+  </data>
+  <data name="Settings_SectionCalendar" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="Settings_CalendarLanguage" xml:space="preserve">
+    <value>By language</value>
+  </data>
+  <data name="Settings_CalendarSolar" xml:space="preserve">
+    <value>Solar</value>
+  </data>
+  <data name="Settings_CalendarGregorian" xml:space="preserve">
+    <value>Gregorian</value>
+  </data>
+  <data name="Settings_RestartCalendarMessage" xml:space="preserve">
+    <value>The new calendar is applied after the app restarts.</value>
+  </data>
+  <data name="Settings_ModelUpdateAvailable" xml:space="preserve">
+    <value>Update available</value>
+  </data>
+  <data name="Settings_ModelUpdateAvailableHint" xml:space="preserve">
+    <value>Version {0} · {1} · tap to install</value>
+  </data>
+  <data name="Settings_ModelChecking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="Settings_ModelUpToDate" xml:space="preserve">
+    <value>You have the latest model</value>
+  </data>
+  <data name="Settings_ModelCheckFailed" xml:space="preserve">
+    <value>Couldn't check for updates. Try again later.</value>
+  </data>
+  <data name="Settings_ModelDownloading" xml:space="preserve">
+    <value>Downloading {0}…</value>
+  </data>
+  <data name="Settings_ModelInstalled" xml:space="preserve">
+    <value>Spam model updated to version {0}</value>
+  </data>
+  <data name="Settings_ModelInstallFailed" xml:space="preserve">
+    <value>The update couldn't be installed. Try again later.</value>
+  </data>
+  <data name="Settings_Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Notification_ChannelSpamDigest" xml:space="preserve">
+    <value>Spam summary</value>
+  </data>
+  <data name="Notification_ChannelSpamDigestDescription" xml:space="preserve">
+    <value>A quiet daily note of the spam that was caught</value>
+  </data>
+  <data name="Notification_ChannelUpdates" xml:space="preserve">
+    <value>App updates</value>
+  </data>
+  <data name="Notification_ChannelUpdatesDescription" xml:space="preserve">
+    <value>When a new version of PayamYar is out</value>
+  </data>
+  <data name="Notification_UpdateTitle" xml:space="preserve">
+    <value>PayamYar {0} is available</value>
+  </data>
+  <data name="Notification_UpdateText" xml:space="preserve">
+    <value>Tap to update</value>
+  </data>
+  <data name="Spam_DigestTitleTodayOne" xml:space="preserve">
+    <value>1 spam message detected today</value>
+  </data>
+  <data name="Spam_DigestTitleToday" xml:space="preserve">
+    <value>{0} spam messages detected today</value>
+  </data>
+  <data name="Spam_DigestTitleOne" xml:space="preserve">
+    <value>1 spam message detected in the last day</value>
+  </data>
+  <data name="Spam_DigestTitle" xml:space="preserve">
+    <value>{0} spam messages detected in the last day</value>
+  </data>
+  <data name="Spam_DigestFromOne" xml:space="preserve">
+    <value>From {0}</value>
+  </data>
+  <data name="Spam_DigestFromTwo" xml:space="preserve">
+    <value>From {0} and {1}</value>
+  </data>
+  <data name="Spam_DigestFromMany" xml:space="preserve">
+    <value>From {0}, {1} and {2} more</value>
+  </data>
+  <data name="Settings_SectionDigest" xml:space="preserve">
+    <value>Daily summary</value>
+  </data>
+  <data name="Settings_Digest" xml:space="preserve">
+    <value>Daily spam summary</value>
+  </data>
+  <data name="Settings_DigestHint" xml:space="preserve">
+    <value>A silent notification on days spam was caught</value>
+  </data>
+  <data name="Settings_DigestTime" xml:space="preserve">
+    <value>Summary time</value>
+  </data>
+  <data name="Settings_DigestTimeHint" xml:space="preserve">
+    <value>Android may show it a few minutes late</value>
+  </data>
+  <data name="Profile_Block" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="Profile_BlockHint" xml:space="preserve">
+    <value>Drop their messages without a notification</value>
+  </data>
+  <data name="Profile_Unblock" xml:space="preserve">
+    <value>Unblock</value>
+  </data>
+  <data name="Profile_UnblockHint" xml:space="preserve">
+    <value>Blocked: their messages are dropped</value>
+  </data>
+  <data name="Profile_BlockConfirmTitle" xml:space="preserve">
+    <value>Block {0}?</value>
+  </data>
+  <data name="Profile_BlockConfirmMessage" xml:space="preserve">
+    <value>Their new messages will be dropped as they arrive: not saved, not shown anywhere and no notification. This conversation stays, and calls are not blocked.</value>
+  </data>
+  <data name="Profile_BlockConfirm" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="Profile_Blocked" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="Profile_Unblocked" xml:space="preserve">
+    <value>Unblocked</value>
+  </data>
+  <data name="Chat_Unblock" xml:space="preserve">
+    <value>Unblock sender</value>
+  </data>
+  <data name="Chat_NoReply" xml:space="preserve">
+    <value>This sender doesn't accept replies</value>
+  </data>
+  <data name="Chat_SendingIn" xml:space="preserve">
+    <value>Sending in {0}s</value>
+  </data>
+  <data name="Chat_Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Chat_ScheduledBar" xml:space="preserve">
+    <value>{0} scheduled · next {1}</value>
+  </data>
+  <data name="Chat_ScheduleTitle" xml:space="preserve">
+    <value>Send later</value>
+  </data>
+  <data name="Schedule_OneHour" xml:space="preserve">
+    <value>In an hour</value>
+  </data>
+  <data name="Schedule_ThisEvening" xml:space="preserve">
+    <value>This evening</value>
+  </data>
+  <data name="Schedule_TomorrowMorning" xml:space="preserve">
+    <value>Tomorrow morning</value>
+  </data>
+  <data name="Schedule_TomorrowEvening" xml:space="preserve">
+    <value>Tomorrow evening</value>
+  </data>
+  <data name="Schedule_Custom" xml:space="preserve">
+    <value>Pick date and time…</value>
+  </data>
+  <data name="Chat_Scheduled" xml:space="preserve">
+    <value>Scheduled for {0}</value>
+  </data>
+  <data name="Chat_ScheduledInexact" xml:space="preserve">
+    <value>Scheduled for {0}; it may go out a few minutes late</value>
+  </data>
+  <data name="Chat_ScheduleEmpty" xml:space="preserve">
+    <value>Type a message first</value>
+  </data>
+  <data name="Chat_DeleteFailed" xml:space="preserve">
+    <value>Could not delete. Make sure this is your default SMS app</value>
+  </data>
+  <data name="Chat_ScheduleTooSoon" xml:space="preserve">
+    <value>Pick a time at least a minute ahead</value>
+  </data>
+  <data name="Chat_ScheduledTitle" xml:space="preserve">
+    <value>Scheduled messages</value>
+  </data>
+  <data name="Chat_ScheduledSendNow" xml:space="preserve">
+    <value>Send now</value>
+  </data>
+  <data name="Chat_ScheduledChangeTime" xml:space="preserve">
+    <value>Change time</value>
+  </data>
+  <data name="Chat_ScheduledDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Chat_ExactAlarmTitle" xml:space="preserve">
+    <value>Send at the exact minute?</value>
+  </data>
+  <data name="Chat_ExactAlarmMessage" xml:space="preserve">
+    <value>Android may delay scheduled messages by a few minutes unless you allow Alarms &amp; reminders for this app.</value>
+  </data>
+  <data name="Chat_ExactAlarmOpen" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="Chat_ExactAlarmLater" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Settings_Sending" xml:space="preserve">
+    <value>Sending</value>
+  </data>
+  <data name="Settings_SendingHint" xml:space="preserve">
+    <value>Send delay, scheduled messages</value>
+  </data>
+  <data name="Settings_SendDelay" xml:space="preserve">
+    <value>Send delay</value>
+  </data>
+  <data name="Settings_SendDelayHint" xml:space="preserve">
+    <value>Hold a message for a few seconds so you can undo it</value>
+  </data>
+  <data name="Settings_CharCounter" xml:space="preserve">
+    <value>Character counter</value>
+  </data>
+  <data name="Settings_CharCounterHint" xml:space="preserve">
+    <value>Shows the characters left in the current part and the number of parts above the send button</value>
+  </data>
+  <data name="Settings_SendDelayOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Settings_SendDelayValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Settings_ScheduleHint" xml:space="preserve">
+    <value>Long-press the send button to schedule a message</value>
+  </data>
+  <data name="Settings_ExactAlarms" xml:space="preserve">
+    <value>Exact timing</value>
+  </data>
+  <data name="Settings_ExactAlarmsOn" xml:space="preserve">
+    <value>Scheduled messages go out at the minute you chose</value>
+  </data>
+  <data name="Settings_ExactAlarmsOff" xml:space="preserve">
+    <value>Allow alarms so messages go out on time. Tap to allow</value>
+  </data>
+  <data name="Folder_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Folder_Smart_Unread" xml:space="preserve">
+    <value>Unread</value>
+  </data>
+  <data name="Folder_Smart_Contacts" xml:space="preserve">
+    <value>Contacts</value>
+  </data>
+  <data name="Folder_Smart_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Folder_Smart_Senders" xml:space="preserve">
+    <value>Senders</value>
+  </data>
+  <data name="Folder_Smart_Codes" xml:space="preserve">
+    <value>Codes</value>
+  </data>
+  <data name="Folder_Smart_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Folder_Smart_Drafts" xml:space="preserve">
+    <value>Drafts</value>
+  </data>
+  <data name="Folder_Smart_Pinned" xml:space="preserve">
+    <value>Pinned</value>
+  </data>
+  <data name="Folder_SmartHint_Unread" xml:space="preserve">
+    <value>Conversations you have not read</value>
+  </data>
+  <data name="Folder_SmartHint_Contacts" xml:space="preserve">
+    <value>People in your contacts</value>
+  </data>
+  <data name="Folder_SmartHint_Unknown" xml:space="preserve">
+    <value>Numbers that are not in your contacts</value>
+  </data>
+  <data name="Folder_SmartHint_Senders" xml:space="preserve">
+    <value>Banks, operators and services that write under a name</value>
+  </data>
+  <data name="Folder_SmartHint_Codes" xml:space="preserve">
+    <value>Conversations whose last message has a code</value>
+  </data>
+  <data name="Folder_SmartHint_Failed" xml:space="preserve">
+    <value>Messages that could not be sent</value>
+  </data>
+  <data name="Folder_SmartHint_Drafts" xml:space="preserve">
+    <value>Messages you started and did not send</value>
+  </data>
+  <data name="Folder_SmartHint_Pinned" xml:space="preserve">
+    <value>Your pinned conversations</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>No conversations in this folder</value>
+  </data>
+  <data name="Folder_AddTo" xml:space="preserve">
+    <value>Add to folder</value>
+  </data>
+  <data name="Folder_New" xml:space="preserve">
+    <value>New folder</value>
+  </data>
+  <data name="Folder_NameHint" xml:space="preserve">
+    <value>Folder name</value>
+  </data>
+  <data name="Folder_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Folder_MarkRead" xml:space="preserve">
+    <value>Mark all as read</value>
+  </data>
+  <data name="Folder_Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Folder_Delete" xml:space="preserve">
+    <value>Delete folder</value>
+  </data>
+  <data name="Folder_DeleteTitle" xml:space="preserve">
+    <value>Delete this folder?</value>
+  </data>
+  <data name="Folder_DeleteMessage" xml:space="preserve">
+    <value>The conversations in it are not deleted.</value>
+  </data>
+  <data name="Settings_Folders" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="Settings_FoldersHint" xml:space="preserve">
+    <value>Tabs for your inbox</value>
+  </data>
+  <data name="Folder_SectionYours" xml:space="preserve">
+    <value>Your folders</value>
+  </data>
+  <data name="Folder_SectionSmart" xml:space="preserve">
+    <value>Smart folders</value>
+  </data>
+  <data name="Folder_SectionOptions" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Folder_NoneYet" xml:space="preserve">
+    <value>No folders yet. Make one to sort your inbox.</value>
+  </data>
+  <data name="Folder_Conversations" xml:space="preserve">
+    <value>{0} conversations</value>
+  </data>
+  <data name="Folder_OptBar" xml:space="preserve">
+    <value>Show folder tabs</value>
+  </data>
+  <data name="Folder_OptBarHint" xml:space="preserve">
+    <value>Hide them without deleting the folders</value>
+  </data>
+  <data name="Folder_OptCounts" xml:space="preserve">
+    <value>Unread counts</value>
+  </data>
+  <data name="Folder_OptCountsHint" xml:space="preserve">
+    <value>Show the number on each tab</value>
+  </data>
+  <data name="Folder_OptRemember" xml:space="preserve">
+    <value>Remember the last folder</value>
+  </data>
+  <data name="Folder_OptRememberHint" xml:space="preserve">
+    <value>Open the inbox on the folder you left it on</value>
+  </data>
+  <data name="Folder_EditTitle" xml:space="preserve">
+    <value>Edit folder</value>
+  </data>
+  <data name="Folder_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Folder_Icon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="Folder_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Folder_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Folder_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Folder_ProfileNone" xml:space="preserve">
+    <value>Not in a folder</value>
+  </data>
+  <data name="Folder_NameRequired" xml:space="preserve">
+    <value>Give the folder a name</value>
+  </data>
+  <data name="Folder_MarkReadTitle" xml:space="preserve">
+    <value>Mark all as read?</value>
+  </data>
+  <data name="Folder_MarkReadMessage" xml:space="preserve">
+    <value>Every conversation in {0} will be marked as read.</value>
+  </data>
+  <data name="Picker_DateTitle" xml:space="preserve">
+    <value>Pick a day</value>
+  </data>
+  <data name="Picker_TimeTitle" xml:space="preserve">
+    <value>Pick a time</value>
+  </data>
+  <data name="Picker_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Chat_BlockedHint" xml:space="preserve">
+    <value>You blocked this sender, so their messages are dropped</value>
+  </data>
+  <data name="Settings_Blocked" xml:space="preserve">
+    <value>Blocked senders</value>
+  </data>
+  <data name="Settings_BlockedHint" xml:space="preserve">
+    <value>{0} blocked</value>
+  </data>
+  <data name="Settings_BlockedNone" xml:space="preserve">
+    <value>No one is blocked</value>
+  </data>
+  <data name="Settings_BlockedNote" xml:space="preserve">
+    <value>Messages from these senders are dropped as they arrive, without a notification. Calls are not blocked.</value>
+  </data>
+  <data name="Settings_BlockedEmpty" xml:space="preserve">
+    <value>No blocked senders. You can block someone from their profile.</value>
+  </data>
+  <data name="Settings_BlockedUnblock" xml:space="preserve">
+    <value>Unblock</value>
+  </data>
+  <data name="TextMenu_Cut" xml:space="preserve">
+    <value>Cut</value>
+  </data>
+  <data name="TextMenu_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="TextMenu_Paste" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="TextMenu_SelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="Settings_SectionAccent" xml:space="preserve">
+    <value>Accent colour</value>
+  </data>
+  <data name="Settings_RestartAccentMessage" xml:space="preserve">
+    <value>The new accent colour is applied after the app restarts.</value>
+  </data>
+  <data name="Settings_SectionAppIcon" xml:space="preserve">
+    <value>App icon</value>
+  </data>
+  <data name="Settings_IconPayamYar" xml:space="preserve">
+    <value>Bubble</value>
+  </data>
+  <data name="Settings_IconStock" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="Settings_IconChanged" xml:space="preserve">
+    <value>The home screen may take a moment to update. Some launchers move or remove the shortcut on the home screen.</value>
+  </data>
+  <data name="Accent_Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Accent_Teal" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="Accent_Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Accent_Indigo" xml:space="preserve">
+    <value>Indigo</value>
+  </data>
+  <data name="Accent_Purple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Accent_Pink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="Accent_Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Accent_Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Accent_Amber" xml:space="preserve">
+    <value>Amber</value>
+  </data>
+  <data name="Accent_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Accent_Graphite" xml:space="preserve">
+    <value>Graphite</value>
+  </data>
+  <data name="Settings_SectionTextSize" xml:space="preserve">
+    <value>Text size</value>
+  </data>
+  <data name="Settings_TextSizeSmall" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Settings_TextSizeDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Settings_TextSizeLarge" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Settings_TextSizeLargest" xml:space="preserve">
+    <value>Largest</value>
+  </data>
+  <data name="Settings_RestartTextSizeMessage" xml:space="preserve">
+    <value>The new text size is applied after the app restarts.</value>
+  </data>
+  <data name="Chat_LinkOpenFailed" xml:space="preserve">
+    <value>No app can open this link.</value>
+  </data>
+  <data name="Chat_CopyCode" xml:space="preserve">
+    <value>Copy code</value>
+  </data>
+  <data name="Chat_CopyDynamicPassword" xml:space="preserve">
+    <value>Copy password</value>
+  </data>
+  <data name="Chat_CodeCopied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="Notification_CopyCode" xml:space="preserve">
+    <value>Copy code</value>
+  </data>
+  <data name="Notification_CopyDynamicPassword" xml:space="preserve">
+    <value>Copy password</value>
+  </data>
+  <data name="Notification_CodeCopied" xml:space="preserve">
+    <value>Code copied</value>
+  </data>
+  <data name="Notification_CodeLabel" xml:space="preserve">
+    <value>Verification code</value>
+  </data>
+  <data name="Settings_AutoCopyDynamic" xml:space="preserve">
+    <value>Copy dynamic passwords</value>
+  </data>
+  <data name="Settings_AutoCopyDynamicHint" xml:space="preserve">
+    <value>Copies a bank's dynamic password the moment its message arrives.</value>
+  </data>
+  <data name="Chat_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Chat_CopyLink" xml:space="preserve">
+    <value>Copy link</value>
+  </data>
+  <data name="Chat_OpenInBrowser" xml:space="preserve">
+    <value>Open in browser</value>
+  </data>
+  <data name="Share_Title" xml:space="preserve">
+    <value>Share to</value>
+  </data>
+  <data name="Share_SearchHint" xml:space="preserve">
+    <value>Search chats or type a number…</value>
+  </data>
+  <data name="Share_Empty" xml:space="preserve">
+    <value>No conversations yet. Type a number above to start one.</value>
+  </data>
+  <data name="Chat_Unconfirmed" xml:space="preserve">
+    <value>Not confirmed · Send again</value>
+  </data>
+  <data name="Chat_InfoUnconfirmed" xml:space="preserve">
+    <value>Not confirmed</value>
+  </data>
+  <data name="Chat_ResendTitle" xml:space="preserve">
+    <value>Send again?</value>
+  </data>
+  <data name="Chat_ResendUnconfirmedMessage" xml:space="preserve">
+    <value>The phone never confirmed whether this message went out. It may already have been delivered, and sending it again could deliver it twice.</value>
+  </data>
+  <data name="Chat_ResendButton" xml:space="preserve">
+    <value>Send again</value>
+  </data>
+  <data name="Chat_StillSendingTitle" xml:space="preserve">
+    <value>Still sending</value>
+  </data>
+  <data name="Chat_StillSendingMessage" xml:space="preserve">
+    <value>The same message is still being sent. Sending it again could deliver it twice.</value>
+  </data>
+  <data name="Chat_SendAnyway" xml:space="preserve">
+    <value>Send anyway</value>
+  </data>
+  <data name="Chat_OpenConversation" xml:space="preserve">
+    <value>Open conversation</value>
+  </data>
+  <data name="Settings_DeliveryReports" xml:space="preserve">
+    <value>Delivery reports</value>
+  </data>
+  <data name="Settings_DeliveryReportsHint" xml:space="preserve">
+    <value>Notify when a message you sent is delivered, or the carrier gives up on it</value>
+  </data>
+  <data name="Notification_ChannelDelivery" xml:space="preserve">
+    <value>Delivery reports</value>
+  </data>
+  <data name="Notification_ChannelDeliveryDescription" xml:space="preserve">
+    <value>Whether the messages you sent reached the phone</value>
+  </data>
+  <data name="Notification_DeliveredTo" xml:space="preserve">
+    <value>Delivered to {0}</value>
+  </data>
+  <data name="Notification_NotDeliveredTo" xml:space="preserve">
+    <value>Not delivered to {0}</value>
+  </data>
+  <data name="Notification_DeliveredHidden" xml:space="preserve">
+    <value>Message delivered</value>
+  </data>
+  <data name="Notification_NotDeliveredHidden" xml:space="preserve">
+    <value>Message not delivered</value>
+  </data>
+  <data name="Inbox_DraftPreview" xml:space="preserve">
+    <value>Draft: {0}</value>
+  </data>
+  <data name="Settings_Trash" xml:space="preserve">
+    <value>Trash</value>
+  </data>
+  <data name="Settings_TrashHint" xml:space="preserve">
+    <value>Restore deleted messages</value>
+  </data>
+  <data name="Trash_Note" xml:space="preserve">
+    <value>Deleted messages stay here for {0} days, then are erased for good.</value>
+  </data>
+  <data name="Trash_Empty" xml:space="preserve">
+    <value>The trash is empty.</value>
+  </data>
+  <data name="Trash_Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Trash_DeleteForever" xml:space="preserve">
+    <value>Delete for good</value>
+  </data>
+  <data name="Trash_EmptyAll" xml:space="preserve">
+    <value>Empty trash</value>
+  </data>
+  <data name="Trash_EmptyAllTitle" xml:space="preserve">
+    <value>Empty the trash?</value>
+  </data>
+  <data name="Trash_EmptyAllMessage" xml:space="preserve">
+    <value>Everything in it will be erased for good.</value>
+  </data>
+  <data name="Trash_EmptyAllButton" xml:space="preserve">
+    <value>Empty</value>
+  </data>
+  <data name="Trash_DeleteForeverTitle" xml:space="preserve">
+    <value>Delete for good?</value>
+  </data>
+  <data name="Trash_DeleteForeverMessage" xml:space="preserve">
+    <value>This cannot be undone.</value>
+  </data>
+  <data name="Trash_MessageCount" xml:space="preserve">
+    <value>{0} messages</value>
+  </data>
+  <data name="Trash_DaysLeft" xml:space="preserve">
+    <value>{0} days left</value>
+  </data>
+  <data name="Trash_Restored" xml:space="preserve">
+    <value>Restored</value>
+  </data>
+  <data name="Trash_RestoreFailed" xml:space="preserve">
+    <value>Could not restore. Is PayamYar the default SMS app?</value>
+  </data>
+  <data name="Emoji_Recent" xml:space="preserve">
+    <value>Recent</value>
+  </data>
+  <data name="Emoji_Smileys" xml:space="preserve">
+    <value>Smileys &amp; Emotion</value>
+  </data>
+  <data name="Emoji_People" xml:space="preserve">
+    <value>People &amp; Body</value>
+  </data>
+  <data name="Emoji_Animals" xml:space="preserve">
+    <value>Animals &amp; Nature</value>
+  </data>
+  <data name="Emoji_Food" xml:space="preserve">
+    <value>Food &amp; Drink</value>
+  </data>
+  <data name="Emoji_Travel" xml:space="preserve">
+    <value>Travel &amp; Places</value>
+  </data>
+  <data name="Emoji_Activities" xml:space="preserve">
+    <value>Activities</value>
+  </data>
+  <data name="Emoji_Objects" xml:space="preserve">
+    <value>Objects</value>
+  </data>
+  <data name="Emoji_Symbols" xml:space="preserve">
+    <value>Symbols</value>
+  </data>
+  <data name="Emoji_Flags" xml:space="preserve">
+    <value>Flags</value>
+  </data>
+  <data name="Emoji_Backspace" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Settings_ScanHistory" xml:space="preserve">
+    <value>Scan existing messages</value>
+  </data>
+  <data name="Settings_ScanHistoryHint" xml:space="preserve">
+    <value>Find spam already in your inbox</value>
+  </data>
+  <data name="Scan_EmptyLink" xml:space="preserve">
+    <value>Scan messages you already have</value>
+  </data>
+  <data name="Scan_Title" xml:space="preserve">
+    <value>Scan for spam</value>
+  </data>
+  <data name="Scan_Intro" xml:space="preserve">
+    <value>Checks the messages you've received. Nothing is moved until you approve it.</value>
+  </data>
+  <data name="Scan_Total" xml:space="preserve">
+    <value>{0} received messages</value>
+  </data>
+  <data name="Scan_Skipped" xml:space="preserve">
+    <value>Skipped: contacts, trusted senders and {0} messages you kept before</value>
+  </data>
+  <data name="Scan_FilterOff" xml:space="preserve">
+    <value>Turn on the spam filter to scan.</value>
+  </data>
+  <data name="Scan_Start" xml:space="preserve">
+    <value>Start scan</value>
+  </data>
+  <data name="Scan_Reading" xml:space="preserve">
+    <value>Reading your messages…</value>
+  </data>
+  <data name="Scan_Progress" xml:space="preserve">
+    <value>Checked {0} of {1}</value>
+  </data>
+  <data name="Scan_Found" xml:space="preserve">
+    <value>{0} found</value>
+  </data>
+  <data name="Scan_Background" xml:space="preserve">
+    <value>You can leave this screen; the scan keeps going.</value>
+  </data>
+  <data name="Scan_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Scan_StoppedAt" xml:space="preserve">
+    <value>Stopped at {0} of {1}. {2} found so far.</value>
+  </data>
+  <data name="Scan_StoppedNote" xml:space="preserve">
+    <value>Stopped at {0} of {1}.</value>
+  </data>
+  <data name="Scan_Running" xml:space="preserve">
+    <value>Scanning… {0}</value>
+  </data>
+  <data name="Scan_Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Scan_Discard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="Scan_DiscardTitle" xml:space="preserve">
+    <value>Discard the scan results?</value>
+  </data>
+  <data name="Scan_DiscardBody" xml:space="preserve">
+    <value>Nothing will be moved. You can scan again any time.</value>
+  </data>
+  <data name="Scan_None" xml:space="preserve">
+    <value>No spam found in {0} messages</value>
+  </data>
+  <data name="Scan_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Scan_ModelFailed" xml:space="preserve">
+    <value>The spam model couldn't be loaded, so nothing was checked.</value>
+  </data>
+  <data name="Scan_Failed" xml:space="preserve">
+    <value>The scan couldn't finish. Nothing was moved.</value>
+  </data>
+  <data name="Scan_SaveFailed" xml:space="preserve">
+    <value>The scan results couldn't be saved. Nothing was moved.</value>
+  </data>
+  <data name="Scan_Unchecked" xml:space="preserve">
+    <value>{0} messages couldn't be checked.</value>
+  </data>
+  <data name="Scan_Pending" xml:space="preserve">
+    <value>Scan results are waiting for your review</value>
+  </data>
+  <data name="Scan_ReviewHeader" xml:space="preserve">
+    <value>{0} messages from {1} senders look like spam</value>
+  </data>
+  <data name="Scan_Messages" xml:space="preserve">
+    <value>{0} messages</value>
+  </data>
+  <data name="Scan_FilterAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Scan_FilterStrong" xml:space="preserve">
+    <value>Likely spam</value>
+  </data>
+  <data name="Scan_FilterMaybe" xml:space="preserve">
+    <value>Maybe</value>
+  </data>
+  <data name="Scan_SectionMaybe" xml:space="preserve">
+    <value>Maybe spam, not selected</value>
+  </data>
+  <data name="Scan_MoreFromSender" xml:space="preserve">
+    <value>{0} more from this sender, not selected</value>
+  </data>
+  <data name="Scan_NotSpam" xml:space="preserve">
+    <value>Not spam</value>
+  </data>
+  <data name="Scan_NotSpamAsk" xml:space="preserve">
+    <value>Report it so the filter improves? Numbers and links are removed.</value>
+  </data>
+  <data name="Scan_Report" xml:space="preserve">
+    <value>Report</value>
+  </data>
+  <data name="Scan_NoReport" xml:space="preserve">
+    <value>No need to report</value>
+  </data>
+  <data name="Scan_ReportSpam" xml:space="preserve">
+    <value>Report as spam</value>
+  </data>
+  <data name="Scan_ReportNotSpam" xml:space="preserve">
+    <value>Report as not spam</value>
+  </data>
+  <data name="Scan_TrustSender" xml:space="preserve">
+    <value>Trust this sender</value>
+  </data>
+  <data name="Scan_Move" xml:space="preserve">
+    <value>Move {0} to Spam</value>
+  </data>
+  <data name="Scan_MoveTitle" xml:space="preserve">
+    <value>Move {0} messages to Spam?</value>
+  </data>
+  <data name="Scan_MoveBody" xml:space="preserve">
+    <value>They'll be deleted on {0} unless you restore them.</value>
+  </data>
+  <data name="Scan_MoveThreads" xml:space="preserve">
+    <value>{0} conversations will leave the inbox.</value>
+  </data>
+  <data name="Scan_AlsoReport" xml:space="preserve">
+    <value>Also report them as spam</value>
+  </data>
+  <data name="Scan_MoveConfirm" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="Scan_Moving" xml:space="preserve">
+    <value>Moving messages to Spam…</value>
+  </data>
+  <data name="Scan_NeedDefaultApp" xml:space="preserve">
+    <value>Make PayamYar your default SMS app to move messages.</value>
+  </data>
+  <data name="Scan_NothingMoved" xml:space="preserve">
+    <value>No message was moved: they changed since the scan. Scan again to check them.</value>
+  </data>
+  <data name="Scan_Moved" xml:space="preserve">
+    <value>{0} messages moved to Spam</value>
+  </data>
+  <data name="Scan_Restoring" xml:space="preserve">
+    <value>Putting {0} messages back in the inbox…</value>
+  </data>
+  <data name="Scan_Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Scan_Changed" xml:space="preserve">
+    <value>{0} messages changed since the scan and were left in place</value>
+  </data>
+  <data name="Scan_BatchTitle" xml:space="preserve">
+    <value>Scanned spam</value>
+  </data>
+  <data name="Scan_Batch" xml:space="preserve">
+    <value>Scan · {0} messages from {1} senders</value>
+  </data>
+  <data name="Scan_BatchExpires" xml:space="preserve">
+    <value>Deleted on {0}</value>
+  </data>
+  <data name="Scan_RestoreAll" xml:space="preserve">
+    <value>Restore all</value>
+  </data>
+  <data name="Scan_RestoreAllTitle" xml:space="preserve">
+    <value>Restore {0} messages?</value>
+  </data>
+  <data name="Scan_RestoreAllBody" xml:space="preserve">
+    <value>They go back to the inbox, and later scans leave them out.</value>
+  </data>
+  <data name="Profile_Tag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Profile_TagTitle" xml:space="preserve">
+    <value>Tag for this number</value>
+  </data>
+  <data name="Profile_TagHint" xml:space="preserve">
+    <value>Tag (leave empty to remove)</value>
+  </data>
+  <data name="Settings_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Settings_TagsNone" xml:space="preserve">
+    <value>No tags yet. Save them to a file to keep them safe</value>
+  </data>
+  <data name="Settings_TagsHint" xml:space="preserve">
+    <value>{0} saved. Back up or restore them</value>
+  </data>
+  <data name="Tags_Export" xml:space="preserve">
+    <value>Save tags to a file</value>
+  </data>
+  <data name="Tags_Import" xml:space="preserve">
+    <value>Restore tags from a file</value>
+  </data>
+  <data name="Tags_Exported" xml:space="preserve">
+    <value>{0} tags saved to the file</value>
+  </data>
+  <data name="Tags_Imported" xml:space="preserve">
+    <value>{0} tags restored</value>
+  </data>
+  <data name="Tags_NoneToExport" xml:space="preserve">
+    <value>There are no tags to save yet</value>
+  </data>
+  <data name="Tags_ImportEmpty" xml:space="preserve">
+    <value>No tags found in that file</value>
+  </data>
+  <data name="Tags_Failed" xml:space="preserve">
+    <value>Could not read or write that file</value>
+  </data>
+  <data name="App_Name" xml:space="preserve">
+    <value>PayamYar</value>
+  </data>
+  <data name="Settings_CreditAuthor" xml:space="preserve">
+    <value>Mostafa Mandegari</value>
+  </data>
+  <data name="Settings_CreditBasedOn" xml:space="preserve">
+    <value>Based on Gheychi by MahdiyarGHD</value>
+  </data>
+</root>

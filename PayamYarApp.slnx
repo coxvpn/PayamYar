@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/PayamYar.App/PayamYar.App.csproj" />
+  <Project Path="src/PayamYar.Core/PayamYar.Core.csproj" />
+  <Project Path="src/PayamYar.Infrastructure/PayamYar.Infrastructure.csproj" />
+  <Project Path="tests/PayamYar.Core.Tests/PayamYar.Core.Tests.csproj" />
+  <Project Path="tests/PayamYar.Infrastructure.Tests/PayamYar.Infrastructure.Tests.csproj" />
+</Solution>

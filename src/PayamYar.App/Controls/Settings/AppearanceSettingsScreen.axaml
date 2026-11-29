@@ -1,0 +1,106 @@
+<settings:SettingsScreen xmlns="https://github.com/avaloniaui"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:loc="clr-namespace:PayamYar.App.Localization"
+                         xmlns:settings="clr-namespace:PayamYar.App.Controls.Settings"
+                         x:Class="PayamYar.App.Controls.Settings.AppearanceSettingsScreen">
+    <Grid Classes="screen" RowDefinitions="Auto,*">
+        <settings:SettingsHeader Title="{loc:Translate Settings_Appearance}" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+            <StackPanel Margin="0,0,0,24">
+                <TextBlock Text="{settings:UpperTranslate Settings_SectionTheme}" Classes="sectionTitle" Margin="26,4,16,8" />
+                <Border Classes="card" Padding="10">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Border x:Name="ThemeSystem" Grid.Column="0" Classes="segment" Tapped="OnThemeTapped">
+                            <TextBlock Text="{loc:Translate Settings_System}" Classes="segmentTitle" />
+                        </Border>
+                        <Border x:Name="ThemeLight" Grid.Column="1" Classes="segment" Tapped="OnThemeTapped">
+                            <TextBlock Text="{loc:Translate Settings_ThemeLight}" Classes="segmentTitle" />
+                        </Border>
+                        <Border x:Name="ThemeDark" Grid.Column="2" Classes="segment" Tapped="OnThemeTapped">
+                            <TextBlock Text="{loc:Translate Settings_ThemeDark}" Classes="segmentTitle" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="{settings:UpperTranslate Settings_SectionAccent}" Classes="sectionTitle" />
+                <Border Classes="card" Padding="6,14,6,6">
+                    <UniformGrid x:Name="AccentGrid" Columns="5" />
+                </Border>
+
+                <TextBlock Text="{settings:UpperTranslate Settings_SectionAppIcon}" Classes="sectionTitle" />
+                <Border Classes="card" Padding="10">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Border x:Name="IconPayamYar" Grid.Column="0" Classes="segment" Tapped="OnIconTapped">
+                            <StackPanel Spacing="8">
+                                <Border Width="56" Height="56" CornerRadius="16" Background="#3D8BFD">
+                                    <Path Width="28" Height="28" Stretch="Uniform" Fill="White"
+                                          Data="F0 M45,32 H63 A14,14 0 0 1 77,46 V56 A14,14 0 0 1 63,70 H46 L33,81 V46 A14,14 0 0 1 45,32 Z M41.8,51 a3.2,3.2 0 1 0 6.4,0 a3.2,3.2 0 1 0 -6.4,0 Z M51.8,51 a3.2,3.2 0 1 0 6.4,0 a3.2,3.2 0 1 0 -6.4,0 Z M61.8,51 a3.2,3.2 0 1 0 6.4,0 a3.2,3.2 0 1 0 -6.4,0 Z" />
+                                </Border>
+                                <TextBlock Text="{loc:Translate Settings_IconPayamYar}" Classes="segmentTitle" />
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="IconStock" Grid.Column="1" Classes="segment" Tapped="OnIconTapped">
+                            <StackPanel Spacing="8">
+                                <Border Width="56" Height="56" CornerRadius="16" Background="#1A73E8">
+                                    <Path Width="28" Height="28" Stretch="Uniform" Fill="White"
+                                          Data="F0 M42,30 H66 A12,12 0 0 1 78,42 V60 A12,12 0 0 1 66,72 H42 L30,84 V42 A12,12 0 0 1 42,30 Z M43,49 Q54,64 65,49 Q54,56.5 43,49 Z" />
+                                </Border>
+                                <TextBlock Text="{loc:Translate Settings_IconStock}" Classes="segmentTitle" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="{settings:UpperTranslate Settings_SectionTextSize}" Classes="sectionTitle" />
+                <Border Classes="card" Padding="10">
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                        <Border x:Name="TextSizeSmall" Grid.Column="0" Classes="segment" Tapped="OnTextSizeTapped">
+                            <TextBlock Text="{loc:Translate Settings_TextSizeSmall}" Classes="segmentTitle" />
+                        </Border>
+                        <Border x:Name="TextSizeDefault" Grid.Column="1" Classes="segment" Tapped="OnTextSizeTapped">
+                            <TextBlock Text="{loc:Translate Settings_TextSizeDefault}" Classes="segmentTitle" />
+                        </Border>
+                        <Border x:Name="TextSizeLarge" Grid.Column="2" Classes="segment" Tapped="OnTextSizeTapped">
+                            <TextBlock Text="{loc:Translate Settings_TextSizeLarge}" Classes="segmentTitle" />
+                        </Border>
+                        <Border x:Name="TextSizeLargest" Grid.Column="3" Classes="segment" Tapped="OnTextSizeTapped">
+                            <TextBlock Text="{loc:Translate Settings_TextSizeLargest}" Classes="segmentTitle" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="{settings:UpperTranslate Settings_SectionLanguage}" Classes="sectionTitle" />
+                <Border Classes="card" Padding="10">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Border x:Name="LanguageSystem" Grid.Column="0" Classes="segment" Tapped="OnLanguageTapped">
+                            <TextBlock Text="{loc:Translate Settings_System}" Classes="segmentTitle" />
+                        </Border>
+                        <Border x:Name="LanguageEnglish" Grid.Column="1" Classes="segment" Tapped="OnLanguageTapped">
+                            <TextBlock Text="English" Classes="segmentTitle" />
+                        </Border>
+                        <Border x:Name="LanguagePersian" Grid.Column="2" Classes="segment" Tapped="OnLanguageTapped">
+                            <TextBlock Text="فارسی" Classes="segmentTitle" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="{settings:UpperTranslate Settings_SectionCalendar}" Classes="sectionTitle" />
+                <Border Classes="card" Padding="10">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Border x:Name="CalendarLanguage" Grid.Column="0" Classes="segment" Tapped="OnCalendarTapped">
+                            <TextBlock Text="{loc:Translate Settings_CalendarLanguage}" Classes="segmentTitle" />
+                        </Border>
+                        <Border x:Name="CalendarSolar" Grid.Column="1" Classes="segment" Tapped="OnCalendarTapped">
+                            <TextBlock Text="{loc:Translate Settings_CalendarSolar}" Classes="segmentTitle" />
+                        </Border>
+                        <Border x:Name="CalendarGregorian" Grid.Column="2" Classes="segment" Tapped="OnCalendarTapped">
+                            <TextBlock Text="{loc:Translate Settings_CalendarGregorian}" Classes="segmentTitle" />
+                        </Border>
+                    </Grid>
+                </Border>
+                <TextBlock Text="{loc:Translate Settings_RestartHint}" Classes="note" Margin="26,8,26,0" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</settings:SettingsScreen>

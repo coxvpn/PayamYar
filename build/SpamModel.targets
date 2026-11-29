@@ -2,7 +2,7 @@
     <!-- The spam model is not kept in git. The sms-spam-dataset repository trains it and publishes it as its latest
          release; a build without a model fetches that, and the release workflow always replaces it with the latest. -->
     <PropertyGroup>
-        <SpamModelDirectory>$(MSBuildThisFileDirectory)..\src\Gheychi.App\Assets\SpamModel\</SpamModelDirectory>
+        <SpamModelDirectory>$(MSBuildThisFileDirectory)..\src\PayamYar.App\Assets\SpamModel\</SpamModelDirectory>
         <SpamModelReleaseUrl>https://github.com/MahdiyarGHD/sms-spam-dataset/releases/latest/download</SpamModelReleaseUrl>
     </PropertyGroup>
 

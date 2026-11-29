@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:PayamYar.App.Localization"
+             xmlns:theme="clr-namespace:PayamYar.App.Theming"
+             xmlns:ui="clr-namespace:PayamYar.App.Ui"
+             x:Class="PayamYar.App.Ui.MainView">
+
+    <Border x:Name="Root" Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
+    <Panel>
+
+        <Panel x:Name="PageHost" />
+
+        <Panel x:Name="OverlayHost" />
+    </Panel>
+    </Border>
+</UserControl>

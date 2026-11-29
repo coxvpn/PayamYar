@@ -15,8 +15,8 @@ from fontTools.merge import Merger
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.scaleUpem import scale_upem
 
-FONTS = Path(__file__).resolve().parent.parent / "src/Gheychi.App/UiAssets/Fonts"
-FAMILY = "Gheychi Fa"
+FONTS = Path(__file__).resolve().parent.parent / "src/PayamYar.App/UiAssets/Fonts"
+FAMILY = "PayamYar Fa"
 
 # What Plus Jakarta Sans draws: Basic Latin, Latin-1, Latin Extended-A, general punctuation, currency, arrows.
 LATIN = [(0x20, 0x7E), (0xA0, 0x17F), (0x2000, 0x206F), (0x20A0, 0x20CF), (0x2190, 0x21FF)]
@@ -79,7 +79,7 @@ def build(weight):
         name.setName(ps, 6, platform, enc, lang)
         name.setName(f"{ps};merged", 3, platform, enc, lang)
 
-    out = FONTS / f"GheychiFa-{weight}.ttf"
+    out = FONTS / f"PayamYarFa-{weight}.ttf"
     merged.save(out)
     print(out.name, out.stat().st_size)
 

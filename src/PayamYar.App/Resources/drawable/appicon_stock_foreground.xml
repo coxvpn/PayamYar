@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive-icon foreground: the artwork sits inside the 66dp safe zone of the 108dp layer. Drawn for this app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M42,30 H66 A12,12 0 0 1 78,42 V60 A12,12 0 0 1 66,72 H42 L30,84 V42 A12,12 0 0 1 42,30 Z M43,49 Q54,64 65,49 Q54,56.5 43,49 Z" />
+</vector>

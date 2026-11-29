@@ -19,7 +19,7 @@ env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   AVALONIA_TELEMETRY_OPTOUT: 1
-  APP_PROJECT: src/Gheychi.App/Gheychi.App.csproj
+  APP_PROJECT: src/PayamYar.App/PayamYar.App.csproj
 
 jobs:
   build:
@@ -58,12 +58,12 @@ jobs:
       # After the publish: the infrastructure tests read the spam model it fetched.
       - name: Unit tests
         run: |
-          dotnet test tests/Gheychi.Core.Tests -c Release
-          dotnet test tests/Gheychi.Infrastructure.Tests -c Release
+          dotnet test tests/PayamYar.Core.Tests -c Release
+          dotnet test tests/PayamYar.Infrastructure.Tests -c Release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Gheychi-test-arm64
-          path: src/Gheychi.App/bin/Release/net10.0-android/android-arm64/publish/*-Signed.apk
+          name: PayamYar-test-arm64
+          path: src/PayamYar.App/bin/Release/net10.0-android/android-arm64/publish/*-Signed.apk
           if-no-files-found: error

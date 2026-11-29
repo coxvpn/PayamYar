@@ -1,0 +1,59 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="clr-namespace:PayamYar.App"
+        xmlns:theme="clr-namespace:PayamYar.App.Theming"
+        xmlns:ui="clr-namespace:PayamYar.App.Ui">
+
+    <!-- A text box with no chrome, for inputs that sit inside a rounded bar of their own. -->
+    <Style Selector="TextBox.plain">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox.plain:pointerover /template/ Border#border, TextBox.plain:focus /template/ Border#border, TextBox.plain:disabled /template/ Border#border">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <!--
+        No SelectionForegroundBrush: the theme's white selected text splits the text into runs, which makes the touch
+        handles throw ("Covered length must be greater than zero") when a selection in Persian text reaches a Latin word
+        or a number. The selected text keeps its colour, under a see-through accent highlight.
+    -->
+    <Style Selector="TextBox">
+        <Setter Property="ui:TextMenu.Enabled" Value="True" />
+        <Setter Property="ui:SelectionDragScroll.Enabled" Value="True" />
+        <Setter Property="SelectionForegroundBrush" Value="{x:Null}" />
+        <Setter Property="SelectionBrush" Value="{theme:AccentBrush Role=Solid, Alpha=80}" />
+    </Style>
+    <Style Selector="FlyoutPresenter.textmenu">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+    </Style>
+    <Style Selector="Button.textmenu">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" />
+        <Setter Property="FontFamily" Value="{x:Static app:AppFonts.Bold}" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Padding" Value="11,0" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="11" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.textmenu:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.textmenu:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{theme:ThemeBrush Light=#E8EAED, Dark=#32363E}" />
+    </Style>
+</Styles>

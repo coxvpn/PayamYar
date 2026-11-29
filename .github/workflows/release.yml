@@ -27,7 +27,7 @@ concurrency:
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
-  APP_PROJECT: src/Gheychi.App/Gheychi.App.csproj
+  APP_PROJECT: src/PayamYar.App/PayamYar.App.csproj
   # rid:abi of each single-ABI APK released next to the universal one; the RuntimeIdentifiers of the app project
   # and GitHubAppReleaseSource.Abis.
   ANDROID_ABIS: android-arm:armeabi-v7a android-arm64:arm64-v8a android-x86:x86 android-x64:x86_64
@@ -87,7 +87,7 @@ jobs:
         run: dotnet workload install android
 
       - name: Core tests
-        run: dotnet test tests/Gheychi.Core.Tests -c Release
+        run: dotnet test tests/PayamYar.Core.Tests -c Release
 
       # The spam model is not in git: bundle the latest one the dataset repository released, whatever is on disk.
       - name: Fetch latest spam model
@@ -96,7 +96,7 @@ jobs:
         env:
           MODEL_REPO: MahdiyarGHD/sms-spam-dataset
         run: |
-          dir=src/Gheychi.App/Assets/SpamModel
+          dir=src/PayamYar.App/Assets/SpamModel
           rm -rf "$dir" && mkdir -p "$dir"
           curl -fsSL --retry 3 -o "$dir/manifest.json" "https://github.com/$MODEL_REPO/releases/latest/download/manifest.json"
           version=$(jq -er .version "$dir/manifest.json")
@@ -162,7 +162,7 @@ jobs:
         shell: bash
         run: |
           version="${{ steps.tag.outputs.version }}"
-          bin=src/Gheychi.App/bin/Release/net10.0-android
+          bin=src/PayamYar.App/bin/Release/net10.0-android
           out="$RUNNER_TEMP/apks"
           mkdir -p "$out"
 
@@ -188,9 +188,9 @@ jobs:
 
           # The in-app updater downloads these by name (GitHubAppReleaseSource.ApkUrl): the APK for the phone's ABI,
           # else the universal one.
-          collect "$bin/publish" "Gheychi-$version.apk" "$(for pair in $ANDROID_ABIS; do echo "${pair#*:}"; done | sort | xargs)"
+          collect "$bin/publish" "PayamYar-$version.apk" "$(for pair in $ANDROID_ABIS; do echo "${pair#*:}"; done | sort | xargs)"
           for pair in $ANDROID_ABIS; do
-            collect "$bin/${pair%%:*}/publish" "Gheychi-$version-${pair#*:}.apk" "${pair#*:}"
+            collect "$bin/${pair%%:*}/publish" "PayamYar-$version-${pair#*:}.apk" "${pair#*:}"
           done
 
           echo "dir=$out" >> "$GITHUB_OUTPUT"
@@ -198,7 +198,7 @@ jobs:
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:
-          name: Gheychi-${{ steps.tag.outputs.version }}
+          name: PayamYar-${{ steps.tag.outputs.version }}
           path: ${{ steps.apk.outputs.dir }}
 
       - name: Publish GitHub release
@@ -213,7 +213,7 @@ jobs:
             gh release upload "$TAG" "${files[@]}" --clobber
           else
             notes="Bundled spam model v${{ steps.model.outputs.version }}"
-            notes+=$'\n\n'"Gheychi-${{ steps.tag.outputs.version }}.apk installs on any phone. The others are smaller, each for one processor type: arm64-v8a for most phones, armeabi-v7a for older 32-bit ones, x86_64 and x86 for emulators."
+            notes+=$'\n\n'"PayamYar-${{ steps.tag.outputs.version }}.apk installs on any phone. The others are smaller, each for one processor type: arm64-v8a for most phones, armeabi-v7a for older 32-bit ones, x86_64 and x86 for emulators."
             flags=(--generate-notes --title "$TAG" --notes "$notes")
             # A tag pushed by hand exists already; for a push to a branch the release creates it on that commit.
             if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
