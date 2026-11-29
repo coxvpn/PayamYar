@@ -1941,4 +1941,7 @@
   <data name="Settings_CreditBasedOn" xml:space="preserve">
     <value>Based on Gheychi by MahdiyarGHD</value>
   </data>
+  <data name="Inbox_ScrollTop" xml:space="preserve">
+    <value>Back to top</value>
+  </data>
 </root>

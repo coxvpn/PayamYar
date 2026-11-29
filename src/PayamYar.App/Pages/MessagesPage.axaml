@@ -306,6 +306,62 @@
                     <ui:Icon Data="{StaticResource Icon.Compose}" Width="24" Height="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
 
+                <!-- Back to the top: shows once the list is scrolled down a few screens, like Samsung Messages. -->
+                <Border x:Name="ScrollTopButton"
+                        Width="52" Height="52"
+                        CornerRadius="26"
+                        Margin="0,0,0,24"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Opacity="0"
+                        IsHitTestVisible="False"
+                        Background="{theme:ThemeBrush Light=#E62B2D31, Dark=#E63A3C41}"
+                        AutomationProperties.Name="{loc:Translate Inbox_ScrollTop}"
+                        Tapped="OnScrollTopTapped">
+                    <Border.Transitions>
+                        <Transitions>
+                            <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="1">
+                        <Border Width="18" Height="2.5" CornerRadius="1.25" Background="White" HorizontalAlignment="Center" />
+                        <ui:Icon Data="{StaticResource Icon.ChevronDown}" Width="22" Height="22" Foreground="White"
+                                 HorizontalAlignment="Center" RenderTransform="rotate(180deg)" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Fast scroll handle on the right edge, shown while scrolling and draggable. LeftToRight so "right" is the
+                     physical right in the right-to-left layout too. The track has no background: only the handle takes touches. -->
+                <Panel x:Name="FastScrollTrack"
+                       FlowDirection="LeftToRight"
+                       Margin="0,10,0,24"
+                       Width="44"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Stretch">
+                    <Border x:Name="FastScrollHandle"
+                            Width="30" Height="84"
+                            CornerRadius="15"
+                            Margin="0,0,6,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Opacity="0"
+                            IsHitTestVisible="False"
+                            Background="{theme:ThemeBrush Light=#D92B2D31, Dark=#D93A3C41}"
+                            PointerPressed="OnHandlePressed"
+                            PointerMoved="OnHandleMoved"
+                            PointerReleased="OnHandleReleased">
+                        <Border.Transitions>
+                            <Transitions>
+                                <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                            </Transitions>
+                        </Border.Transitions>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10" IsHitTestVisible="False">
+                            <ui:Icon Data="{StaticResource Icon.ChevronDown}" Width="18" Height="18" Foreground="White" RenderTransform="rotate(180deg)" />
+                            <ui:Icon Data="{StaticResource Icon.ChevronDown}" Width="18" Height="18" Foreground="White" />
+                        </StackPanel>
+                    </Border>
+                </Panel>
+
                 <Panel x:Name="DefaultAppPromptHost" />
             </Panel>
         </Grid>

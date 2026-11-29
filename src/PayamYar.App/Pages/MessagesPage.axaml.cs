@@ -439,9 +439,112 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
 
     // ---- Inbox list -----------------------------------------------------------------------------
 
+    // ---- Scroll chrome: the back-to-top button and the fast scroll handle -----------------------------
+
+    private bool _fastDragging;
+    private double _dragGrab;
+    private long _handleHideAt;
+    private bool _handleLoopRunning;
+
+    private void UpdateScrollChrome(bool userScrolled)
+    {
+        if (_threadsScroll is not { } scroll)
+            return;
+
+        var showTop = scroll.Offset.Y > RowHeight * 4;
+        ScrollTopButton.Opacity = showTop ? 1 : 0;
+        ScrollTopButton.IsHitTestVisible = showTop;
+
+        var max = scroll.Extent.Height - scroll.Viewport.Height;
+        if (max < RowHeight * 3)
+        {
+            SetHandleVisible(false);
+            return;
+        }
+
+        var room = Math.Max(0, FastScrollTrack.Bounds.Height - FastScrollHandle.Bounds.Height);
+        var ratio = Math.Clamp(scroll.Offset.Y / max, 0, 1);
+        FastScrollHandle.Margin = new Thickness(0, ratio * room, 6, 0);
+
+        // Only a real scroll shows it; a list that merely grew or was rebuilt does not.
+        if (userScrolled || _fastDragging)
+        {
+            SetHandleVisible(true);
+            ScheduleHandleHide();
+        }
+    }
+
+    private void SetHandleVisible(bool visible)
+    {
+        FastScrollHandle.Opacity = visible ? 1 : 0;
+        FastScrollHandle.IsHitTestVisible = visible;
+    }
+
+    private void ScheduleHandleHide()
+    {
+        _handleHideAt = Environment.TickCount64 + 1500;
+        if (_handleLoopRunning)
+            return;
+
+        _handleLoopRunning = true;
+        _ = HideHandleLaterAsync();
+    }
+
+    private async Task HideHandleLaterAsync()
+    {
+        while (true)
+        {
+            await Task.Delay(300);
+            if (!_fastDragging && Environment.TickCount64 >= _handleHideAt)
+                break;
+        }
+
+        _handleLoopRunning = false;
+        SetHandleVisible(false);
+    }
+
+    private void OnHandlePressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (_threadsScroll is null)
+            return;
+
+        _fastDragging = true;
+        _dragGrab = e.GetPosition(FastScrollHandle).Y;
+        e.Pointer.Capture(FastScrollHandle);
+        e.Handled = true;
+    }
+
+    private void OnHandleMoved(object? sender, PointerEventArgs e)
+    {
+        if (!_fastDragging || _threadsScroll is not { } scroll)
+            return;
+
+        var room = Math.Max(1, FastScrollTrack.Bounds.Height - FastScrollHandle.Bounds.Height);
+        var ratio = Math.Clamp((e.GetPosition(FastScrollTrack).Y - _dragGrab) / room, 0, 1);
+        var max = Math.Max(0, scroll.Extent.Height - scroll.Viewport.Height);
+        scroll.Offset = new Vector(scroll.Offset.X, ratio * max);
+        e.Handled = true;
+    }
+
+    private void OnHandleReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        _fastDragging = false;
+        e.Pointer.Capture(null);
+        ScheduleHandleHide();
+        e.Handled = true;
+    }
+
+    private void OnScrollTopTapped(object? sender, TappedEventArgs e)
+    {
+        e.Handled = true;
+        _threadsScroll?.ScrollToHome();
+    }
+
     private void OnThreadsScrolled(object? sender, ScrollChangedEventArgs e)
     {
         _lastScrollTime = Environment.TickCount64;
+        UpdateScrollChrome(e.OffsetDelta.Y != 0);
+
 
         if (!_timerRunning)
         {

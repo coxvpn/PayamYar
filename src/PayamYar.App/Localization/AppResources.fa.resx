@@ -1941,4 +1941,7 @@
   <data name="Settings_CreditBasedOn" xml:space="preserve">
     <value>بر پایه‌ی قیچی، ساخته‌ی MahdiyarGHD</value>
   </data>
+  <data name="Inbox_ScrollTop" xml:space="preserve">
+    <value>بازگشت به بالا</value>
+  </data>
 </root>
