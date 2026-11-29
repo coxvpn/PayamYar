@@ -537,7 +537,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
     private void OnScrollTopTapped(object? sender, TappedEventArgs e)
     {
         e.Handled = true;
-        ScrollAnimator.ToTop(_threadsScroll);
+        _threadsScroll?.ScrollToHome();
     }
 
     private void OnThreadsScrolled(object? sender, ScrollChangedEventArgs e)
