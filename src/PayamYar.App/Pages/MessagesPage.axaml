@@ -227,13 +227,24 @@
                                 </Border>
 
                                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" IsHitTestVisible="False">
-                                    <TextBlock Text="{Binding Name}"
-                                               ui:TextDirection.KeepSide="True"
-                                               Foreground="{Binding NameColor}"
-                                               FontSize="15"
-                                               FontFamily="{Binding NameFont}"
-                                               TextTrimming="CharacterEllipsis"
-                                               MaxLines="1" />
+                                    <!-- Left-aligned star column: the grid is as wide as the name, so the tag icon sits right after it. -->
+                                    <Grid ColumnDefinitions="*,Auto" HorizontalAlignment="Left">
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding Name}"
+                                                   ui:TextDirection.KeepSide="True"
+                                                   Foreground="{Binding NameColor}"
+                                                   FontSize="15"
+                                                   FontFamily="{Binding NameFont}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   MaxLines="1" />
+                                        <ui:Icon Grid.Column="1"
+                                                 IsVisible="{Binding HasTag}"
+                                                 Data="{StaticResource Icon.Tag}"
+                                                 Width="16" Height="16"
+                                                 Margin="6,0,0,0"
+                                                 VerticalAlignment="Center"
+                                                 Foreground="{Binding PreviewColor}" />
+                                    </Grid>
                                     <TextBlock Text="{Binding Phone}"
                                                IsVisible="{Binding HasTag}"
                                                ui:TextDirection.KeepSide="True"

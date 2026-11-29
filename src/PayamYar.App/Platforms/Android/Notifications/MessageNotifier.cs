@@ -143,38 +143,11 @@ internal static class MessageNotifier
         conversations.Add(id);
 
         manager.Notify(id, notification);
-
-        // A new, audible SMS may arrive while the device is asleep. Ask Android to wake
-        // the display briefly; the timeout guarantees the wake lock cannot be held indefinitely.
-        // Do not wake the screen for silent messages or notification refreshes.
-        if (incoming is not null && !silent)
-            TryWakeScreen(context);
-
+        // A message that just arrived and is allowed to make a sound also lights the screen; a refresh does not.
+        if (incoming is not null && !silent && !onlyAlertOnce)
+            ScreenWake.Wake(context);
         if (conversations.Count >= MinConversationsForSummary)
             manager.Notify(NotificationIds.SummaryId, BuildSummary(context, conversations.Count));
-    }
-
-
-    private static void TryWakeScreen(Context context)
-    {
-        try
-        {
-            if (context.GetSystemService(Context.PowerService) is not global::Android.OS.PowerManager powerManager)
-                return;
-
-#pragma warning disable CS0618 // Legacy wake-up flags are intentional for the short, timed screen-wake request.
-            var wakeLock = powerManager.NewWakeLock(
-                global::Android.OS.WakeLockFlags.ScreenDim |
-                global::Android.OS.WakeLockFlags.AcquiresCausesWakeup |
-                global::Android.OS.WakeLockFlags.OnAfterRelease,
-                "PayamYar:IncomingSmsScreenWake");
-#pragma warning restore CS0618
-            wakeLock.Acquire(3_000);
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"Could not wake screen for incoming SMS: {ex}");
-        }
     }
 
     private static NotificationCompat.MessagingStyle BuildStyle(string name, string address, List<UnreadMessage> unread)

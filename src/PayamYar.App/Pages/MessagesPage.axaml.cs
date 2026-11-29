@@ -534,10 +534,36 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         e.Handled = true;
     }
 
-    private void OnScrollTopTapped(object? sender, TappedEventArgs e)
+    private async void OnScrollTopTapped(object? sender, TappedEventArgs e)
     {
         e.Handled = true;
-        _threadsScroll?.ScrollToHome();
+        try
+        {
+            await ScrollInboxToTopAsync();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Scrolling the inbox to the top failed: {ex}");
+        }
+    }
+
+    // One jump can stop short: the rows are built as the list moves, so the first offset it reaches is an estimate, and
+    // the list settles a few rows below row 0. Jump again, with row 0 brought into view, until it is really at the top.
+    private async Task ScrollInboxToTopAsync()
+    {
+        if (_threadsScroll is not { } scroll)
+            return;
+
+        for (var attempt = 0; attempt < 8 && scroll.Offset.Y >= 1; attempt++)
+        {
+            scroll.Offset = new Vector(scroll.Offset.X, 0);
+            if (ThreadsList.ItemCount > 0)
+                ThreadsList.ScrollIntoView(0);
+            await Task.Delay(40);
+        }
+
+        if (scroll.Offset.Y >= 1)
+            scroll.ScrollToHome();
     }
 
     private void OnThreadsScrolled(object? sender, ScrollChangedEventArgs e)

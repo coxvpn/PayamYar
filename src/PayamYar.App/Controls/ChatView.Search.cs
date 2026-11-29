@@ -75,6 +75,22 @@ public partial class ChatView
 
     private void OnHeaderTapped(object? sender, TappedEventArgs e) => ProfileRequested?.Invoke();
 
+    // The arrow beside the name opens a strip with the call button and the details; a second tap closes it.
+    private bool _headerActionsOpen;
+
+    private void OnHeaderArrowTapped(object? sender, TappedEventArgs e)
+    {
+        e.Handled = true;
+        SetHeaderActions(!_headerActionsOpen);
+    }
+
+    private void SetHeaderActions(bool open)
+    {
+        _headerActionsOpen = open;
+        HeaderActions.IsVisible = open;
+        HeaderArrowIcon.RenderTransform = open ? new global::Avalonia.Media.RotateTransform(180) : null;
+    }
+
     private void OnHeaderCallTapped(object? sender, TappedEventArgs e)
     {
         if (Vm is { } vm)

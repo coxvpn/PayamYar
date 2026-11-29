@@ -657,7 +657,8 @@
               Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
 
             <!-- Row 0: Dual Header (Normal vs Selection Contextual Header) -->
-            <Grid Grid.Row="0">
+            <StackPanel Grid.Row="0">
+            <Grid>
                 <!-- Normal Header -->
                 <Grid IsVisible="{Binding IsNotSelectionMode}"
                       Margin="8,10"
@@ -718,8 +719,9 @@
                             <Panel Grid.Column="1"
                                    Width="26" Height="32"
                                    Background="Transparent"
-                                   AutomationProperties.Name="{loc:Translate Profile_Details}">
-                                <ui:Icon Data="{StaticResource Icon.ChevronDown}"
+                                   AutomationProperties.Name="{loc:Translate Profile_Details}"
+                                   Tapped="OnHeaderArrowTapped">
+                                <ui:Icon x:Name="HeaderArrowIcon" Data="{StaticResource Icon.ChevronDown}"
                                          Width="20" Height="20"
                                          HorizontalAlignment="Center"
                                          VerticalAlignment="Center"
@@ -727,19 +729,6 @@
                             </Panel>
                         </Grid>
                     </StackPanel>
-                    <Panel Grid.Column="3"
-                           Width="40" Height="40"
-                           VerticalAlignment="Center"
-                           IsVisible="{Binding Thread.CanCall}"
-                           Background="Transparent"
-                           AutomationProperties.Name="{loc:Translate Chat_Call}"
-                           Tapped="OnHeaderCallTapped">
-                        <ui:Icon Data="{StaticResource Icon.Phone}"
-                                 Width="22" Height="22"
-                                 HorizontalAlignment="Center"
-                                 VerticalAlignment="Center"
-                                 Foreground="{theme:AccentBrush Role=Text}" />
-                    </Panel>
                     <Panel Grid.Column="4"
                            Width="40" Height="40"
                            VerticalAlignment="Center"
@@ -915,6 +904,35 @@
                     </Grid>
                 </Border>
             </Grid>
+
+            <!-- Opened by the arrow beside the name: what you can do with this number. -->
+            <Panel IsVisible="{Binding IsNotSelectionMode}">
+                <Border x:Name="HeaderActions" IsVisible="False" Padding="16,0,16,10">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border IsVisible="{Binding Thread.CanCall}" CornerRadius="20" Padding="16,9"
+                                Background="{theme:AccentBrush Role=Soft}"
+                                Tapped="OnHeaderCallTapped">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ui:Icon Data="{StaticResource Icon.Phone}" Width="18" Height="18"
+                                         VerticalAlignment="Center" Foreground="{theme:AccentBrush Role=Text}" />
+                                <TextBlock Text="{loc:Translate Chat_Call}" FontSize="14" VerticalAlignment="Center"
+                                           Foreground="{theme:AccentBrush Role=Text}" />
+                            </StackPanel>
+                        </Border>
+                        <Border CornerRadius="20" Padding="16,9"
+                                Background="{theme:AccentBrush Role=Soft}"
+                                Tapped="OnHeaderTapped">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ui:Icon Data="{StaticResource Icon.Info}" Width="18" Height="18"
+                                         VerticalAlignment="Center" Foreground="{theme:AccentBrush Role=Text}" />
+                                <TextBlock Text="{loc:Translate Profile_Details}" FontSize="14" VerticalAlignment="Center"
+                                           Foreground="{theme:AccentBrush Role=Text}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Panel>
+        </StackPanel>
 
             <Grid Grid.Row="1">
                 <!--
