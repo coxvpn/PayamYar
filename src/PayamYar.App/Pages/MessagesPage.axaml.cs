@@ -122,12 +122,18 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         // Releasing a finger that held a row can also report a tap; the next press starts a new gesture.
         ThreadsList.AddHandler(PointerPressedEvent, (_, e) =>
         {
+            CancelTopScroll();
             _holdFired = false;
             _toggleOnRelease = null;
             _selectedByHold = false;
             _edgePress = StartsInSystemGestureEdge(e);
             _reorder.OnPressed(e);
         }, RoutingStrategies.Tunnel, handledEventsToo: true);
+
+        ThreadsList.AddHandler(Gestures.ScrollGestureEvent,
+            (_, e) => e.Handled |= _topScrollCts is not null, RoutingStrategies.Tunnel, handledEventsToo: true);
+        ThreadsList.AddHandler(Gestures.ScrollGestureInertiaStartingEvent,
+            (_, e) => e.Handled |= _topScrollCts is not null, RoutingStrategies.Tunnel, handledEventsToo: true);
 
         ThreadsList.TemplateApplied += (_, e) =>
         {
@@ -534,6 +540,10 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         e.Handled = true;
     }
 
+    private CancellationTokenSource? _topScrollCts;
+
+    private void CancelTopScroll() => _topScrollCts?.Cancel();
+
     private async void OnScrollTopTapped(object? sender, TappedEventArgs e)
     {
         e.Handled = true;
@@ -547,23 +557,62 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         }
     }
 
-    // One jump can stop short: the rows are built as the list moves, so the first offset it reaches is an estimate, and
-    // the list settles a few rows below row 0. Jump again, with row 0 brought into view, until it is really at the top.
+    // Eases the list up to the first row. A fling still running from the last scroll is stopped first (its gesture events
+    // are ignored while this runs), and a touch on the list hands control back at once.
     private async Task ScrollInboxToTopAsync()
     {
-        if (_threadsScroll is not { } scroll)
+        if (_threadsScroll is not { } scroll || scroll.Offset.Y < 1)
             return;
 
-        for (var attempt = 0; attempt < 8 && scroll.Offset.Y >= 1; attempt++)
+        CancelTopScroll();
+        var cts = new CancellationTokenSource();
+        _topScrollCts = cts;
+        try
         {
-            scroll.Offset = new Vector(scroll.Offset.X, 0);
-            if (ThreadsList.ItemCount > 0)
-                ThreadsList.ScrollIntoView(0);
-            await Task.Delay(40);
-        }
+            var from = scroll.Offset.Y;
+            var duration = Math.Clamp(280 + Math.Sqrt(from) * 7, 320, 750);
+            var started = Environment.TickCount64;
+            while (!cts.IsCancellationRequested)
+            {
+                var t = Math.Min(1, (Environment.TickCount64 - started) / duration);
+                var eased = 1 - Math.Pow(1 - t, 3);
+                scroll.Offset = new Vector(scroll.Offset.X, from * (1 - eased));
+                if (t >= 1)
+                    break;
 
-        if (scroll.Offset.Y >= 1)
-            scroll.ScrollToHome();
+                await NextFrameAsync(cts.Token);
+            }
+
+            // The rows are built as the list moves, so the end can land a little below row 0: settle exactly on it.
+            for (var attempt = 0; attempt < 4 && scroll.Offset.Y >= 1; attempt++)
+            {
+                scroll.Offset = new Vector(scroll.Offset.X, 0);
+                if (ThreadsList.ItemCount > 0)
+                    ThreadsList.ScrollIntoView(0);
+                await Task.Delay(40, cts.Token);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // The user touched the list: it stays where they left it.
+        }
+        finally
+        {
+            if (ReferenceEquals(_topScrollCts, cts))
+                _topScrollCts = null;
+            cts.Dispose();
+        }
+    }
+
+    private async Task NextFrameAsync(CancellationToken token)
+    {
+        var frame = new TaskCompletionSource();
+        using var _ = token.Register(() => frame.TrySetCanceled(token));
+        if (TopLevel.GetTopLevel(this) is { } top)
+            top.RequestAnimationFrame(_ => frame.TrySetResult());
+        else
+            _ = Task.Delay(16, token).ContinueWith(_ => frame.TrySetResult(), TaskScheduler.Default);
+        await frame.Task;
     }
 
     private void OnThreadsScrolled(object? sender, ScrollChangedEventArgs e)

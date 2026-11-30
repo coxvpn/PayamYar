@@ -17,9 +17,15 @@ public sealed class ThreadItem : INotifyPropertyChanged
     private static readonly IBrush NameUnreadBrush = Palette.Pick("#000000", "#FFFFFF");
     private static readonly IBrush PreviewUnreadBrush = Palette.Pick("#1B1E24", "#F1F3F5");
     private static readonly IBrush TimeUnreadBrush = Palette.Pick("#1B1E24", "#F1F3F5");
-    private static readonly IBrush AvatarBgBrush = Palette.Accent(AccentRole.Soft);
     private static readonly IBrush AvatarBgSelectedBrush = Palette.Accent(AccentRole.Solid);
-    private static readonly IBrush AvatarTextBrush = Palette.Accent(AccentRole.Text);
+    // Without a photo the avatar's colour tells what the thread is: a saved contact gets one of a set of colours by its
+    // name, a tagged number is amber, an unknown number grey, and a sender name or short code blue-green.
+    private static readonly IBrush[] ContactBrushes =
+        new[] { "#5B7CFA", "#EF7C45", "#2FA39A", "#A66CD0", "#E0577F", "#6BA43A", "#4A9BD6" }.Select(c => Palette.Brush(c)).ToArray();
+    private static readonly IBrush TaggedAvatarBrush = Palette.Brush("#D08A00");
+    private static readonly IBrush UnknownAvatarBrush = Palette.Brush("#7A808A");
+    private static readonly IBrush ServiceAvatarBrush = Palette.Brush("#2F7F9E");
+    private static readonly IBrush AvatarTextBrush = Palette.Brush("#FFFFFF");
     private static readonly IBrush IconTintBrush = Palette.Pick("#393B3E", "#DDDEDF");
     private static readonly IBrush SelectedRowBrush = Palette.Accent(AccentRole.Solid, ThemeState.IsDark ? (byte)0x26 : (byte)0x14);
 
@@ -153,7 +159,27 @@ public sealed class ThreadItem : INotifyPropertyChanged
     public FontFamily PreviewFont => _isUnread ? AppFonts.Bold : AppFonts.Regular;
     public IBrush TimeColor => HasFailed ? DangerBrush : _isUnread ? TimeUnreadBrush : TimeNormalBrush;
     public IBrush PreviewColor => HasFailed ? DangerBrush : _isUnread ? PreviewUnreadBrush : PreviewBrush;
-    public IBrush AvatarBgColor => IsSelected ? AvatarBgSelectedBrush : AvatarBgBrush;
+    private IBrush? _avatarBrush;
+
+    private IBrush AvatarBrush => _avatarBrush ??= PickAvatarBrush();
+
+    private IBrush PickAvatarBrush()
+    {
+        if (Tag is not null)
+            return TaggedAvatarBrush;
+
+        if (IsContact)
+        {
+            var hash = 0;
+            foreach (var c in Name)
+                hash = unchecked(hash * 31 + c);
+            return ContactBrushes[(int)((uint)hash % (uint)ContactBrushes.Length)];
+        }
+
+        return CanCall ? UnknownAvatarBrush : ServiceAvatarBrush;
+    }
+
+    public IBrush AvatarBgColor => IsSelected ? AvatarBgSelectedBrush : AvatarBrush;
     public IBrush AvatarTextColor => AvatarTextBrush;
 
     public bool HasSameContent(ThreadItem other) =>

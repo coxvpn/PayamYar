@@ -450,6 +450,44 @@ public partial class SettingsPage : UserControl
         }
     }
 
+    // Pick one of the five replies to rewrite; a blank text brings the built-in one back.
+    private async void OnQuickRepliesTapped(object? sender, TappedEventArgs e)
+    {
+        try
+        {
+            var loc = LocalizationManager.Instance;
+            var reset = loc["QuickReplies_Reset"];
+            while (true)
+            {
+                var replies = QuickReplies.All();
+                var options = replies.Select((text, i) => $"{SettingsUi.Number(i + 1)}. {text}").Append(reset).ToArray();
+                var choice = await Dialogs.ActionSheetAsync(loc["Settings_QuickReplies"], loc["Chat_Cancel"], null, options);
+                if (choice is null)
+                    return;
+
+                if (choice == reset)
+                {
+                    QuickReplies.Reset();
+                    continue;
+                }
+
+                var index = Array.IndexOf(options, choice);
+                if (index < 0 || index >= QuickReplies.Count)
+                    return;
+
+                var typed = await Sheet.PromptAsync(
+                    loc["QuickReplies_EditTitle"], null, replies[index], loc["QuickReplies_EditHint"],
+                    loc["Folder_Save"], loc["Chat_Cancel"], QuickReplies.MaxLength, required: false);
+                if (typed is not null)
+                    QuickReplies.Set(index, typed);
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Editing the quick replies failed: {ex}");
+        }
+    }
+
     private void ShowTagsHint()
     {
         var loc = LocalizationManager.Instance;

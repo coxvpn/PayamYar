@@ -13,6 +13,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PayamYar.App.Localization;
 using PayamYar.App.Platforms.Android.Notifications;
+using PayamYar.App.Services;
 using PayamYar.App.Ui;
 using PayamYar.App.ViewModels;
 using PayamYar.Core.Services;
@@ -965,6 +966,7 @@ public partial class ChatView : UserControl
         SelectionOverlay.IsVisible = true;
         SelectionOverlay.Opacity = 0;
         ReactionDock.IsVisible = !msg.IsOutgoing;
+        RebuildQuickReplies();
         SelectionOverlay.UpdateLayout();
 
         _ = OverlayAnimator.FadeAsync(SelectionOverlay, 0, 1, OverlayOpen);
@@ -1030,6 +1032,57 @@ public partial class ChatView : UserControl
 
     // The dock offers exactly the 6 emoji with Tapback verbs — the only ones
     // iPhone/Google Messages can link to the original message (see MapEmojiToVerb).
+    // The ready-made replies under the emoji: a tap sends one at once, as a reply to this conversation.
+    private void RebuildQuickReplies()
+    {
+        QuickReplyList.Children.Clear();
+        var show = Vm is { CanReply: true };
+        QuickReplyDivider.IsVisible = show;
+        QuickReplyList.IsVisible = show;
+        if (!show)
+            return;
+
+        var ink = ThemeState.IsDark ? Palette.Brush("#E8EAED") : Palette.Brush("#1B1E24");
+        foreach (var text in QuickReplies.All())
+        {
+            var row = new Border
+            {
+                Padding = new Thickness(10, 8),
+                CornerRadius = new CornerRadius(12),
+                Background = Palette.Transparent,
+                Tag = text,
+                Child = new TextBlock
+                {
+                    Text = text,
+                    FontSize = 14,
+                    MaxWidth = 280,
+                    MaxLines = 1,
+                    TextTrimming = TextTrimming.CharacterEllipsis,
+                    Foreground = ink,
+                    VerticalAlignment = VerticalAlignment.Center
+                }
+            };
+            row.Tapped += OnQuickReplyTapped;
+            QuickReplyList.Children.Add(row);
+        }
+    }
+
+    private async void OnQuickReplyTapped(object? sender, TappedEventArgs e)
+    {
+        e.Handled = true;
+        if (sender is not Border { Tag: string text } || Vm is not { } vm)
+            return;
+
+        await DismissSelectionOverlayAsync();
+        if (!ReferenceEquals(vm, Vm))
+            return;
+
+        var count = vm.Items.Count;
+        vm.SendQuickReply(text);
+        if (vm.Items.Count > count)
+            ScrollToEnd();
+    }
+
     private void OnReactionThumbTapped(object? sender, TappedEventArgs e) => ApplyReaction("👍");
     private void OnReactionHeartTapped(object? sender, TappedEventArgs e) => ApplyReaction("❤️");
     private void OnReactionJoyTapped(object? sender, TappedEventArgs e) => ApplyReaction("😂");

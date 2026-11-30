@@ -14,7 +14,7 @@
             <!-- Header: the normal one (as the Spam tab's) or the one shown while threads are selected -->
             <StackPanel Grid.Row="0">
                 <Panel Height="62">
-                    <Grid IsVisible="{Binding IsNotSelectionMode}" Margin="22,10,10,12" ColumnDefinitions="*,Auto,Auto,Auto">
+                    <Grid IsVisible="{Binding IsNotSelectionMode}" Margin="22,10,16,12" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="18">
                         <TextBlock Grid.Column="0"
                                    Text="{loc:Translate App_Name}"
                                    ui:TextDirection.KeepSide="True"
@@ -205,7 +205,7 @@
                                                  Data="{Binding IconFile, Converter={x:Static ui:IconFileConverter.Instance}}"
                                                  Width="27"
                                                  Height="27"
-                                                 Foreground="{theme:AccentBrush Role=Text}"
+                                                 Foreground="{Binding AvatarTextColor}"
                                                  HorizontalAlignment="Center"
                                                  VerticalAlignment="Center" />
                                         <TextBlock Text="{Binding Initials}"

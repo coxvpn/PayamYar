@@ -1944,4 +1944,34 @@
   <data name="Inbox_ScrollTop" xml:space="preserve">
     <value>بازگشت به بالا</value>
   </data>
+  <data name="QuickReply_1" xml:space="preserve">
+    <value>ممنون!</value>
+  </data>
+  <data name="QuickReply_2" xml:space="preserve">
+    <value>باشه، به‌زودی تماس می‌گیرم.</value>
+  </data>
+  <data name="QuickReply_3" xml:space="preserve">
+    <value>الان مشغولم، بعداً جواب می‌دهم.</value>
+  </data>
+  <data name="QuickReply_4" xml:space="preserve">
+    <value>باشه، حله.</value>
+  </data>
+  <data name="QuickReply_5" xml:space="preserve">
+    <value>لطفاً هر وقت شد با من تماس بگیرید.</value>
+  </data>
+  <data name="Settings_QuickReplies" xml:space="preserve">
+    <value>پاسخ‌های سریع</value>
+  </data>
+  <data name="Settings_QuickRepliesHint" xml:space="preserve">
+    <value>پنج پاسخ آماده در منوی واکنش پیام</value>
+  </data>
+  <data name="QuickReplies_Reset" xml:space="preserve">
+    <value>بازگرداندن پاسخ‌های اصلی</value>
+  </data>
+  <data name="QuickReplies_EditTitle" xml:space="preserve">
+    <value>پاسخ سریع</value>
+  </data>
+  <data name="QuickReplies_EditHint" xml:space="preserve">
+    <value>پاسخ (خالی بگذارید تا پاسخ اصلی بیاید)</value>
+  </data>
 </root>

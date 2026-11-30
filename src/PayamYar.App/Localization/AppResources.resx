@@ -1944,4 +1944,34 @@
   <data name="Inbox_ScrollTop" xml:space="preserve">
     <value>Back to top</value>
   </data>
+  <data name="QuickReply_1" xml:space="preserve">
+    <value>Thanks!</value>
+  </data>
+  <data name="QuickReply_2" xml:space="preserve">
+    <value>Got it, I will call you back soon.</value>
+  </data>
+  <data name="QuickReply_3" xml:space="preserve">
+    <value>I am busy right now, I will reply later.</value>
+  </data>
+  <data name="QuickReply_4" xml:space="preserve">
+    <value>Okay, sounds good.</value>
+  </data>
+  <data name="QuickReply_5" xml:space="preserve">
+    <value>Please call me when you can.</value>
+  </data>
+  <data name="Settings_QuickReplies" xml:space="preserve">
+    <value>Quick replies</value>
+  </data>
+  <data name="Settings_QuickRepliesHint" xml:space="preserve">
+    <value>Five ready-made replies in the reaction menu of a message</value>
+  </data>
+  <data name="QuickReplies_Reset" xml:space="preserve">
+    <value>Restore the built-in replies</value>
+  </data>
+  <data name="QuickReplies_EditTitle" xml:space="preserve">
+    <value>Quick reply</value>
+  </data>
+  <data name="QuickReplies_EditHint" xml:space="preserve">
+    <value>Reply (leave empty for the built-in one)</value>
+  </data>
 </root>
