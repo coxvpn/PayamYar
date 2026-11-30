@@ -18,24 +18,23 @@ public static partial class ReactionHelper
     private static partial Regex WhitespaceRuns();
 
     /// <summary>
-    /// Formats an outgoing reaction SMS using Apple's Tapback template so that
-    /// iPhone Messages and Google Messages can link it to the original message.
-    /// Only the 6 emoji with Tapback verbs are supported (see <see cref="MapEmojiToVerb"/>);
-    /// anything else throws, because no other template renders as a reaction on
-    /// other SMS apps. The reaction dock offers exactly these 6, so this is unreachable
-    /// from the UI and exists to fail fast on programming errors.
-    /// Always the English template — even for Persian snippets — because neither
-    /// iPhone nor Google Messages recognizes any other template.
+    /// Formats an outgoing reaction SMS. The 6 emoji with a Tapback verb use Apple's template ("Liked “text”"), which
+    /// iPhone Messages and Google Messages link to the original message. Any other emoji uses the generic template
+    /// ("Reacted 🌹 to “text”") that both of them also understand for emoji reactions. Always English, even for
+    /// Persian text, because neither app recognizes any other wording.
     /// </summary>
-    /// <exception cref="ArgumentException">Thrown when <paramref name="emoji"/> has no Tapback verb.</exception>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="emoji"/> is empty.</exception>
     public static string FormatReactionSms(string emoji, string messageBody)
     {
-        var verb = MapEmojiToVerb(emoji);
-        if (string.IsNullOrEmpty(verb))
-            throw new ArgumentException($"Unsupported reaction emoji: '{emoji}'. Only Tapback-verb emoji can be sent.", nameof(emoji));
+        if (string.IsNullOrWhiteSpace(emoji))
+            throw new ArgumentException("A reaction needs an emoji.", nameof(emoji));
+
         // The whole message, never a cut: iPhone links the reaction only when the quote matches the original text,
         // so a reaction to a long message quoting just its start was shown as a plain message there.
-        return $"{verb} {CurlyOpen}{CleanQuote(messageBody)}{CurlyClose}";
+        var quote = $"{CurlyOpen}{CleanQuote(messageBody)}{CurlyClose}";
+        return MapEmojiToVerb(emoji) is { Length: > 0 } verb
+            ? $"{verb} {quote}"
+            : $"Reacted {emoji.Trim()} to {quote}";
     }
 
     /// <summary>Maps a reaction emoji to its Apple Tapback verb, or null for the generic fallback.</summary>

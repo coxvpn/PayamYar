@@ -1030,8 +1030,8 @@ public partial class ChatView : UserControl
         visual.Scale = new Vector3D(to, to, 1);
     }
 
-    // The dock offers exactly the 6 emoji with Tapback verbs — the only ones
-    // iPhone/Google Messages can link to the original message (see MapEmojiToVerb).
+    // The dock's first row is the 6 emoji with Tapback verbs, the second a few more sent as "Reacted X to ..."
+    // (see ReactionHelper.FormatReactionSms); iPhone and Google Messages link both to the original message.
     // The ready-made replies under the emoji: a tap puts one in the message box, shown in full; the send button sends it.
     private void RebuildQuickReplies()
     {
@@ -1090,6 +1090,11 @@ public partial class ChatView : UserControl
     private void OnReactionDislikeTapped(object? sender, TappedEventArgs e) => ApplyReaction("👎");
     private void OnReactionEmphasizeTapped(object? sender, TappedEventArgs e) => ApplyReaction("‼️");
     private void OnReactionQuestionTapped(object? sender, TappedEventArgs e) => ApplyReaction("❓");
+    private void OnReactionEmojiTapped(object? sender, TappedEventArgs e)
+    {
+        if (sender is TextBlock { Text: { Length: > 0 } emoji })
+            ApplyReaction(emoji);
+    }
 
     private async void ApplyReaction(string emoji)
     {

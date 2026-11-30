@@ -1542,9 +1542,7 @@ public sealed class ChatViewModel : INotifyPropertyChanged
     {
         if (message.IsOutgoing)
             return;
-        // Fail fast on unmapped emoji (the dock only offers the 6 mapped ones):
-        // don't touch local state at all.
-        if (ReactionHelper.MapEmojiToVerb(emoji) is null)
+        if (string.IsNullOrWhiteSpace(emoji))
             return;
 
         // A sent reaction is an SMS and cannot be taken back: choosing the same one again does nothing, except

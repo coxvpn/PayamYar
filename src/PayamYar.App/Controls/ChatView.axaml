@@ -1375,6 +1375,14 @@
                             <TextBlock Text="‼️" FontSize="20" Padding="5,2" Background="Transparent" VerticalAlignment="Center" Tapped="OnReactionEmphasizeTapped" />
                             <TextBlock Text="❓" FontSize="20" Padding="5,2" Background="Transparent" VerticalAlignment="Center" Tapped="OnReactionQuestionTapped" />
                         </StackPanel>
+                        <!-- Second row: sent as "Reacted 🌹 to “…”", which iPhone and Google Messages show as a reaction too -->
+                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,2,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="🌹" FontSize="20" Padding="5,2" Background="Transparent" VerticalAlignment="Center" Tapped="OnReactionEmojiTapped" />
+                            <TextBlock Text="🌿" FontSize="20" Padding="5,2" Background="Transparent" VerticalAlignment="Center" Tapped="OnReactionEmojiTapped" />
+                            <TextBlock Text="🌸" FontSize="20" Padding="5,2" Background="Transparent" VerticalAlignment="Center" Tapped="OnReactionEmojiTapped" />
+                            <TextBlock Text="🙏" FontSize="20" Padding="5,2" Background="Transparent" VerticalAlignment="Center" Tapped="OnReactionEmojiTapped" />
+                            <TextBlock Text="🌷" FontSize="20" Padding="5,2" Background="Transparent" VerticalAlignment="Center" Tapped="OnReactionEmojiTapped" />
+                        </StackPanel>
                         <Border x:Name="QuickReplyDivider" Height="1" Margin="2,6" Background="{theme:ThemeBrush Light=#E3E5E8, Dark=#2A2E35}" />
                         <!-- The ready-made replies, filled in when the menu opens. -->
                         <StackPanel x:Name="QuickReplyList" />
