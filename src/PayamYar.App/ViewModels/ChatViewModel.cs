@@ -913,16 +913,16 @@ public sealed class ChatViewModel : INotifyPropertyChanged
     /// <summary>False for a sender name: nothing can answer it, so the box is replaced by a notice.</summary>
     public bool CanReply => ThreadProfileActions.CanReply(Thread.Phone);
 
-    /// <summary>Sends a ready-made reply, leaving whatever is typed in the box as it was.</summary>
-    public void SendQuickReply(string text)
+    /// <summary>Puts a ready-made reply in the message box (after what is already typed there); the user sends it with the send button.</summary>
+    public void UseQuickReply(string text)
     {
         if (!CanReply || string.IsNullOrWhiteSpace(text))
             return;
 
-        var typed = Draft;
-        Draft = text;
-        Send();
-        Draft = typed;
+        var typed = Draft ?? string.Empty;
+        Draft = string.IsNullOrWhiteSpace(typed)
+            ? text
+            : typed.EndsWith(' ') || typed.EndsWith('\n') ? typed + text : typed + " " + text;
     }
 
     public async void Send()

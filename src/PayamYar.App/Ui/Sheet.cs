@@ -280,7 +280,7 @@ public static class Sheet
     /// <summary>The text typed, or null when the user cancelled (or, when <paramref name="required"/>, never wrote any).</summary>
     public static Task<string?> PromptAsync(
         string title, string? message, string initial, string? hint, string accept, string cancel,
-        int maxLength = 0, bool multiline = false, bool required = true)
+        int maxLength = 0, bool multiline = false, bool required = true, bool wrap = false)
     {
         return ShowAsync<string?>(finish =>
         {
@@ -293,8 +293,8 @@ public static class Sheet
                 FontSize = 16,
                 FontFamily = AppFonts.Regular,
                 AcceptsReturn = multiline,
-                TextWrapping = multiline ? TextWrapping.Wrap : TextWrapping.NoWrap,
-                MaxHeight = multiline ? 190 : double.PositiveInfinity,
+                TextWrapping = multiline || wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,
+                MaxHeight = multiline || wrap ? 190 : double.PositiveInfinity,
                 MinHeight = multiline ? 90 : 0
             };
             box.Classes.Add("plain");

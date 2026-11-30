@@ -1963,7 +1963,7 @@
     <value>Quick replies</value>
   </data>
   <data name="Settings_QuickRepliesHint" xml:space="preserve">
-    <value>Five ready-made replies in the reaction menu of a message</value>
+    <value>Five ready-made replies in the reaction menu of a message; a tap puts one in the message box</value>
   </data>
   <data name="QuickReplies_Reset" xml:space="preserve">
     <value>Restore the built-in replies</value>

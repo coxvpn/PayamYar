@@ -1963,7 +1963,7 @@
     <value>پاسخ‌های سریع</value>
   </data>
   <data name="Settings_QuickRepliesHint" xml:space="preserve">
-    <value>پنج پاسخ آماده در منوی واکنش پیام</value>
+    <value>پنج پاسخ آماده در منوی واکنش پیام؛ با لمس، متن در کادر پیام می‌نشیند</value>
   </data>
   <data name="QuickReplies_Reset" xml:space="preserve">
     <value>بازگرداندن پاسخ‌های اصلی</value>

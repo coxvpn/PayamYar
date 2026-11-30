@@ -477,7 +477,7 @@ public partial class SettingsPage : UserControl
 
                 var typed = await Sheet.PromptAsync(
                     loc["QuickReplies_EditTitle"], null, replies[index], loc["QuickReplies_EditHint"],
-                    loc["Folder_Save"], loc["Chat_Cancel"], QuickReplies.MaxLength, required: false);
+                    loc["Folder_Save"], loc["Chat_Cancel"], QuickReplies.MaxLength, required: false, wrap: true);
                 if (typed is not null)
                     QuickReplies.Set(index, typed);
             }

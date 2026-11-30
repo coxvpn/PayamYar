@@ -1032,7 +1032,7 @@ public partial class ChatView : UserControl
 
     // The dock offers exactly the 6 emoji with Tapback verbs — the only ones
     // iPhone/Google Messages can link to the original message (see MapEmojiToVerb).
-    // The ready-made replies under the emoji: a tap sends one at once, as a reply to this conversation.
+    // The ready-made replies under the emoji: a tap puts one in the message box, shown in full; the send button sends it.
     private void RebuildQuickReplies()
     {
         QuickReplyList.Children.Clear();
@@ -1056,8 +1056,7 @@ public partial class ChatView : UserControl
                     Text = text,
                     FontSize = 14,
                     MaxWidth = 280,
-                    MaxLines = 1,
-                    TextTrimming = TextTrimming.CharacterEllipsis,
+                    TextWrapping = TextWrapping.Wrap,
                     Foreground = ink,
                     VerticalAlignment = VerticalAlignment.Center
                 }
@@ -1077,10 +1076,12 @@ public partial class ChatView : UserControl
         if (!ReferenceEquals(vm, Vm))
             return;
 
-        var count = vm.Items.Count;
-        vm.SendQuickReply(text);
-        if (vm.Items.Count > count)
-            ScrollToEnd();
+        vm.UseQuickReply(text);
+        Dispatcher.UIThread.Post(() =>
+        {
+            MessageEntry.Focus();
+            MessageEntry.CaretIndex = MessageEntry.Text?.Length ?? 0;
+        }, DispatcherPriority.Background);
     }
 
     private void OnReactionThumbTapped(object? sender, TappedEventArgs e) => ApplyReaction("👍");
