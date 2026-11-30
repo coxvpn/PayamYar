@@ -130,9 +130,9 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             _reorder.OnPressed(e);
         }, RoutingStrategies.Tunnel, handledEventsToo: true);
 
-        ThreadsList.AddHandler(Gestures.ScrollGestureEvent,
+        ThreadsList.AddHandler(Avalonia.Input.Gestures.ScrollGestureEvent,
             (_, e) => e.Handled |= _topScrollCts is not null, RoutingStrategies.Tunnel, handledEventsToo: true);
-        ThreadsList.AddHandler(Gestures.ScrollGestureInertiaStartingEvent,
+        ThreadsList.AddHandler(Avalonia.Input.Gestures.ScrollGestureInertiaStartingEvent,
             (_, e) => e.Handled |= _topScrollCts is not null, RoutingStrategies.Tunnel, handledEventsToo: true);
 
         ThreadsList.TemplateApplied += (_, e) =>
@@ -607,7 +607,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
     private async Task NextFrameAsync(CancellationToken token)
     {
         var frame = new TaskCompletionSource();
-        using var _ = token.Register(() => frame.TrySetCanceled(token));
+        using var registration = token.Register(() => frame.TrySetCanceled(token));
         if (TopLevel.GetTopLevel(this) is { } top)
             top.RequestAnimationFrame(_ => frame.TrySetResult());
         else
