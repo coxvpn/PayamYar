@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:app="clr-namespace:PayamYar.App"
+             xmlns:c="clr-namespace:PayamYar.App.Controls"
              xmlns:vm="clr-namespace:PayamYar.App.ViewModels"
              xmlns:loc="clr-namespace:PayamYar.App.Localization"
              xmlns:theme="clr-namespace:PayamYar.App.Theming"
@@ -253,7 +254,7 @@
                                                FontSize="12.5"
                                                TextTrimming="CharacterEllipsis"
                                                MaxLines="1" />
-                                    <TextBlock Text="{Binding Preview}"
+                                    <TextBlock c:PreviewLinks.Text="{Binding Preview}"
                                                ui:TextDirection.KeepSide="True"
                                                Foreground="{Binding PreviewColor}"
                                                FontFamily="{Binding PreviewFont}"
@@ -379,6 +380,9 @@
 
         <!-- The menus of the three dots and of a folder tab (InboxMenus), built on first use -->
         <Panel x:Name="MenuHost" />
+
+        <!-- Call / share / copy for a phone number tapped in a row's preview -->
+        <c:LinkMenu x:Name="LinkPopup" />
 
         <!-- ChatView, SearchView, ComposeView, ArchiveView and ProfileView are added to MainView.Overlays by the code-behind. -->
     </Panel>

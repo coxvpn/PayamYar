@@ -52,6 +52,7 @@ public partial class LinkMenu : UserControl
         Subject.Text = shown;
         // A one-time code has nothing to open: copying it is all there is to do.
         PrimaryRow.IsVisible = kind != LinkKind.Code;
+        ShareRow.IsVisible = kind != LinkKind.Code;
         if (kind == LinkKind.Url)
         {
             PrimaryIcon.Data = this.FindResource("Icon.OpenInNew") as Geometry;
@@ -145,6 +146,23 @@ public partial class LinkMenu : UserControl
         Hide();
         ChatView.TriggerHaptic();
         ConversationRequested?.Invoke(Contact.Number);
+    }
+
+    private void OnShareTapped(object? sender, TappedEventArgs e)
+    {
+        e.Handled = true;
+        var target = _target;
+        Hide();
+        ChatView.TriggerHaptic();
+
+        try
+        {
+            Platforms.Android.ProfileLauncher.ShareText(target);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Sharing a link failed: {ex}");
+        }
     }
 
     private async void OnCopyTapped(object? sender, TappedEventArgs e)

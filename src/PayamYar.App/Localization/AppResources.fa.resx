@@ -1557,6 +1557,9 @@
   <data name="Settings_AutoCopyDynamicHint" xml:space="preserve">
     <value>رمز پویای بانک‌ها به‌محض رسیدن پیامک، کپی می‌شود.</value>
   </data>
+  <data name="Chat_Share" xml:space="preserve">
+    <value>اشتراک‌گذاری</value>
+  </data>
   <data name="Chat_Copy" xml:space="preserve">
     <value>کپی</value>
   </data>

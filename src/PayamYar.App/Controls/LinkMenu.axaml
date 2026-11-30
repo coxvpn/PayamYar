@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:app="clr-namespace:PayamYar.App"
              xmlns:c="clr-namespace:PayamYar.App.Controls"
+             xmlns:loc="clr-namespace:PayamYar.App.Localization"
              xmlns:theme="clr-namespace:PayamYar.App.Theming"
              xmlns:ui="clr-namespace:PayamYar.App.Ui"
              x:Class="PayamYar.App.Controls.LinkMenu"
@@ -63,6 +64,24 @@
                                  Foreground="{theme:ThemeBrush Light=#5E6166, Dark=#9AA0AB}" />
                         <TextBlock x:Name="CopyLabel"
                                    Grid.Column="1"
+                                   FontSize="14"
+                                   Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+
+                <Border x:Name="ShareRow"
+                        Padding="10,10"
+                        CornerRadius="9"
+                        Background="Transparent"
+                        Tapped="OnShareTapped">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <ui:Icon Width="18" Height="18"
+                                 VerticalAlignment="Center"
+                                 Data="{StaticResource Icon.Send}"
+                                 Foreground="{theme:ThemeBrush Light=#5E6166, Dark=#9AA0AB}" />
+                        <TextBlock Grid.Column="1"
+                                   Text="{loc:Translate Chat_Share}"
                                    FontSize="14"
                                    Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}"
                                    VerticalAlignment="Center" />

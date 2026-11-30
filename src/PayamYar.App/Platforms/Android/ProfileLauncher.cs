@@ -18,6 +18,16 @@ internal static class ProfileLauncher
         Start(new Intent(Intent.ActionDial, AndroidUri.Parse("tel:" + AndroidUri.Encode(address))));
     }
 
+    /// <summary>Opens the system share sheet with a plain text (a number, a link).</summary>
+    public static void ShareText(string text)
+    {
+        var send = new Intent(Intent.ActionSend);
+        send.SetType("text/plain");
+        send.PutExtra(Intent.ExtraText, text);
+        if (Intent.CreateChooser(send, null) is { } chooser)
+            Start(chooser);
+    }
+
     /// <summary>Shows the address-book card for the number, or the new-contact form when it is not saved yet.</summary>
     public static void ShowContact(string address)
     {

@@ -696,9 +696,45 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             return;
 
         if (Vm?.IsSelectionMode == true)
+        {
             ToggleSelectionSafely(thread);
-        else
-            _ = OpenChatSafely(thread);
+            return;
+        }
+
+        // A tap right on a phone number in the preview offers to call or share it instead of opening the chat.
+        if (PreviewLinkAt(e) is { } link)
+        {
+            e.Handled = true;
+            ChatView.TriggerHaptic();
+            LinkPopup.Show(link.Anchor, link.Kind, link.Shown, link.Target);
+            return;
+        }
+
+        _ = OpenChatSafely(thread);
+    }
+
+    // The preview text of the tapped row is not hit-testable, so it is looked up from whatever the tap landed on.
+    private (Rect Anchor, LinkKind Kind, string Shown, string Target)? PreviewLinkAt(TappedEventArgs e)
+    {
+        var visual = e.Source as Visual;
+        while (visual is not null && !ReferenceEquals(visual, ThreadsList))
+        {
+            foreach (var descendant in visual.GetVisualDescendants())
+            {
+                if (descendant is not TextBlock block || !PreviewLinks.IsPreview(block))
+                    continue;
+
+                if (PreviewLinks.LinkAt(block, e.GetPosition(block)) is not { } hit)
+                    return null;
+
+                var origin = block.TranslatePoint(hit.Bounds.TopLeft, LinkPopup) ?? default;
+                return (new Rect(origin, hit.Bounds.Size), hit.Kind, hit.Shown, hit.Target);
+            }
+
+            visual = visual.GetVisualParent();
+        }
+
+        return null;
     }
 
     private bool StartsInSystemGestureEdge(PointerPressedEventArgs e)
