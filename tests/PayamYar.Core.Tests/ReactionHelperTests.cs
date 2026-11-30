@@ -34,14 +34,35 @@ public sealed class ReactionHelperTests
     }
 
     [Theory]
-    [InlineData("✂️")]
+    [InlineData("🌹")]
+    [InlineData("🌿")]
+    [InlineData("🌸")]
     [InlineData("🙏")]
+    [InlineData("🌷")]
     [InlineData("😮")]
-    [InlineData("😢")]
-    public void FormatReactionSms_UnmappedEmoji_Throws(string emoji)
+    public void FormatReactionSms_EmojiWithoutVerb_UsesGenericReactedTemplate(string emoji)
     {
-        // No Tapback verb exists for these, so no template renders as a reaction
-        // on other SMS apps. The dock no longer offers them; fail fast instead.
+        // No Tapback verb exists for these: they go out as "Reacted X to “…”", which iPhone and Google Messages
+        // also show as a reaction.
+        Assert.Equal($"Reacted {emoji} to “hello”", ReactionHelper.FormatReactionSms(emoji, "hello"));
+    }
+
+    [Theory]
+    [InlineData("🌹")]
+    [InlineData("🙏")]
+    public void FormatReactionSms_GenericTemplate_ParsesBackAsReaction(string emoji)
+    {
+        var parsed = ReactionHelper.TryParseReaction(ReactionHelper.FormatReactionSms(emoji, "hello"));
+        Assert.True(parsed.IsReaction);
+        Assert.Equal(emoji, parsed.Emoji);
+        Assert.Equal("hello", parsed.Snippet);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("  ")]
+    public void FormatReactionSms_EmptyEmoji_Throws(string emoji)
+    {
         Assert.Throws<ArgumentException>(() => ReactionHelper.FormatReactionSms(emoji, "hello"));
     }
 
