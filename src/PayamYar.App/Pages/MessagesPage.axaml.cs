@@ -130,9 +130,9 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             _reorder.OnPressed(e);
         }, RoutingStrategies.Tunnel, handledEventsToo: true);
 
-        ThreadsList.AddHandler(Avalonia.Input.Gestures.ScrollGestureEvent,
+        ThreadsList.AddHandler(InputElement.ScrollGestureEvent,
             (_, e) => e.Handled |= _topScrollCts is not null, RoutingStrategies.Tunnel, handledEventsToo: true);
-        ThreadsList.AddHandler(Avalonia.Input.Gestures.ScrollGestureInertiaStartingEvent,
+        ThreadsList.AddHandler(InputElement.ScrollGestureInertiaStartingEvent,
             (_, e) => e.Handled |= _topScrollCts is not null, RoutingStrategies.Tunnel, handledEventsToo: true);
 
         ThreadsList.TemplateApplied += (_, e) =>
