@@ -24,7 +24,7 @@ internal static class ProfileLauncher
         var send = new Intent(Intent.ActionSend);
         send.SetType("text/plain");
         send.PutExtra(Intent.ExtraText, text);
-        if (Intent.CreateChooser(send, null) is { } chooser)
+        if (Intent.CreateChooser(send, (string?)null) is { } chooser)
             Start(chooser);
     }
 
