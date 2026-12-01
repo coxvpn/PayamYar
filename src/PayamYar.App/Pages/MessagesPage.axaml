@@ -290,6 +290,15 @@
                                         </Border>
                                     </StackPanel>
                                 </StackPanel>
+
+                                <!-- The line between two conversations: from where the text starts to the edge, like Samsung Messages -->
+                                <Border Grid.Column="1"
+                                        Grid.ColumnSpan="2"
+                                        Height="1"
+                                        Margin="0,0,17,0"
+                                        VerticalAlignment="Bottom"
+                                        IsHitTestVisible="False"
+                                        Background="{theme:ThemeBrush Light=#E3E5E8, Dark=#34363B}" />
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
