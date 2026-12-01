@@ -89,7 +89,10 @@ public static class TextDirection
         }
         else
         {
-            var direction = Detect(text);
+            // A box being typed in follows the script most of its letters are in: with the first letter alone, a
+            // Persian message that starts with an English word flipped the whole box left to right, and every new
+            // Persian word then landed on the wrong side of the caret.
+            var direction = control is TextBox ? DetectDominant(text, control.FlowDirection) : Detect(text);
             var joined = direction is null && JoinsEmoji(text);
             Set(control, joined ? FlowDirection.LeftToRight : direction, joined);
         }
@@ -180,6 +183,34 @@ public static class TextDirection
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// The direction of the script that has more letters in the text; on a tie the box keeps the direction it has
+    /// (so it does not flip back and forth while the two are typed in turn), and a text with no letters is decided
+    /// by <see cref="Detect"/>.
+    /// </summary>
+    internal static FlowDirection? DetectDominant(string? text, FlowDirection current)
+    {
+        if (string.IsNullOrEmpty(text))
+            return null;
+
+        int rightToLeft = 0, leftToRight = 0;
+        foreach (var c in text)
+        {
+            if (IsRightToLeftLetter(c))
+                rightToLeft++;
+            else if (char.IsLetter(c))
+                leftToRight++;
+        }
+
+        if (rightToLeft == 0 && leftToRight == 0)
+            return Detect(text);
+
+        if (rightToLeft == leftToRight)
+            return current;
+
+        return rightToLeft > leftToRight ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
     }
 
     // Letters only: Arabic-Indic and Persian digits are numbers, which take the direction of the text around them.
