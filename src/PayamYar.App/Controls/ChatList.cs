@@ -87,11 +87,18 @@ internal sealed class ChatList : ItemsControl
         if (ItemCount == 0 || Scroll is not { } scroll)
             return;
 
-        UpdateLayout();
-        ScrollIntoView(ItemCount - 1);
-        UpdateLayout();
-        scroll.ScrollToEnd();
-        UpdateLayout();
+        // The extent is an estimate until the rows are realised, so one pass can stop short of the end of a long
+        // chat; each pass makes the estimate better, and the loop stops as soon as the list rests on its end.
+        for (var pass = 0; pass < 5; pass++)
+        {
+            UpdateLayout();
+            ScrollIntoView(ItemCount - 1);
+            UpdateLayout();
+            scroll.ScrollToEnd();
+            UpdateLayout();
+            if (IsAtBottom)
+                break;
+        }
     }
 
     /// <summary>

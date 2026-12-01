@@ -17,6 +17,8 @@
                 <Panel Height="62">
                     <Grid IsVisible="{Binding IsNotSelectionMode}" Margin="22,10,16,12" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="18">
                         <TextBlock Grid.Column="0"
+                                   x:Name="HeaderTitle"
+                                   Opacity="0"
                                    Text="{loc:Translate App_Name}"
                                    ui:TextDirection.KeepSide="True"
                                    FontSize="22"
@@ -160,9 +162,25 @@
 
             <Panel Grid.Row="1">
                 <Border CornerRadius="28,28,0,0"
-                        ClipToBounds="True"
-                        Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1E1F22}">
+                        ClipToBounds="True">
                 <Panel x:Name="ThreadsHost">
+                <!-- The card behind the rows. It rides down with the title zone and comes up as the list scrolls (see UpdateTitleZone). -->
+                <Border x:Name="CardBackground"
+                        CornerRadius="28,28,0,0"
+                        IsHitTestVisible="False"
+                        Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1E1F22}" />
+                <!-- The big title above the first conversation, like Samsung Messages: it scrolls away with the list. -->
+                <TextBlock x:Name="BigTitle"
+                           Margin="0,52,0,0"
+                           VerticalAlignment="Top"
+                           HorizontalAlignment="Center"
+                           IsHitTestVisible="False"
+                           Text="{loc:Translate App_Name}"
+                           ui:TextDirection.KeepSide="True"
+                           FontSize="34"
+                           FontFamily="{x:Static app:AppFonts.Bold}"
+                           Foreground="{theme:ThemeBrush Light=#000000, Dark=#FFFFFF}"
+                           TextAlignment="Center" />
                 <ItemsControl x:Name="ThreadsList"
                               Margin="0,10,0,0"
                               ItemsSource="{Binding Threads}"
@@ -182,7 +200,8 @@
                     </ItemsControl.Template>
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <VirtualizingStackPanel />
+                            <!-- 150 is the title zone's height (TitleZoneHeight in the code-behind) -->
+                            <VirtualizingStackPanel Margin="0,150,0,0" />
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>

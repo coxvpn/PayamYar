@@ -140,6 +140,8 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             _threadsScroll = e.NameScope.Find<ScrollViewer>("ThreadsScroll");
             if (_threadsScroll is not null)
                 _threadsScroll.ScrollChanged += OnThreadsScrolled;
+
+            UpdateTitleZone(0);
         };
 
         // Opened from a notification on a cold start: show the chat, not an inbox that is about to be covered.
@@ -615,9 +617,26 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         await frame.Task;
     }
 
+    // The space above the first conversation (the panel's top margin in MessagesPage.axaml) holds the big title.
+    private const double TitleZoneHeight = 150;
+
+    /// <summary>
+    /// Moves the big title and the card behind the rows with the list, by transforms only, so a scroll does no layout:
+    /// the card's top edge stays on the first row until the zone is gone, and the small title in the toolbar fades in.
+    /// </summary>
+    private void UpdateTitleZone(double offset)
+    {
+        var gone = Math.Clamp(offset, 0, TitleZoneHeight);
+        CardBackground.RenderTransform = new TranslateTransform(0, TitleZoneHeight - gone);
+        BigTitle.RenderTransform = new TranslateTransform(0, -gone);
+        BigTitle.Opacity = 1 - Math.Clamp(offset / (TitleZoneHeight * 0.7), 0, 1);
+        HeaderTitle.Opacity = Math.Clamp((offset - TitleZoneHeight * 0.5) / (TitleZoneHeight * 0.5), 0, 1);
+    }
+
     private void OnThreadsScrolled(object? sender, ScrollChangedEventArgs e)
     {
         _lastScrollTime = Environment.TickCount64;
+        UpdateTitleZone(_threadsScroll?.Offset.Y ?? 0);
         UpdateScrollChrome(e.OffsetDelta.Y != 0);
 
 

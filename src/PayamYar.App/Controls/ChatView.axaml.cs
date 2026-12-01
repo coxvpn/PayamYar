@@ -450,6 +450,13 @@ public partial class ChatView : UserControl
 
         HideScrollToBottomButton();
         ScrollToEnd();
+
+        // Rows measured on the way down can still change the extent: look once more when the layout has settled.
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (!MessagesList.IsAtBottom)
+                ScrollToEnd();
+        }, DispatcherPriority.Background);
     }
 
     private void UpdateScrollButtonVisibility()
