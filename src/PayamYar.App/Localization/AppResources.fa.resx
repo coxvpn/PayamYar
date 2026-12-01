@@ -669,6 +669,18 @@
   <data name="Settings_SectionAutoCopy" xml:space="preserve">
     <value>خودکار</value>
   </data>
+  <data name="Settings_SectionAutoDelete" xml:space="preserve">
+    <value>پاکسازی</value>
+  </data>
+  <data name="Settings_AutoDeleteCodes" xml:space="preserve">
+    <value>حذف کدها بعد از یک روز</value>
+  </data>
+  <data name="Settings_AutoDeleteCodesHint" xml:space="preserve">
+    <value>پیام‌های کد یک‌بارمصرف ۲۴ ساعت بعد از رسیدن پاک می‌شوند</value>
+  </data>
+  <data name="Settings_AutoDeleteCodesNote" xml:space="preserve">
+    <value>فقط پیام‌هایی که برنامه مطمئن است کد دارند، و هیچ‌وقت پیام مخاطب ذخیره‌شده. این پیام‌ها برای همیشه و بدون نسخه در سطل بازیافت، هنگام باز کردن برنامه پاک می‌شوند. پیام‌یار باید برنامه‌ی پیش‌فرض پیامک باشد.</value>
+  </data>
   <data name="Settings_AutoCopyDynamicNote" xml:space="preserve">
     <value>فقط برای رمز پویای بانک‌ها. کدهای دیگر فقط با زدن «کپی کد» کپی می‌شوند.</value>
   </data>
@@ -1905,35 +1917,32 @@
   <data name="Profile_TagHint" xml:space="preserve">
     <value>تگ (خالی بگذارید تا حذف شود)</value>
   </data>
-  <data name="Settings_Tags" xml:space="preserve">
-    <value>تگ‌ها</value>
+  <data name="Settings_Backup" xml:space="preserve">
+    <value>پشتیبان‌گیری و بازیابی</value>
   </data>
-  <data name="Settings_TagsNone" xml:space="preserve">
-    <value>هنوز تگی نیست. برای نگه‌داری، تگ‌ها را در یک فایل ذخیره کنید</value>
+  <data name="Settings_BackupHint" xml:space="preserve">
+    <value>تگ‌ها، فرستنده‌های مورد اعتماد و مسدود، و تنظیمات، در یک فایل</value>
   </data>
-  <data name="Settings_TagsHint" xml:space="preserve">
-    <value>{0} تگ ثبت شده. پشتیبان‌گیری یا بازیابی</value>
+  <data name="Backup_Export" xml:space="preserve">
+    <value>ذخیره‌ی پشتیبان در فایل</value>
   </data>
-  <data name="Tags_Export" xml:space="preserve">
-    <value>ذخیره‌ی تگ‌ها در فایل</value>
+  <data name="Backup_Import" xml:space="preserve">
+    <value>بازیابی از فایل پشتیبان</value>
   </data>
-  <data name="Tags_Import" xml:space="preserve">
-    <value>بازیابی تگ‌ها از فایل</value>
+  <data name="Backup_Exported" xml:space="preserve">
+    <value>پشتیبان ذخیره شد: {0} مورد و تنظیمات شما</value>
   </data>
-  <data name="Tags_Exported" xml:space="preserve">
-    <value>{0} تگ در فایل ذخیره شد</value>
+  <data name="Backup_Imported" xml:space="preserve">
+    <value>پشتیبان بازیابی شد: {0} مورد و تنظیماتش</value>
   </data>
-  <data name="Tags_Imported" xml:space="preserve">
-    <value>{0} تگ بازیابی شد</value>
+  <data name="Backup_ImportedSettings" xml:space="preserve">
+    <value>تنظیمات بازیابی شد</value>
   </data>
-  <data name="Tags_NoneToExport" xml:space="preserve">
-    <value>هنوز تگی برای ذخیره وجود ندارد</value>
+  <data name="Backup_ImportEmpty" xml:space="preserve">
+    <value>پشتیبانی در آن فایل پیدا نشد</value>
   </data>
-  <data name="Tags_ImportEmpty" xml:space="preserve">
-    <value>در این فایل تگی پیدا نشد</value>
-  </data>
-  <data name="Tags_Failed" xml:space="preserve">
-    <value>خواندن یا نوشتن فایل انجام نشد</value>
+  <data name="Backup_Failed" xml:space="preserve">
+    <value>خواندن یا نوشتن آن فایل ممکن نشد</value>
   </data>
   <data name="App_Name" xml:space="preserve">
     <value>پیام‌یار</value>

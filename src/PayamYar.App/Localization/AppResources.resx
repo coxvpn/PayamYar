@@ -669,6 +669,18 @@
   <data name="Settings_SectionAutoCopy" xml:space="preserve">
     <value>Automatic</value>
   </data>
+  <data name="Settings_SectionAutoDelete" xml:space="preserve">
+    <value>Clean-up</value>
+  </data>
+  <data name="Settings_AutoDeleteCodes" xml:space="preserve">
+    <value>Delete codes after a day</value>
+  </data>
+  <data name="Settings_AutoDeleteCodesHint" xml:space="preserve">
+    <value>One-time code messages are removed 24 hours after they arrive</value>
+  </data>
+  <data name="Settings_AutoDeleteCodesNote" xml:space="preserve">
+    <value>Only messages the app is sure hold a code, and never a saved contact's. They are deleted for good, with no copy in the trash, when you open the app. It needs PayamYar to be the default messages app.</value>
+  </data>
   <data name="Settings_AutoCopyDynamicNote" xml:space="preserve">
     <value>Only for a bank's dynamic password. Any other code is copied only when you tap Copy code.</value>
   </data>
@@ -1905,34 +1917,31 @@
   <data name="Profile_TagHint" xml:space="preserve">
     <value>Tag (leave empty to remove)</value>
   </data>
-  <data name="Settings_Tags" xml:space="preserve">
-    <value>Tags</value>
+  <data name="Settings_Backup" xml:space="preserve">
+    <value>Backup &amp; restore</value>
   </data>
-  <data name="Settings_TagsNone" xml:space="preserve">
-    <value>No tags yet. Save them to a file to keep them safe</value>
+  <data name="Settings_BackupHint" xml:space="preserve">
+    <value>Tags, trusted and blocked senders, and settings, in one file</value>
   </data>
-  <data name="Settings_TagsHint" xml:space="preserve">
-    <value>{0} saved. Back up or restore them</value>
+  <data name="Backup_Export" xml:space="preserve">
+    <value>Save a backup to a file</value>
   </data>
-  <data name="Tags_Export" xml:space="preserve">
-    <value>Save tags to a file</value>
+  <data name="Backup_Import" xml:space="preserve">
+    <value>Restore from a backup file</value>
   </data>
-  <data name="Tags_Import" xml:space="preserve">
-    <value>Restore tags from a file</value>
+  <data name="Backup_Exported" xml:space="preserve">
+    <value>Backup saved: {0} items and your settings</value>
   </data>
-  <data name="Tags_Exported" xml:space="preserve">
-    <value>{0} tags saved to the file</value>
+  <data name="Backup_Imported" xml:space="preserve">
+    <value>Backup restored: {0} items and its settings</value>
   </data>
-  <data name="Tags_Imported" xml:space="preserve">
-    <value>{0} tags restored</value>
+  <data name="Backup_ImportedSettings" xml:space="preserve">
+    <value>Settings restored</value>
   </data>
-  <data name="Tags_NoneToExport" xml:space="preserve">
-    <value>There are no tags to save yet</value>
+  <data name="Backup_ImportEmpty" xml:space="preserve">
+    <value>No backup found in that file</value>
   </data>
-  <data name="Tags_ImportEmpty" xml:space="preserve">
-    <value>No tags found in that file</value>
-  </data>
-  <data name="Tags_Failed" xml:space="preserve">
+  <data name="Backup_Failed" xml:space="preserve">
     <value>Could not read or write that file</value>
   </data>
   <data name="App_Name" xml:space="preserve">

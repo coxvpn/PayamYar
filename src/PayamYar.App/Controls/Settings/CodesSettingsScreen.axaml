@@ -41,6 +41,25 @@
                     </Border>
                 </Border>
                 <TextBlock Text="{loc:Translate Settings_AutoCopyDynamicNote}" Classes="note" Margin="26,8,26,0" />
+
+                <TextBlock Text="{settings:UpperTranslate Settings_SectionAutoDelete}" Classes="sectionTitle" />
+                <Border Classes="card">
+                    <Border Classes="row">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                            <Border Classes="badge">
+                                <ui:Icon Classes="badgeIcon" Data="{StaticResource Icon.Trash}"
+                                         Foreground="{theme:ThemeBrush Light=#393B3E, Dark=#DDDEDF}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+                                <TextBlock Text="{loc:Translate Settings_AutoDeleteCodes}" Classes="rowTitle" />
+                                <TextBlock Text="{loc:Translate Settings_AutoDeleteCodesHint}" Classes="rowSubtitle" />
+                            </StackPanel>
+                            <ToggleButton x:Name="AutoDeleteSwitch" Grid.Column="2" Classes="setting"
+                                          IsCheckedChanged="OnAutoDeleteToggled" />
+                        </Grid>
+                    </Border>
+                </Border>
+                <TextBlock Text="{loc:Translate Settings_AutoDeleteCodesNote}" Classes="note" Margin="26,8,26,0" />
             </StackPanel>
         </ScrollViewer>
     </Grid>

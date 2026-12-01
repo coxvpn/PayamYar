@@ -26,6 +26,10 @@ public interface ISmsService
     Task<IReadOnlyList<long>> RestoreIncomingManyAsync(IReadOnlyList<SpamMessage> messages);
     /// <summary>Every received message, newest first, leaving out the ones the user locked.</summary>
     Task<IReadOnlyList<ReceivedSms>> GetReceivedMessagesAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Received messages dated from <paramref name="fromMillis"/> (inclusive) to <paramref name="toMillis"/> (exclusive).</summary>
+    Task<IReadOnlyList<ReceivedSms>> GetReceivedMessagesBetweenAsync(long fromMillis, long toMillis, CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<ReceivedSms>>([]);
     /// <summary>
     /// Deletes received messages for good, without a trash copy, each only while its row is still exactly as given
     /// (read state included) and not locked. Returns the ids of the rows it deleted.

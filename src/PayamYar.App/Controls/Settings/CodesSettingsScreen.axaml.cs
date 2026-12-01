@@ -16,6 +16,7 @@ public partial class CodesSettingsScreen : SettingsScreen
     {
         _binding = true;
         AutoCopySwitch.IsChecked = AppPreferences.AutoCopyDynamicPassword;
+        AutoDeleteSwitch.IsChecked = AppPreferences.AutoDeleteCodes;
         _binding = false;
     }
 
@@ -23,5 +24,11 @@ public partial class CodesSettingsScreen : SettingsScreen
     {
         if (!_binding)
             AppPreferences.AutoCopyDynamicPassword = AutoCopySwitch.IsChecked == true;
+    }
+
+    private void OnAutoDeleteToggled(object? sender, RoutedEventArgs e)
+    {
+        if (!_binding)
+            AppPreferences.AutoDeleteCodes = AutoDeleteSwitch.IsChecked == true;
     }
 }

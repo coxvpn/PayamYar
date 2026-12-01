@@ -7,6 +7,8 @@ public static class AppPreferences
     private const string LockScreenContentKey = "notification_lock_screen_content_v1";
     private const string DeliveryNotificationsKey = "notification_delivery_reports_v1";
     private const string AutoCopyDynamicKey = "otp_auto_copy_dynamic_v1";
+    private const string AutoDeleteCodesKey = "otp_auto_delete_v1";
+    private const string CodeCleanupLastRunKey = "otp_cleanup_last_run_v1";
     private const string ThemeKey = "app_theme_v1";
     private const string LanguageKey = "app_language_v1";
     private const string CalendarKey = "app_calendar_v1";
@@ -129,6 +131,25 @@ public static class AppPreferences
     {
         get => Preferences.Default.Get(UpdateNotifiedTagKey, string.Empty);
         set => Preferences.Default.Set(UpdateNotifiedTagKey, value);
+    }
+
+    /// <summary>One-time code messages are deleted a day after they arrive. Off until asked for.</summary>
+    public static bool AutoDeleteCodes
+    {
+        get => Preferences.Default.Get(AutoDeleteCodesKey, false);
+        set
+        {
+            Preferences.Default.Set(AutoDeleteCodesKey, value);
+            // Turned on: the first clean-up looks at the whole inbox, which holds codes from before.
+            Preferences.Default.Set(CodeCleanupLastRunKey, 0L);
+        }
+    }
+
+    /// <summary>When the code clean-up last finished (Unix milliseconds); 0 if it has not yet.</summary>
+    public static long CodeCleanupLastRun
+    {
+        get => Preferences.Default.Get(CodeCleanupLastRunKey, 0L);
+        set => Preferences.Default.Set(CodeCleanupLastRunKey, value);
     }
 
     /// <summary>A bank's dynamic password (رمز پویا) goes to the clipboard as soon as its message arrives. Off until asked for.</summary>

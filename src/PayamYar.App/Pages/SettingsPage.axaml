@@ -238,7 +238,7 @@
                                              Foreground="{theme:ThemeBrush Light=#393B3E, Dark=#DDDEDF}" />
                                 </Border>
                                 <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
-                                    <TextBlock Text="{loc:Translate Settings_Tags}" Classes="rowTitle" />
+                                    <TextBlock Text="{loc:Translate Settings_Backup}" Classes="rowTitle" />
                                     <TextBlock x:Name="TagsHint" Classes="rowSubtitle" />
                                 </StackPanel>
                                 <ui:Icon Grid.Column="2" Classes="chevron" Data="{StaticResource Icon.ChevronRight}" />

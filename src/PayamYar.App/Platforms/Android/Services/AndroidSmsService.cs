@@ -1401,6 +1401,12 @@ public sealed class AndroidSmsService : ISmsService
         });
 
     public Task<IReadOnlyList<ReceivedSms>> GetReceivedMessagesAsync(CancellationToken cancellationToken = default) =>
+        QueryReceivedAsync(0, long.MaxValue, cancellationToken);
+
+    public Task<IReadOnlyList<ReceivedSms>> GetReceivedMessagesBetweenAsync(long fromMillis, long toMillis, CancellationToken cancellationToken = default) =>
+        QueryReceivedAsync(fromMillis, toMillis, cancellationToken);
+
+    private static Task<IReadOnlyList<ReceivedSms>> QueryReceivedAsync(long fromMillis, long toMillis, CancellationToken cancellationToken) =>
         Task.Run<IReadOnlyList<ReceivedSms>>(() =>
         {
             var context = Platform.AppContext;
@@ -1414,7 +1420,9 @@ public sealed class AndroidSmsService : ISmsService
                 smsUri,
                 [Telephony.Sms.InterfaceConsts.Id, Telephony.Sms.InterfaceConsts.ThreadId, Telephony.Sms.InterfaceConsts.Address,
                     Telephony.Sms.InterfaceConsts.Body, Telephony.Sms.InterfaceConsts.Date, Telephony.Sms.InterfaceConsts.Read, "sub_id"],
-                $"{Telephony.Sms.InterfaceConsts.Type} = {(int)SmsMessageType.Inbox} AND {Telephony.Sms.InterfaceConsts.Locked} = 0",
+                $"{Telephony.Sms.InterfaceConsts.Type} = {(int)SmsMessageType.Inbox} AND {Telephony.Sms.InterfaceConsts.Locked} = 0 " +
+                $"AND {Telephony.Sms.InterfaceConsts.Date} >= {fromMillis.ToString(CultureInfo.InvariantCulture)} " +
+                $"AND {Telephony.Sms.InterfaceConsts.Date} < {toMillis.ToString(CultureInfo.InvariantCulture)}",
                 null,
                 $"{Telephony.Sms.InterfaceConsts.Date} DESC");
             if (cursor == null)

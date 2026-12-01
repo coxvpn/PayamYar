@@ -488,48 +488,47 @@ public partial class SettingsPage : UserControl
         }
     }
 
-    private void ShowTagsHint()
-    {
-        var loc = LocalizationManager.Instance;
-        var count = NumberAliases.Count;
-        TagsHint.Text = count == 0
-            ? loc["Settings_TagsNone"]
-            : string.Format(loc["Settings_TagsHint"], SettingsUi.Number(count));
-    }
+    private void ShowTagsHint() => TagsHint.Text = LocalizationManager.Instance["Settings_BackupHint"];
 
     private async void OnTagsTapped(object? sender, TappedEventArgs e)
     {
         try
         {
             var loc = LocalizationManager.Instance;
-            var export = loc["Tags_Export"];
-            var import = loc["Tags_Import"];
-            var choice = await Dialogs.ActionSheetAsync(loc["Settings_Tags"], loc["Chat_Cancel"], null, export, import);
+            var export = loc["Backup_Export"];
+            var import = loc["Backup_Import"];
+            var choice = await Dialogs.ActionSheetAsync(loc["Settings_Backup"], loc["Chat_Cancel"], null, export, import);
             if (choice == export)
-                TagBackup.Export(r => OnTagBackupDone(r, exported: true));
+                DataBackup.Export(r => OnBackupDone(r, exported: true));
             else if (choice == import)
-                TagBackup.Import(r => OnTagBackupDone(r, exported: false));
+                DataBackup.Import(r => OnBackupDone(r, exported: false));
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Opening the tags backup failed: {ex}");
+            System.Diagnostics.Debug.WriteLine($"Opening the backup failed: {ex}");
         }
     }
 
-    private void OnTagBackupDone(TagBackupResult result, bool exported)
+    private void OnBackupDone(BackupResult result, bool exported)
     {
         var loc = LocalizationManager.Instance;
         ShowTagsHint();
+        ShowBlockedHint();
         switch (result.Outcome)
         {
-            case TagBackupOutcome.Done when result.Count > 0:
-                Toast.Show(string.Format(loc[exported ? "Tags_Exported" : "Tags_Imported"], SettingsUi.Number(result.Count)));
+            case BackupOutcome.Done when exported:
+                Toast.Show(string.Format(loc["Backup_Exported"], SettingsUi.Number(result.Count)));
                 break;
-            case TagBackupOutcome.Empty:
-                Toast.Show(loc[exported ? "Tags_NoneToExport" : "Tags_ImportEmpty"]);
+            case BackupOutcome.Done:
+                Toast.Show(result.Count > 0
+                    ? string.Format(loc["Backup_Imported"], SettingsUi.Number(result.Count))
+                    : loc["Backup_ImportedSettings"]);
                 break;
-            case TagBackupOutcome.Failed:
-                Toast.Show(loc["Tags_Failed"]);
+            case BackupOutcome.Empty:
+                Toast.Show(loc["Backup_ImportEmpty"]);
+                break;
+            case BackupOutcome.Failed:
+                Toast.Show(loc["Backup_Failed"]);
                 break;
         }
     }

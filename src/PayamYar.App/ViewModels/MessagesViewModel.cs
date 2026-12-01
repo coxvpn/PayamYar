@@ -629,6 +629,8 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
 
     public async Task InitializeAsync()
     {
+        _ = CodeCleaner.RunAsync(_smsService);
+
         if (_initialized)
         {
             // Back on the inbox (tab switch, chat closed, app resumed): the list is only refreshed
