@@ -19,13 +19,16 @@ public static class BidiMarks
 {
     public const char LeftToRightMark = '\u200E';
 
-    private const string Digit = "[0-9\u0660-\u0669\u06F0-\u06F9]";
+    private const string DigitChars = "0-9\u0660-\u0669\u06F0-\u06F9";
+
+    private const string Digit = "[" + DigitChars + "]";
 
     private static readonly SearchValues<char> HyphenLike = SearchValues.Create("-\u2010\u2011\u2012\u2013\u2014\u2015\u2212");
 
-    // Digits joined by hyphens or dashes, not already marked, and starting where the digits start.
+    // Digits joined by hyphens or dashes, from where the number starts: not in the middle of one, and not after a mark
+    // already put there (the same text is then marked only once).
     private static readonly Regex Grouped = new(
-        $"(?<!{Digit}|\u200E)({Digit}+(?:[-\u2010-\u2015\u2212]{Digit}+)+)",
+        $"(?<![{DigitChars}\u2010-\u2015\u2212\u200E-])({Digit}+(?:[-\u2010-\u2015\u2212]{Digit}+)+)",
         RegexOptions.CultureInvariant);
 
     /// <summary>The text with a mark before each hyphenated number; the same text when it has none.</summary>
