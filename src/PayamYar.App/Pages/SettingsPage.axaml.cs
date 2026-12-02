@@ -456,20 +456,13 @@ public partial class SettingsPage : UserControl
         try
         {
             var loc = LocalizationManager.Instance;
-            var reset = loc["QuickReplies_Reset"];
             while (true)
             {
                 var replies = QuickReplies.All();
-                var options = replies.Select((text, i) => $"{SettingsUi.Number(i + 1)}. {text}").Append(reset).ToArray();
+                var options = replies.Select((text, i) => $"{SettingsUi.Number(i + 1)}. {text}").ToArray();
                 var choice = await Dialogs.ActionSheetAsync(loc["Settings_QuickReplies"], loc["Chat_Cancel"], null, options);
                 if (choice is null)
                     return;
-
-                if (choice == reset)
-                {
-                    QuickReplies.Reset();
-                    continue;
-                }
 
                 var index = Array.IndexOf(options, choice);
                 if (index < 0 || index >= QuickReplies.Count)

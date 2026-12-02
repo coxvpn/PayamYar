@@ -200,7 +200,7 @@ public partial class ChatView
         ShowSelectionHandles(box);
         TriggerHaptic(global::Android.Views.FeedbackConstants.LongPress);
 
-        _ = ShowSelectionContactAsync(message.Body[start..end], settle: false);
+        _ = ShowSelectionContactAsync(BidiMarks.Strip(message.Body[start..end]), settle: false);
         TextMenu.Show(box);
     }
 

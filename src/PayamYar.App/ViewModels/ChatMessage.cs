@@ -63,7 +63,11 @@ public sealed class ChatMessage : INotifyPropertyChanged
 
     public DateTime Timestamp { get; set; }
 
+    /// <summary>The text as drawn: with the marks that keep a hyphenated number whole (see <see cref="BidiMarks"/>). Links are offsets in it.</summary>
     public required string Body { get; init; }
+
+    /// <summary>The text as it was received, for what is sent, copied or quoted.</summary>
+    public string RawBody => BidiMarks.Strip(Body);
 
     /// <summary>The links, phone numbers, USSD codes and one-time codes in <see cref="Body"/>; null for the many messages that have none.</summary>
     public LinkSpan[]? Links { get; init; }

@@ -22,6 +22,10 @@ public static class PreviewLinks
     private static readonly AttachedProperty<LinkSpan[]?> SpansProperty =
         AvaloniaProperty.RegisterAttached<TextBlock, LinkSpan[]?>("Spans", typeof(PreviewLinks));
 
+    // The text as drawn (with the marks of BidiMarks), which the spans are offsets in.
+    private static readonly AttachedProperty<string?> ShownProperty =
+        AvaloniaProperty.RegisterAttached<TextBlock, string?>("Shown", typeof(PreviewLinks));
+
     static PreviewLinks()
     {
         TextProperty.Changed.AddClassHandler<TextBlock>(static (block, e) => Apply(block, e.NewValue as string));
@@ -37,7 +41,7 @@ public static class PreviewLinks
     /// <summary>The phone number under a point of the block (a finger lands near, not on, the letters), if any.</summary>
     public static (string Shown, string Target, LinkKind Kind, Rect Bounds)? LinkAt(TextBlock block, Point point)
     {
-        var text = GetText(block);
+        var text = block.GetValue(ShownProperty);
         if (text is null || block.GetValue(SpansProperty) is not { Length: > 0 } spans)
             return null;
 
@@ -78,9 +82,13 @@ public static class PreviewLinks
         if (string.IsNullOrEmpty(text))
         {
             block.SetValue(SpansProperty, null);
+            block.SetValue(ShownProperty, null);
             Ui.TextDirection.ApplyToInlines(block);
             return;
         }
+
+        text = BidiMarks.Mark(text);
+        block.SetValue(ShownProperty, text);
 
         // Only phone numbers: a link, an amount or a one-time code in a preview stays plain text.
         var phones = TextLinker.Find(text)?.Where(span => span.Kind == LinkKind.Phone).ToArray();

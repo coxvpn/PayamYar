@@ -450,16 +450,17 @@ public sealed class ChatViewModel : INotifyPropertyChanged
             var carrier = ResolveCarrier(msg.SubId, slot, carrierMap);
 
             // A code is only offered while it is fresh, on a message that came in.
-            var links = TextLinker.Find(msg.Body);
+            var body = BidiMarks.Mark(msg.Body);
+            var links = TextLinker.Find(body);
             var code = !msg.IsOutgoing && links is not null && now - msg.Timestamp <= OtpDetector.FreshFor
-                ? TextLinker.FindOtp(msg.Body, links)
+                ? TextLinker.FindOtp(body, links)
                 : null;
 
             var chatMsg = new ChatMessage
             {
                 Id = msg.Id,
                 Timestamp = msg.Timestamp,
-                Body = msg.Body,
+                Body = body,
                 Links = links,
                 EmojiCount = EmojiText.BigCount(msg.Body),
                 CopyableCode = code?.Code,
@@ -1074,8 +1075,8 @@ public sealed class ChatViewModel : INotifyPropertyChanged
 
     private ChatMessage NewOutgoingBubble(string text, int subId, DateTime at) => new()
     {
-        Body = text,
-        Links = TextLinker.Find(text),
+        Body = BidiMarks.Mark(text),
+        Links = TextLinker.Find(BidiMarks.Mark(text)),
         EmojiCount = EmojiText.BigCount(text),
         IsOutgoing = true,
         IsDelivered = false,
@@ -1113,7 +1114,7 @@ public sealed class ChatViewModel : INotifyPropertyChanged
     public bool IsUnsettled(string text)
     {
         text = text.Trim();
-        return Messages.Any(m => (m.IsSending || m.IsUnconfirmed) && m.Body == text);
+        return Messages.Any(m => (m.IsSending || m.IsUnconfirmed) && m.RawBody == text);
     }
 
     public async void Retry(ChatMessage message)
@@ -1127,7 +1128,7 @@ public sealed class ChatViewModel : INotifyPropertyChanged
         message.IsDelivered = false;
 
         // The message's own SIM, not whichever SIM is selected now.
-        await DeliverAsync(message, message.Body, ResolveSubId(message.SubId), storeFirst: message.Id <= 0);
+        await DeliverAsync(message, message.RawBody, ResolveSubId(message.SubId), storeFirst: message.Id <= 0);
     }
 
     // Shared by Send and Retry. The message is stored as outgoing before it is sent, so a killed
@@ -1564,7 +1565,7 @@ public sealed class ChatViewModel : INotifyPropertyChanged
 
         // Always the iPhone-compatible English template (verbs + curly quotes):
         // no other SMS app recognizes any other template.
-        var reactionText = ReactionHelper.FormatReactionSms(newEmoji, message.Body);
+        var reactionText = ReactionHelper.FormatReactionSms(newEmoji, message.RawBody);
 
         var targetSubId = ResolveSubId(message.SubId);
         var address = SendAddress;
@@ -1600,7 +1601,7 @@ public sealed class ChatViewModel : INotifyPropertyChanged
         string reactionText;
         try
         {
-            reactionText = ReactionHelper.FormatReactionSms(message.ReactionEmoji, message.Body);
+            reactionText = ReactionHelper.FormatReactionSms(message.ReactionEmoji, message.RawBody);
         }
         catch (ArgumentException)
         {
@@ -1728,7 +1729,7 @@ public sealed class ChatViewModel : INotifyPropertyChanged
     public string GetSelectedMessagesText() => string.Join(Environment.NewLine, GetSelectedMessageBodies());
 
     public List<string> GetSelectedMessageBodies() =>
-        Messages.Where(m => m.IsSelected).OrderBy(m => m.Timestamp).Select(m => m.Body).ToList();
+        Messages.Where(m => m.IsSelected).OrderBy(m => m.Timestamp).Select(m => m.RawBody).ToList();
 
     public event PropertyChangedEventHandler? PropertyChanged;
 

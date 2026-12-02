@@ -1127,7 +1127,7 @@ public partial class ChatView : UserControl
     {
         if (_targetMessage is not null)
         {
-            await Clipboard.Default.SetTextAsync(_targetMessage.Body);
+            await Clipboard.Default.SetTextAsync(_targetMessage.RawBody);
             TriggerHaptic();
         }
         await DismissSelectionOverlayAsync();
@@ -1233,7 +1233,7 @@ public partial class ChatView : UserControl
         var msg = _targetMessage;
         await DismissSelectionOverlayAsync();
         if (msg is not null)
-            await SpamReport.SubmitAsync(msg.Body, isSpam: true);
+            await SpamReport.SubmitAsync(msg.RawBody, isSpam: true);
     }
 
     // ---- Selection mode -----------------------------------------------------------------------
