@@ -6,7 +6,7 @@ namespace PayamYar.App.Platforms.Android.Notifications;
 /// What another app asked for: a conversation with a number (a contact's "message" button, an sms: link), a text to
 /// send somewhere (the share sheet), or both (a number and the text to start it with).
 /// </summary>
-public sealed record ExternalSendRequest(string? Address, string? Text)
+public sealed record ExternalSendRequest(string? Address, string? Text, int SubId = 0, int SlotIndex = 0)
 {
     public bool HasAddress => !string.IsNullOrWhiteSpace(Address);
 }
@@ -81,9 +81,50 @@ public static class ExternalSendRequests
         var address = specific.TrimStart('/').Split(',', ';').Select(Uri.UnescapeDataString).FirstOrDefault(a => !string.IsNullOrWhiteSpace(a));
         var text = intent.GetCharSequenceExtra("sms_body")?.ToString() ?? intent.GetCharSequenceExtra(Intent.ExtraText)?.ToString() ?? BodyFrom(query);
 
-        return string.IsNullOrWhiteSpace(address) && string.IsNullOrEmpty(text)
-            ? null
-            : new ExternalSendRequest(address?.Trim(), text);
+        if (string.IsNullOrWhiteSpace(address) && string.IsNullOrEmpty(text))
+            return null;
+
+        var (subId, slot) = SimFrom(intent);
+        return new ExternalSendRequest(address?.Trim(), text, subId, slot);
+    }
+
+    // The extras a Phone app may use to say which SIM the call was on. Android has no standard one for an sms: link, so
+    // this reads the names in use; none of them present means the app did not say, and the SIM is chosen as usual.
+    // Only a subscription id or the documented 0-based slot index is taken: any other "slot" number is of unknown base.
+    private static readonly string[] SubscriptionExtras =
+    [
+        "android.telephony.extra.SUBSCRIPTION_INDEX", "subscription", "subscription_id", "sub_id", "subId"
+    ];
+
+    private static (int SubId, int Slot) SimFrom(Intent intent)
+    {
+        var subId = 0;
+        foreach (var key in SubscriptionExtras)
+        {
+            if (IntExtra(intent, key) is int value && value > 0)
+            {
+                subId = value;
+                break;
+            }
+        }
+
+        // 0-based in the extra, 1-based in the app.
+        var slot = IntExtra(intent, "android.telephony.extra.SLOT_INDEX") is int index && index >= 0 ? index + 1 : 0;
+        return (subId, slot);
+    }
+
+    private static int? IntExtra(Intent intent, string key)
+    {
+        if (intent.Extras is not { } extras || !extras.ContainsKey(key))
+            return null;
+
+        return extras.Get(key) switch
+        {
+            Java.Lang.Integer integer => integer.IntValue(),
+            Java.Lang.Long number => (int)number.LongValue(),
+            Java.Lang.String text when int.TryParse(text.ToString(), out var parsed) => parsed,
+            _ => null
+        };
     }
 
     private static string? BodyFrom(string query)

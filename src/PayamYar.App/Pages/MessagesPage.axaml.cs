@@ -430,6 +430,13 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
 
     private void UncoverInbox() => InboxLayer.IsVisible = true;
 
+    // The chat can be open over the search results: the inbox stays covered until they go too.
+    private void UncoverInboxIfFree()
+    {
+        if (IsSearchClosed && IsComposeClosed && IsShareClosed)
+            UncoverInbox();
+    }
+
     private async Task WaitForQuietAsync()
     {
         while (!IsQuiet)
@@ -949,7 +956,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             await DismissForExternalAsync();
 
             if (request.HasAddress)
-                await OpenConversationAsync(request.Address!, request.Text);
+                await OpenConversationAsync(request.Address!, request.Text, request.SubId, request.SlotIndex);
             else if (!string.IsNullOrEmpty(request.Text))
                 await OpenShareAsync(request.Text);
         }
@@ -987,7 +994,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
     }
 
     /// <summary>Opens the conversation with a number, with the text, if there is one, ready to send.</summary>
-    private async Task OpenConversationAsync(string number, string? text)
+    private async Task OpenConversationAsync(string number, string? text, int subId = 0, int slotIndex = 0)
     {
         // The names of the conversations come from the inbox; on a cold start it is not read yet.
         if (Vm is { } vm)
@@ -1011,10 +1018,29 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             thread = CreateNewThreadItem(threadId, new ComposeRecipient(address, name, null));
         }
 
-        await OpenThreadWithTextAsync(thread, text);
+        await OpenThreadWithTextAsync(thread, text, await FindRequestedSimAsync(subId, slotIndex));
     }
 
-    private async Task OpenThreadWithTextAsync(ThreadItem thread, string? text)
+    /// <summary>The SIM another app named for the request (see ExternalSendRequests), if it is one that is in the phone.</summary>
+    private async Task<SimCardInfo?> FindRequestedSimAsync(int subId, int slotIndex)
+    {
+        if ((subId <= 0 && slotIndex <= 0) || SmsService is not { } sms)
+            return null;
+
+        try
+        {
+            var sims = await sms.GetActiveSimsAsync();
+            return sims.FirstOrDefault(s => subId > 0 && s.SubId == subId)
+                   ?? sims.FirstOrDefault(s => subId <= 0 && s.SlotIndex == slotIndex);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Reading the SIMs for a request failed: {ex}");
+            return null;
+        }
+    }
+
+    private async Task OpenThreadWithTextAsync(ThreadItem thread, string? text, SimCardInfo? sim = null)
     {
         var wasUnread = thread.IsUnread;
         var unreadCount = thread.Count;
@@ -1022,7 +1048,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             thread.MarkAsRead();
 
         // Over the inbox that is still hidden behind a cold start, there is nothing to slide over.
-        await OpenChatAsync(thread, wasUnread, unreadCount, animate: InboxLayer.IsVisible);
+        await OpenChatAsync(thread, wasUnread, unreadCount, sim: sim, animate: InboxLayer.IsVisible);
 
         if (!string.IsNullOrEmpty(text) && _chatOverlay?.Vm is { } chat && chat.Thread.ThreadId == thread.ThreadId)
             chat.Draft = string.IsNullOrEmpty(chat.Draft) ? text : chat.Draft + "\n" + text;
@@ -1466,7 +1492,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         try
         {
             await ChatOverlay.Close();
-            UncoverInbox();
+            UncoverInboxIfFree();
 
             await OverlayAnimator.SlideYAsync(ChatOverlay, 0, OverlayDistance, OverlayAnimator.CloseDuration, decelerate: false);
             ParkChatOverlay();
@@ -1482,7 +1508,7 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         catch (InvalidOperationException)
         {
             ParkChatOverlay();
-            UncoverInbox();
+            UncoverInboxIfFree();
         }
         finally
         {
@@ -1795,8 +1821,8 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             };
         }
 
-        // The chat slides in over the results instead of waiting for them to slide away first; the
-        // search is parked under it afterwards, so closing the chat still returns to the inbox.
+        // The chat slides in over the results instead of waiting for them to slide away first. The search stays open
+        // under it, with its results, so closing the chat returns to them.
         SearchOverlay.UnfocusSearchInput();
 
         // A result that matched the message text opens its chat with the same search running, on that message,
@@ -1810,9 +1836,6 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         {
             System.Diagnostics.Debug.WriteLine($"Open chat from search failed: {ex}");
         }
-
-        if (!IsSearchClosed && !IsChatClosed)
-            ParkSearchOverlay();
     }
 
     // ---- Compose --------------------------------------------------------------------------------
