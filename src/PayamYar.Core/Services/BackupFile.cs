@@ -168,7 +168,7 @@ public static class BackupFile
                 || !entry.TryGetProperty("tag", out var tag) || tag.ValueKind != JsonValueKind.String)
                 continue;
 
-            var key = PhoneNumberNormalizer.ToLookupKey(number.GetString());
+            var key = PhoneNumberNormalizer.ToLookupKey(number.GetString() ?? string.Empty);
             var name = tag.GetString()?.Trim() ?? string.Empty;
             if (key.Length > 0 && name.Length > 0)
                 tags[key] = name;

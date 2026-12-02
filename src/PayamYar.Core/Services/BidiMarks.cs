@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Text.RegularExpressions;
 
 namespace PayamYar.Core.Services;
@@ -20,6 +21,8 @@ public static class BidiMarks
 
     private const string Digit = "[0-9\u0660-\u0669\u06F0-\u06F9]";
 
+    private static readonly SearchValues<char> HyphenLike = SearchValues.Create("-\u2010\u2011\u2012\u2013\u2014\u2015\u2212");
+
     // Digits joined by hyphens or dashes, not already marked, and starting where the digits start.
     private static readonly Regex Grouped = new(
         $"(?<!{Digit}|\u200E)({Digit}+(?:[-\u2010-\u2015\u2212]{Digit}+)+)",
@@ -28,7 +31,7 @@ public static class BidiMarks
     /// <summary>The text with a mark before each hyphenated number; the same text when it has none.</summary>
     public static string Mark(string? text)
     {
-        if (string.IsNullOrEmpty(text) || text.AsSpan().IndexOfAny('-', '\u2010', '\u2011', '\u2012', '\u2013', '\u2014', '\u2015', '\u2212') < 0)
+        if (string.IsNullOrEmpty(text) || text.AsSpan().IndexOfAny(HyphenLike) < 0)
             return text ?? string.Empty;
 
         return Grouped.Replace(text, LeftToRightMark + "$1");
