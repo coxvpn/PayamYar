@@ -33,6 +33,9 @@ public partial class MainView : UserControl
     private int _selected = -1;
     private TopLevel? _topLevel;
     private double _safeBottom;
+    private double _appliedKeyboard;
+    private DispatcherTimer? _keyboardWatch;
+    private long _keyboardWatchSince;
     private bool _detached;
     private bool _settingsBadge;
     private bool _spamBadge;
@@ -73,6 +76,12 @@ public partial class MainView : UserControl
         AddHandler(PointerMovedEvent, OnPointerMoved, RoutingStrategies.Tunnel, handledEventsToo: true);
         AddHandler(PointerReleasedEvent, OnPointerReleased, RoutingStrategies.Tunnel, handledEventsToo: true);
         AddHandler(PointerCaptureLostEvent, OnPointerCaptureLost, RoutingStrategies.Tunnel, handledEventsToo: true);
+        // A box got the focus: the keyboard is about to open (or change), and nothing may tell the page when it is done.
+        AddHandler(GotFocusEvent, (_, e) =>
+        {
+            if (e.Source is TextBox)
+                WatchKeyboard();
+        }, RoutingStrategies.Bubble, handledEventsToo: true);
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
@@ -106,7 +115,7 @@ public partial class MainView : UserControl
             insets.SafeAreaChanged += OnInsetsChanged;
         }
         if (_topLevel.InputPane is { } pane)
-            pane.StateChanged += OnInsetsChanged;
+            pane.StateChanged += OnKeyboardChanged;
         if (ContentView is { } content)
             content.LayoutChange += OnContentLayoutChanged;
         ApplyInsets();
@@ -155,6 +164,7 @@ public partial class MainView : UserControl
         _ = UpdateSpamBadgeAsync();
         // The keyboard and the bars may have changed while the app was away without a callback reaching it.
         Dispatcher.UIThread.Post(ApplyInsets, DispatcherPriority.Background);
+        WatchKeyboard();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -166,6 +176,7 @@ public partial class MainView : UserControl
         SpamTabRequests.Requested -= OnSpamTabRequested;
         MainActivity.Resumed -= OnAppResumed;
         SmsDeliverReceiver.SpamReceived -= OnSpamArrived;
+        StopKeyboardWatch();
         // The pages subscribe to static events while shown; an activity that is gone must not keep answering them.
         _detached = true;
         foreach (var page in _pages)
@@ -183,7 +194,7 @@ public partial class MainView : UserControl
             if (_topLevel.InsetsManager is { } insets)
                 insets.SafeAreaChanged -= OnInsetsChanged;
             if (_topLevel.InputPane is { } pane)
-                pane.StateChanged -= OnInsetsChanged;
+                pane.StateChanged -= OnKeyboardChanged;
             _topLevel = null;
         }
     }
@@ -418,6 +429,73 @@ public partial class MainView : UserControl
 
     private void OnInsetsChanged(object? sender, EventArgs e) => ApplyInsets();
 
+    private void OnKeyboardChanged(object? sender, EventArgs e)
+    {
+        ApplyInsets();
+        WatchKeyboard();
+    }
+
+    /// <summary>
+    /// The room the keyboard takes, in DIPs. From Android 11 it is read from the window's own insets each time it is
+    /// asked: the input pane only reports when the keyboard opens or closes, so a keyboard that changed height (a switch
+    /// to the emoji or clipboard panel, a new row of suggestions) or came back after a pause left the page padded for
+    /// the old one, with the message box under the keyboard. Before that the system resizes the window itself.
+    /// </summary>
+    private double CurrentKeyboardHeight()
+    {
+        if (_topLevel?.InsetsManager?.DisplaysEdgeToEdge != true)
+            return 0;
+
+        var window = _topLevel.Bounds.Height;
+        if (OperatingSystem.IsAndroidVersionAtLeast(30) && ContentView?.RootWindowInsets is { } root)
+        {
+            var ime = global::Android.Views.WindowInsets.Type.Ime();
+            if (!root.IsVisible(ime))
+                return 0;
+
+            var height = (root.GetInsets(ime)?.Bottom ?? 0) / Math.Max(_topLevel.RenderScaling, 0.01);
+            return height > 0 && height <= window * 0.85 ? height : 0;
+        }
+
+        return _topLevel.InputPane is { State: InputPaneState.Open } pane ? KeyboardHeight(pane.OccludedRect, window) : 0;
+    }
+
+    /// <summary>
+    /// Looks at the keyboard's height while it is up, and for a moment after a box was focused or the app came back,
+    /// and re-fits the page whenever it differs from what the page is padded for.
+    /// </summary>
+    private void WatchKeyboard()
+    {
+        _keyboardWatchSince = Environment.TickCount64;
+        if (_keyboardWatch is not null)
+            return;
+
+        _keyboardWatch = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
+        _keyboardWatch.Tick += (_, _) =>
+        {
+            if (_topLevel is null)
+            {
+                StopKeyboardWatch();
+                return;
+            }
+
+            var keyboard = CurrentKeyboardHeight();
+            if (Math.Abs(keyboard - _appliedKeyboard) > 0.5)
+                ApplyInsets();
+
+            var paneOpen = _topLevel.InputPane is { State: InputPaneState.Open };
+            if (keyboard <= 0 && !paneOpen && Environment.TickCount64 - _keyboardWatchSince > 2000)
+                StopKeyboardWatch();
+        };
+        _keyboardWatch.Start();
+    }
+
+    private void StopKeyboardWatch()
+    {
+        _keyboardWatch?.Stop();
+        _keyboardWatch = null;
+    }
+
     private void OnScalingChanged(object? sender, EventArgs e) => ApplyInsets();
 
     private global::Android.Views.View? ContentView =>
@@ -471,10 +549,9 @@ public partial class MainView : UserControl
                 Math.Max(0, safe.Bottom - offset.Bottom));
         }
 
-        var keyboard = 0.0;
         // Where the window is not edge to edge (before Android 11) the system shrinks it for the keyboard itself.
-        if (_topLevel.InsetsManager?.DisplaysEdgeToEdge == true && _topLevel.InputPane is { State: InputPaneState.Open } pane)
-            keyboard = KeyboardHeight(pane.OccludedRect, _topLevel.Bounds.Height);
+        var keyboard = CurrentKeyboardHeight();
+        _appliedKeyboard = keyboard;
 
         // The keyboard covers the navigation bar, so while it is up it alone sets the bottom edge.
         _safeBottom = keyboard > 0 ? 0 : safe.Bottom;
