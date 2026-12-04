@@ -73,11 +73,7 @@ public sealed class DateFormattingService : IDateFormattingService
                 : timestamp.ToString("h:mm tt", CultureInfo.InvariantCulture);
         }
 
-        if (diffDays == 1)
-        {
-            return isFa ? "دیروز" : "Yesterday";
-        }
-
+        // Yesterday is its date, like the days before it (a "Yesterday" says nothing of which day it was).
         if (diffDays is > 1 and < 7)
         {
             return isFa

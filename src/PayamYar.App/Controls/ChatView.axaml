@@ -660,8 +660,9 @@
             <StackPanel Grid.Row="0">
             <Grid>
                 <!-- Normal Header -->
+                <!-- 24 on the side of the back arrow (the start), so it sits clear of the screen's edge like Samsung Messages -->
                 <Grid IsVisible="{Binding IsNotSelectionMode}"
-                      Margin="8,10"
+                      Margin="24,10,8,10"
                       ColumnDefinitions="Auto,Auto,*,Auto,Auto"
                       ColumnSpacing="10">
                     <Panel Grid.Column="0"
@@ -745,7 +746,7 @@
 
                 <!-- Selection Contextual Header -->
                 <Border IsVisible="{Binding IsSelectionMode}"
-                        Padding="12,10"
+                        Padding="24,10,12,10"
                         Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
                     <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto"
                           ColumnSpacing="14">
@@ -820,7 +821,7 @@
                 <!-- In-chat search header: covers the other two headers while a search is open -->
                 <Border x:Name="SearchHeader"
                         IsVisible="False"
-                        Padding="8,8,10,8"
+                        Padding="16,8,10,8"
                         Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
                     <Grid ColumnDefinitions="Auto,*,Auto,Auto"
                           ColumnSpacing="4">
@@ -1478,6 +1479,20 @@
                                 <ui:Icon Grid.Row="1" Grid.Column="1" Data="{StaticResource Icon.Copy}" Width="18" Height="18" VerticalAlignment="Center" Foreground="{theme:ThemeBrush Light=#5E6166, Dark=#9AA0AB}" />
                                 <TextBlock Grid.Row="1" Grid.Column="3"
                                            Text="{loc:Translate Chat_CopyText}"
+                                           FontSize="13"
+                                           Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}"
+                                           VerticalAlignment="Center" />
+                            </Grid>
+
+                            <!-- Select part of the text (the same selection a double tap makes), to copy just that -->
+                            <Grid x:Name="MenuSelectTextRow"
+                                  ColumnDefinitions="10,Auto,10,*,10"
+                                  RowDefinitions="8,Auto,8"
+                                  Background="Transparent"
+                                  Tapped="OnMenuSelectTextTapped">
+                                <ui:Icon Grid.Row="1" Grid.Column="1" Data="{StaticResource Icon.Unfold}" Width="18" Height="18" VerticalAlignment="Center" Foreground="{theme:ThemeBrush Light=#5E6166, Dark=#9AA0AB}" />
+                                <TextBlock Grid.Row="1" Grid.Column="3"
+                                           Text="{loc:Translate Chat_SelectText}"
                                            FontSize="13"
                                            Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}"
                                            VerticalAlignment="Center" />

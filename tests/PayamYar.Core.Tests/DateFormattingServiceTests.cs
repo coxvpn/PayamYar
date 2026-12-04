@@ -27,13 +27,13 @@ public class DateFormattingServiceTests
     }
 
     [Fact]
-    public void FormatThreadTime_Yesterday_ReturnsLocalizedYesterday()
+    public void FormatThreadTime_Yesterday_ReturnsItsDate()
     {
         var now = new DateTime(2026, 9, 28, 14, 30, 0);
         var timestamp = new DateTime(2026, 9, 27, 20, 0, 0);
 
-        Assert.Equal("Yesterday", _sut.FormatThreadTime(timestamp, now, CultureInfo.GetCultureInfo("en-US")));
-        Assert.Equal("دیروز", _sut.FormatThreadTime(timestamp, now, CultureInfo.GetCultureInfo("fa-IR")));
+        Assert.Equal("Sep 27", _sut.FormatThreadTime(timestamp, now, CultureInfo.GetCultureInfo("en-US")));
+        Assert.Equal("۵ مهر", _sut.FormatThreadTime(timestamp, now, CultureInfo.GetCultureInfo("fa-IR")));
     }
 
     [Fact]

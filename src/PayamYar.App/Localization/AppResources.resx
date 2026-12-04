@@ -102,6 +102,9 @@
   <data name="Chat_CopyText" xml:space="preserve">
     <value>Copy Text</value>
   </data>
+  <data name="Chat_SelectText" xml:space="preserve">
+    <value>Select text</value>
+  </data>
   <data name="Chat_Star" xml:space="preserve">
     <value>Star</value>
   </data>

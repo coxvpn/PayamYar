@@ -214,7 +214,9 @@ public static class TextMenu
             if (!_cut.IsVisible && !_copy.IsVisible && !_paste.IsVisible && !_all.IsVisible)
                 return;
 
-            _popup.PlacementRect = AnchorRect();
+            var (target, rect) = Anchor();
+            _popup.PlacementTarget = target;
+            _popup.PlacementRect = rect;
             if (!_popup.IsOpen)
             {
                 _card.Opacity = 0;
@@ -223,14 +225,28 @@ public static class TextMenu
             }
         }
 
-        // The selection (or the caret) in the box's own coordinates, kept inside the box: a long message scrolls, and
-        // a selection that has gone out of view would send the menu off screen.
-        private Rect AnchorRect()
+        private static Rect Normalized(Point a, Point b) =>
+            new(Math.Min(a.X, b.X), Math.Min(a.Y, b.Y), Math.Abs(a.X - b.X), Math.Abs(a.Y - b.Y));
+
+        // The box in the target's coordinates.
+        private Rect BoxIn(Control target) =>
+            _box.TranslatePoint(default, target) is { } a &&
+            _box.TranslatePoint(new Point(_box.Bounds.Width, _box.Bounds.Height), target) is { } b
+                ? Normalized(a, b)
+                : new Rect(_box.Bounds.Size);
+
+        // The selection (or the caret) the bar is to sit above, with the control the rectangle is measured against.
+        // It is given in the window's own coordinates, not the box's: a box laid out against the page's direction (an
+        // English message in a Persian page) is mirrored, and a rectangle in its coordinates came out flipped, which put
+        // the bar at the line's end instead of over the word. The rectangle is kept inside the box: a long message
+        // scrolls, and a selection that has gone out of view would send the bar off screen.
+        private (Control Target, Rect Rect) Anchor()
         {
-            var inside = new Rect(_box.Bounds.Size);
+            var target = TopLevel.GetTopLevel(_box) as Control ?? _box;
+            var inside = BoxIn(target);
             var presenter = _box.GetVisualDescendants().OfType<TextPresenter>().FirstOrDefault();
             if (presenter?.TextLayout is not { } layout)
-                return inside;
+                return (target, inside);
 
             var start = Math.Min(_box.SelectionStart, _box.SelectionEnd);
             var length = Math.Abs(_box.SelectionEnd - _box.SelectionStart);
@@ -238,15 +254,16 @@ public static class TextMenu
             foreach (var rect in length > 0 ? layout.HitTestTextRange(start, length) : [layout.HitTestTextPosition(_box.CaretIndex)])
                 union = union is { } u ? u.Union(rect) : rect;
 
-            if (union is not { } text || presenter.TranslatePoint(text.TopLeft, _box) is not { } topLeft ||
-                presenter.TranslatePoint(text.BottomRight, _box) is not { } bottomRight)
-                return inside;
+            if (union is not { } text || presenter.TranslatePoint(text.TopLeft, target) is not { } a ||
+                presenter.TranslatePoint(text.BottomRight, target) is not { } b)
+                return (target, inside);
 
-            var left = Math.Clamp(topLeft.X, 0, inside.Width);
-            var right = Math.Clamp(bottomRight.X, left, inside.Width);
-            var top = Math.Clamp(topLeft.Y, 0, inside.Height);
-            var bottom = Math.Clamp(bottomRight.Y, top, inside.Height);
-            return new Rect(left, top, right - left, bottom - top);
+            var word = Normalized(a, b);
+            var left = Math.Clamp(word.Left, inside.Left, inside.Right);
+            var right = Math.Clamp(word.Right, left, inside.Right);
+            var top = Math.Clamp(word.Top, inside.Top, inside.Bottom);
+            var bottom = Math.Clamp(word.Bottom, top, inside.Bottom);
+            return (target, new Rect(left, top, right - left, bottom - top));
         }
 
         private Button Item(string text, Action action)

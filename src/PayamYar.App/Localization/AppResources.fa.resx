@@ -102,6 +102,9 @@
   <data name="Chat_CopyText" xml:space="preserve">
     <value>کپی متن</value>
   </data>
+  <data name="Chat_SelectText" xml:space="preserve">
+    <value>انتخاب متن</value>
+  </data>
   <data name="Chat_Star" xml:space="preserve">
     <value>نشان‌گذاری</value>
   </data>

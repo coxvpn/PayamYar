@@ -21,8 +21,11 @@ public partial class ChatView
 {
     private const char ZeroWidthNonJoiner = (char)0x200C;
 
-    private static readonly IBrush OutgoingSelection = Palette.Brush("#40000000");
-    private static readonly IBrush IncomingSelection = Palette.Accent(AccentRole.Solid, 80);
+    // Blue on both kinds of bubble, in the light and the dark theme: the accent at a low alpha, or a dark veil, was
+    // invisible on the dark bubbles. The text stays readable under it (about half opaque on an incoming bubble, a bit
+    // more on the coloured outgoing one).
+    private static readonly IBrush OutgoingSelection = Palette.Brush("#B03B82F6");
+    private static readonly IBrush IncomingSelection = Palette.Brush("#803B82F6");
 
     private const double TapSlop = 12;
 

@@ -1133,6 +1133,27 @@ public partial class ChatView : UserControl
         await DismissSelectionOverlayAsync();
     }
 
+    // "Select text" in the message menu: the whole text selected in the bubble with its handles, to drag in to the part
+    // wanted; the bar then copies just that.
+    private async void OnMenuSelectTextTapped(object? sender, TappedEventArgs e)
+    {
+        var message = _targetMessage;
+        await DismissSelectionOverlayAsync();
+        if (message is null || message.Body.Length == 0)
+            return;
+
+        Dispatcher.UIThread.Post(() =>
+        {
+            var bubble = MessagesList.GetVisualDescendants()
+                .OfType<Control>()
+                .FirstOrDefault(c => c.Tag is "bubble" && ReferenceEquals(c.DataContext, message));
+            if (bubble is null || BodyOf(bubble) is not { } block)
+                return;
+
+            OpenTextSelection(block, message, 0, message.Body.Length);
+        }, DispatcherPriority.Loaded);
+    }
+
     private async void OnMenuStarTapped(object? sender, TappedEventArgs e)
     {
         if (_targetMessage is not null && Vm is not null)
