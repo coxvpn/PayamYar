@@ -24,6 +24,10 @@ public partial class ChatView
     // Blue on both kinds of bubble, in the light and the dark theme: the accent at a low alpha, or a dark veil, was
     // invisible on the dark bubbles. The text stays readable under it (about half opaque on an incoming bubble, a bit
     // more on the coloured outgoing one).
+    // Room round the selected text for the touch handles (see PlaceSelectionBox), in DIPs.
+    private const double HandleRoom = 18;
+    private const double HandleRoomBelow = 24;
+
     private static readonly IBrush OutgoingSelection = Palette.Brush("#B03B82F6");
     private static readonly IBrush IncomingSelection = Palette.Brush("#803B82F6");
 
@@ -229,11 +233,17 @@ public partial class ChatView
             return false;
         }
 
+        // The touch handles hang off the ends of the selection: the first one at the very start of the text, the last
+        // one below its last line. A box exactly the size of the text cut them off (the start handle of a selection that
+        // begins the message was not there), so the box is padded by HandleRoom around the text and moved back by as
+        // much: the text keeps its place and its width, and the handles have room to be drawn.
+        SelectionBox.Padding = new Thickness(HandleRoom, 0, HandleRoom, HandleRoomBelow);
+
         // Corner to corner: a block in the other direction than the page is mirrored inside its own bounds.
-        Canvas.SetLeft(SelectionBox, Math.Min(a.X, b.X));
+        Canvas.SetLeft(SelectionBox, Math.Min(a.X, b.X) - HandleRoom);
         Canvas.SetTop(SelectionBox, Math.Min(a.Y, b.Y));
         // A hair wider than the block, so rounding never wraps a line the block keeps whole. The height follows the text.
-        SelectionBox.Width = block.Bounds.Width + 1;
+        SelectionBox.Width = block.Bounds.Width + 1 + 2 * HandleRoom;
         return true;
     }
 

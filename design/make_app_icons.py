@@ -18,7 +18,7 @@ from resvg_py import svg_to_bytes
 
 root = Path(__file__).resolve().parent.parent
 source = (root / "design/gheychi-icon.svg").read_text(encoding="utf-8")
-res = root / "src/Gheychi.App/Resources"
+res = root / "src/PayamYar.App/Resources"
 
 # Mark and square sit in the file's own coordinates: a group offset and then one transform per path.
 view = [float(v) for v in re.search(r'viewBox="([^"]+)"', source).group(1).split()]
