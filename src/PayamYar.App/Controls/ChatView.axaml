@@ -47,7 +47,7 @@
                                         BorderBrush="{Binding SearchStroke}"
                                         StrokeThickness="{Binding SearchStrokeThickness}"
                                         CornerRadius="16"
-                                        Background="{theme:ThemeBrush Light=#DFE3E8, Dark=#1C1F24}"
+                                        Background="{theme:ThemeBrush Light=#DFE3E8, Dark=#2E3238}"
                                         HorizontalAlignment="Left">
                             <TextBlock Classes="body" Text="{Binding Body}"
                                        FontFamily="{x:Static app:AppFonts.Message}"
@@ -130,7 +130,7 @@
                                         BorderBrush="{Binding SearchStroke}"
                                         StrokeThickness="{Binding SearchStrokeThickness}"
                                         CornerRadius="16"
-                                        Background="{theme:ThemeBrush Light=#DFE3E8, Dark=#1C1F24}"
+                                        Background="{theme:ThemeBrush Light=#DFE3E8, Dark=#2E3238}"
                                         HorizontalAlignment="Left">
                             <TextBlock Classes="body" FontSize="{StaticResource ChatBodySize}"
                                        TextWrapping="Wrap"

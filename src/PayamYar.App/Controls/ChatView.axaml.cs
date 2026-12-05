@@ -715,6 +715,14 @@ public partial class ChatView : UserControl
                 break;
 
             case "bubble":
+                // A second tap close to the first on the same message: the word under it is selected.
+                if (!vm.IsSelectionMode && IsDoubleTap(message, e))
+                {
+                    _doubleTapTick = Environment.TickCount64;
+                    if (TryStartWordSelection(e))
+                        break;
+                }
+
                 if (vm.IsSelectionMode)
                     vm.ToggleMessageSelection(message);
                 else if (message.HasLink && LinkAt(e, message) is { } link)

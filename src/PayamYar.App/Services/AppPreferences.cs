@@ -11,6 +11,7 @@ public static class AppPreferences
     private const string CodeCleanupLastRunKey = "otp_cleanup_last_run_v1";
     private const string ThemeKey = "app_theme_v1";
     private const string LanguageKey = "app_language_v1";
+    private const string FirstRunKey = "first_run_defaults_v1";
     private const string CalendarKey = "app_calendar_v1";
     private const string AccentKey = "app_accent_v1";
     private const string AppIconKey = "app_icon_v1";
@@ -201,6 +202,43 @@ public static class AppPreferences
     }
 
     // Theme, accent, language and calendar are applied by restarting the app, and Preferences writes to disk in the background:
+    /// <summary>
+    /// A fresh install shows dates in the solar calendar. The language and the theme still follow the phone, as they
+    /// did; an older install that was only updated, or one where the calendar was already chosen, keeps what it had.
+    /// Runs once.
+    /// </summary>
+    public static void ApplyFirstRunDefaults()
+    {
+        if (Committed.Contains(FirstRunKey))
+            return;
+
+        var edit = Committed.Edit()!.PutBoolean(FirstRunKey, true)!;
+        if (IsFreshInstall() && !Committed.Contains(CalendarKey))
+            edit.PutInt(CalendarKey, (int)PayamYar.Core.Services.CalendarChoice.Solar);
+
+        edit.Commit();
+    }
+
+    // Installed and never updated: the first install time is still the last update time.
+    private static bool IsFreshInstall()
+    {
+        try
+        {
+            var context = Android.App.Application.Context;
+#pragma warning disable CA1422, CS0618
+            var info = OperatingSystem.IsAndroidVersionAtLeast(33)
+                ? context.PackageManager?.GetPackageInfo(context.PackageName!, Android.Content.PM.PackageManager.PackageInfoFlags.Of(0))
+                : context.PackageManager?.GetPackageInfo(context.PackageName!, 0);
+#pragma warning restore CA1422, CS0618
+            return info is not null && info.FirstInstallTime == info.LastUpdateTime;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Reading the install time failed: {ex}");
+            return false;
+        }
+    }
+
     // the restart would end the process before the choice is saved. These are written synchronously instead.
     private static Android.Content.ISharedPreferences Committed =>
         Android.App.Application.Context.GetSharedPreferences("payamyar_restart_settings", Android.Content.FileCreationMode.Private)!;

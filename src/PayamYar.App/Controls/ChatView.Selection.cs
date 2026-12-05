@@ -92,12 +92,48 @@ public partial class ChatView
         _simToggledTick = Environment.TickCount64;
     }
 
+    // The system's double tap needs both taps on the very same element, close in time, and a finger that has not
+    // moved: a second tap that fell on the padding of the bubble instead of its text, or after the first tap had
+    // shifted the row (it shows the SIM), was not one, and the word took several tries. So a second tap on the same
+    // message, soon enough and near enough, is taken for one here (see IsDoubleTap); the system's event still counts.
+    private const long DoubleTapTime = 450;
+    private const double DoubleTapSlop = 40;
+
+    private ChatMessage? _lastTapMessage;
+    private long _lastTapTick;
+    private Point _lastTapPoint;
+    private long _doubleTapTick;
+
+    private bool IsDoubleTap(ChatMessage message, TappedEventArgs e)
+    {
+        var now = Environment.TickCount64;
+        var point = e.GetPosition(this);
+        var second = ReferenceEquals(_lastTapMessage, message) && now - _lastTapTick <= DoubleTapTime &&
+                     Point.Distance(point, _lastTapPoint) <= DoubleTapSlop;
+        _lastTapMessage = second ? null : message;
+        _lastTapTick = now;
+        _lastTapPoint = point;
+        return second;
+    }
+
     private void OnMessageDoubleTapped(object? sender, TappedEventArgs e)
+    {
+        // Our own detection usually got there first, on the tap just before this event.
+        if (Environment.TickCount64 - _doubleTapTick < 600)
+        {
+            e.Handled = true;
+            return;
+        }
+
+        TryStartWordSelection(e);
+    }
+
+    private bool TryStartWordSelection(TappedEventArgs e)
     {
         if (_stoppedFling || Vm is not { IsSelectionMode: false } vm || PartOf(e.Source as Visual) != "bubble" ||
             (e.Source as StyledElement)?.DataContext is not ChatMessage message || BodyOf(e.Source as Visual) is not { } block ||
             message.Body.Length == 0)
-            return;
+            return false;
 
         e.Handled = true;
         if (ReferenceEquals(_simToggled, message) && Environment.TickCount64 - _simToggledTick < 600)
@@ -108,6 +144,7 @@ public partial class ChatView
         var (start, end) = WordAt(message, index);
         _selectionPointer = e.Pointer;
         OpenTextSelection(block, message, start, end);
+        return true;
     }
 
     // The text block of the bubble the element is in.

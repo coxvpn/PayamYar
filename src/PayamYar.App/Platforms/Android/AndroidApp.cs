@@ -37,6 +37,7 @@ public class AndroidApp : AvaloniaAndroidApplication<App>
     // starts only this process (a receiver), with no activity and so no Avalonia window.
     public override void OnCreate()
     {
+        Services.AppPreferences.ApplyFirstRunDefaults();
         CultureService.ApplyCulture();
         ThemeState.Resolve();
         // The system's dialogs (delete confirms, pickers) and the launch window follow the app's theme choice, not the phone's.
