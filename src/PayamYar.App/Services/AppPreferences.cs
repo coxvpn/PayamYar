@@ -227,7 +227,7 @@ public static class AppPreferences
             var context = Android.App.Application.Context;
 #pragma warning disable CA1422, CS0618
             var info = OperatingSystem.IsAndroidVersionAtLeast(33)
-                ? context.PackageManager?.GetPackageInfo(context.PackageName!, Android.Content.PM.PackageManager.PackageInfoFlags.Of(0))
+                ? context.PackageManager?.GetPackageInfo(context.PackageName!, Android.Content.PM.PackageManager.PackageInfoFlags.Of(0L))
                 : context.PackageManager?.GetPackageInfo(context.PackageName!, 0);
 #pragma warning restore CA1422, CS0618
             return info is not null && info.FirstInstallTime == info.LastUpdateTime;
