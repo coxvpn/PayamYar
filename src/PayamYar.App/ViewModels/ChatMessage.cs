@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Media;
+using PayamYar.App.Controls;
 using PayamYar.App.Theming;
 using PayamYar.Core.Services;
 
@@ -137,7 +138,11 @@ public sealed class ChatMessage : INotifyPropertyChanged
     public bool IsStarred
     {
         get => _isStarred;
-        set => SetField(ref _isStarred, value);
+        set
+        {
+            if (SetField(ref _isStarred, value))
+                OnPropertyChanged(nameof(ShowMeta));
+        }
     }
 
     private string? _reactionEmoji;
@@ -153,11 +158,71 @@ public sealed class ChatMessage : INotifyPropertyChanged
                 OnPropertyChanged(nameof(BubblePadding));
                 OnPropertyChanged(nameof(EmojiPadding));
                 OnPropertyChanged(nameof(RowSpacingForReaction));
+                OnPropertyChanged(nameof(BubbleTail));
+                OnPropertyChanged(nameof(BubbleCorners));
             }
         }
     }
 
     public bool HasReaction => !string.IsNullOrWhiteSpace(_reactionEmoji);
+
+    // The run of messages this one is in (same direction, a few minutes apart): set by ChatViewModel.RefreshGrouping.
+    // Until it has run a message is a run of its own, with its tail.
+    private bool _isGroupStart = true;
+    private bool _isGroupEnd = true;
+
+    public bool IsGroupStart
+    {
+        get => _isGroupStart;
+        set
+        {
+            if (SetField(ref _isGroupStart, value))
+            {
+                OnPropertyChanged(nameof(BubbleCorners));
+                OnPropertyChanged(nameof(GroupMargin));
+            }
+        }
+    }
+
+    public bool IsGroupEnd
+    {
+        get => _isGroupEnd;
+        set
+        {
+            if (SetField(ref _isGroupEnd, value))
+            {
+                OnPropertyChanged(nameof(BubbleCorners));
+                OnPropertyChanged(nameof(BubbleTail));
+                OnPropertyChanged(nameof(GroupMargin));
+                OnPropertyChanged(nameof(ShowMeta));
+            }
+        }
+    }
+
+    /// <summary>The tail is on the last bubble of a run; not under a reaction, which sits on the same corner.</summary>
+    public BubbleTailSide BubbleTail =>
+        _isGroupEnd && !HasReaction ? (IsOutgoing ? BubbleTailSide.End : BubbleTailSide.Start) : BubbleTailSide.None;
+
+    /// <summary>
+    /// Round corners, but square-ish where bubbles of a run meet (on the side of the page edge) and square under the tail.
+    /// Corners are logical: top-left, top-right, bottom-right, bottom-left; an incoming bubble's edge is its left.
+    /// </summary>
+    public CornerRadius BubbleCorners
+    {
+        get
+        {
+            const double round = 16, joined = 4;
+            var top = _isGroupStart ? round : joined;
+            var bottom = !_isGroupEnd ? joined : BubbleTail != BubbleTailSide.None ? 0 : round;
+            return IsOutgoing ? new CornerRadius(round, top, bottom, round) : new CornerRadius(top, round, round, bottom);
+        }
+    }
+
+    /// <summary>Bubbles of a run sit closer than runs do (the row's own spacing is 7).</summary>
+    public Thickness GroupMargin => new(0, _isGroupStart ? 0 : -2, 0, _isGroupEnd ? 0 : -2);
+
+    /// <summary>The time under an incoming bubble is shown once for a run, on its last bubble, unless there is more to show.</summary>
+    public bool ShowMeta => _isGroupEnd || _isStarred || SimTagVisible;
 
     public Thickness BubblePadding => HasReaction ? new Thickness(10, 7, 10, 16) : new Thickness(10, 7, 10, 7);
     /// <summary>Around a large emoji: no bubble, just room for the search outline, and for the reaction that overlaps its foot.</summary>
@@ -417,8 +482,12 @@ public sealed class ChatMessage : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    private void OnPropertyChanged([CallerMemberName] string? name = null) =>
+    private void OnPropertyChanged([CallerMemberName] string? name = null)
+    {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        if (name == nameof(SimTagVisible))
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ShowMeta)));
+    }
 
     private bool SetField<T>(ref T field, T value, [CallerMemberName] string? name = null)
     {

@@ -70,6 +70,7 @@ public sealed class ChatViewModel : INotifyPropertyChanged
         Pending.Updated += ReconcileHeld;
         Pending.Bind(_thread.ThreadId);
         Items = [];
+        Items.CollectionChanged += (_, _) => RefreshGrouping();
         Messages = [];
 
         Search = new ChatSearchState(_smsService);
@@ -924,6 +925,45 @@ public sealed class ChatViewModel : INotifyPropertyChanged
         Draft = string.IsNullOrWhiteSpace(typed)
             ? text
             : typed.EndsWith(' ') || typed.EndsWith('\n') ? typed + text : typed + " " + text;
+    }
+
+    private static readonly TimeSpan GroupGap = TimeSpan.FromMinutes(3);
+
+    private static bool InSameGroup(ChatMessage a, ChatMessage b) =>
+        a.IsOutgoing == b.IsOutgoing && (b.Timestamp - a.Timestamp).Duration() <= GroupGap;
+
+    /// <summary>
+    /// Marks which messages start and end a run of bubbles from the same side, close in time: the run's bubbles join,
+    /// and its last one gets the tail. A date or "new messages" separator, or a large emoji, ends a run.
+    /// </summary>
+    private void RefreshGrouping()
+    {
+        ChatMessage? previous = null;
+        foreach (var item in Items)
+        {
+            if (item is not ChatMessage { IsBigEmoji: false } message)
+            {
+                if (previous is not null)
+                    previous.IsGroupEnd = true;
+                previous = null;
+                if (item is ChatMessage emoji)
+                {
+                    emoji.IsGroupStart = true;
+                    emoji.IsGroupEnd = true;
+                }
+
+                continue;
+            }
+
+            var starts = previous is null || !InSameGroup(previous, message);
+            if (previous is not null)
+                previous.IsGroupEnd = starts;
+            message.IsGroupStart = starts;
+            previous = message;
+        }
+
+        if (previous is not null)
+            previous.IsGroupEnd = true;
     }
 
     public async void Send()

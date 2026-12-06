@@ -19,6 +19,7 @@
         -->
         <DataTemplate x:Key="IncomingTemplate" x:DataType="vm:ChatMessage">
             <Grid Background="Transparent"
+                  Margin="{Binding GroupMargin}"
                   ColumnDefinitions="24,Auto,0.8*,0.2*,24"
                   RowDefinitions="3,Auto,4">
                 <Border Grid.Row="1" Grid.Column="1"
@@ -46,7 +47,8 @@
                                         Padding="{Binding BubblePadding}"
                                         BorderBrush="{Binding SearchStroke}"
                                         StrokeThickness="{Binding SearchStrokeThickness}"
-                                        CornerRadius="16"
+                                        CornerRadius="{Binding BubbleCorners}"
+                                        TailSide="{Binding BubbleTail}"
                                         Background="{theme:ThemeBrush Light=#DFE3E8, Dark=#2E3238}"
                                         HorizontalAlignment="Left">
                             <TextBlock Classes="body" Text="{Binding Body}"
@@ -73,7 +75,8 @@
                         </Border>
                     </Panel>
 
-                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
+                                IsVisible="{Binding ShowMeta}">
                         <TextBlock Text="{Binding Time}"
                                    FontSize="{StaticResource ChatMetaSize}"
                                    Foreground="#8A8F98"
@@ -102,6 +105,7 @@
         <!-- Incoming message that contains a link: same row, formatted text with the link underlined -->
         <DataTemplate x:Key="IncomingLinkTemplate" x:DataType="vm:ChatMessage">
             <Grid Background="Transparent"
+                  Margin="{Binding GroupMargin}"
                   ColumnDefinitions="24,Auto,0.8*,0.2*,24"
                   RowDefinitions="3,Auto,4">
                 <Border Grid.Row="1" Grid.Column="1"
@@ -129,7 +133,8 @@
                                         Padding="{Binding BubblePadding}"
                                         BorderBrush="{Binding SearchStroke}"
                                         StrokeThickness="{Binding SearchStrokeThickness}"
-                                        CornerRadius="16"
+                                        CornerRadius="{Binding BubbleCorners}"
+                                        TailSide="{Binding BubbleTail}"
                                         Background="{theme:ThemeBrush Light=#DFE3E8, Dark=#2E3238}"
                                         HorizontalAlignment="Left">
                             <TextBlock Classes="body" FontSize="{StaticResource ChatBodySize}"
@@ -184,7 +189,8 @@
                         </StackPanel>
                     </Border>
 
-                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
+                                IsVisible="{Binding ShowMeta}">
                         <TextBlock Text="{Binding Time}"
                                    FontSize="{StaticResource ChatMetaSize}"
                                    Foreground="#8A8F98"
@@ -212,6 +218,7 @@
 
         <DataTemplate x:Key="OutgoingTemplate" x:DataType="vm:ChatMessage">
             <Grid Background="Transparent"
+                  Margin="{Binding GroupMargin}"
                   ColumnDefinitions="24,Auto,0.2*,0.8*,24"
                   RowDefinitions="3,Auto,4">
                 <Border Grid.Row="1" Grid.Column="1"
@@ -239,7 +246,8 @@
                                         Padding="{Binding BubblePadding}"
                                         BorderBrush="{Binding SearchStroke}"
                                         StrokeThickness="{Binding SearchStrokeThickness}"
-                                        CornerRadius="16"
+                                        CornerRadius="{Binding BubbleCorners}"
+                                        TailSide="{Binding BubbleTail}"
                                         Background="{theme:AccentBrush Role=Bubble}"
                                         HorizontalAlignment="Right">
                             <StackPanel Spacing="2">
@@ -319,6 +327,7 @@
         <!-- Outgoing message that contains a link: the link used to be dropped from the bubble -->
         <DataTemplate x:Key="OutgoingLinkTemplate" x:DataType="vm:ChatMessage">
             <Grid Background="Transparent"
+                  Margin="{Binding GroupMargin}"
                   ColumnDefinitions="24,Auto,0.2*,0.8*,24"
                   RowDefinitions="3,Auto,4">
                 <Border Grid.Row="1" Grid.Column="1"
@@ -346,7 +355,8 @@
                                         Padding="{Binding BubblePadding}"
                                         BorderBrush="{Binding SearchStroke}"
                                         StrokeThickness="{Binding SearchStrokeThickness}"
-                                        CornerRadius="16"
+                                        CornerRadius="{Binding BubbleCorners}"
+                                        TailSide="{Binding BubbleTail}"
                                         Background="{theme:AccentBrush Role=Bubble}"
                                         HorizontalAlignment="Right">
                             <StackPanel Spacing="2">
