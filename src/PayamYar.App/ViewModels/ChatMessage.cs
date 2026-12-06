@@ -3,7 +3,6 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Media;
-using PayamYar.App.Controls;
 using PayamYar.App.Theming;
 using PayamYar.Core.Services;
 
@@ -158,7 +157,7 @@ public sealed class ChatMessage : INotifyPropertyChanged
                 OnPropertyChanged(nameof(BubblePadding));
                 OnPropertyChanged(nameof(EmojiPadding));
                 OnPropertyChanged(nameof(RowSpacingForReaction));
-                OnPropertyChanged(nameof(BubbleTail));
+                OnPropertyChanged(nameof(HasTail));
                 OnPropertyChanged(nameof(BubbleCorners));
             }
         }
@@ -192,7 +191,7 @@ public sealed class ChatMessage : INotifyPropertyChanged
             if (SetField(ref _isGroupEnd, value))
             {
                 OnPropertyChanged(nameof(BubbleCorners));
-                OnPropertyChanged(nameof(BubbleTail));
+                OnPropertyChanged(nameof(HasTail));
                 OnPropertyChanged(nameof(GroupMargin));
                 OnPropertyChanged(nameof(ShowMeta));
             }
@@ -200,8 +199,7 @@ public sealed class ChatMessage : INotifyPropertyChanged
     }
 
     /// <summary>The tail is on the last bubble of a run; not under a reaction, which sits on the same corner.</summary>
-    public BubbleTailSide BubbleTail =>
-        _isGroupEnd && !HasReaction ? (IsOutgoing ? BubbleTailSide.End : BubbleTailSide.Start) : BubbleTailSide.None;
+    public bool HasTail => _isGroupEnd && !HasReaction;
 
     /// <summary>
     /// Round corners, but square-ish where bubbles of a run meet (on the side of the page edge) and square under the tail.
@@ -213,7 +211,7 @@ public sealed class ChatMessage : INotifyPropertyChanged
         {
             const double round = 16, joined = 4;
             var top = _isGroupStart ? round : joined;
-            var bottom = !_isGroupEnd ? joined : BubbleTail != BubbleTailSide.None ? 0 : round;
+            var bottom = !_isGroupEnd ? joined : HasTail ? 0 : round;
             return IsOutgoing ? new CornerRadius(round, top, bottom, round) : new CornerRadius(top, round, round, bottom);
         }
     }
@@ -397,8 +395,6 @@ public sealed class ChatMessage : INotifyPropertyChanged
     {
         IsTagRevealed = !IsTagRevealed;
     }
-
-    public CornerRadius BubbleCorners => IsOutgoing ? OutgoingCorners : IncomingCorners;
 
     private bool _isDelivered;
     public bool IsDelivered
