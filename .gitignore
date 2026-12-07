@@ -9,3 +9,7 @@ riderModule.iml
 
 # Trained and released by the sms-spam-dataset repository; the build fetches it.
 src/PayamYar.App/Assets/SpamModel/
+
+# Signing keys never go in git (see tools/make-keystore.ps1).
+*.keystore
+*.jks

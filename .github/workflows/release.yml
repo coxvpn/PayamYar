@@ -195,6 +195,39 @@ jobs:
 
           echo "dir=$out" >> "$GITHUB_OUTPUT"
 
+      # Which key the APKs are signed with. Google's install checks (Play Protect, and from September 30, 2026 the
+      # developer verification of Android) look at the signing key: a debug key is a red flag, and a different key on
+      # every release makes each update an "unknown" app. The fingerprint is what the app is registered with.
+      - name: Show signing certificate
+        id: cert
+        shell: bash
+        env:
+          APK_DIR: ${{ steps.apk.outputs.dir }}
+          VERSION: ${{ steps.tag.outputs.version }}
+          HAS_KEYSTORE: ${{ steps.keystore.outputs.path != '' }}
+        run: |
+          apksigner=$(ls "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -n 1 || true)
+          if [[ -z "$apksigner" ]]; then
+            echo "::warning::apksigner not found; the signing certificate was not checked."
+            exit 0
+          fi
+          "$apksigner" verify --print-certs "$APK_DIR/PayamYar-$VERSION.apk" > "$RUNNER_TEMP/certs.txt" || true
+          cat "$RUNNER_TEMP/certs.txt"
+          sha=$(grep -m1 'certificate SHA-256 digest' "$RUNNER_TEMP/certs.txt" | awk '{print $NF}' || true)
+          dn=$(grep -m1 'certificate DN' "$RUNNER_TEMP/certs.txt" | sed 's/^[^:]*: //' || true)
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Signing certificate"
+            echo "- Subject: \`$dn\`"
+            echo "- SHA-256: \`$sha\`"
+            if [[ "$HAS_KEYSTORE" != "true" || "$dn" == *"Android Debug"* ]]; then
+              echo "- **Signed with the debug key.** Set the ANDROID_KEYSTORE_* secrets (tools/make-keystore.ps1) so releases are signed with your own key."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$HAS_KEYSTORE" != "true" || "$dn" == *"Android Debug"* ]]; then
+            echo "::warning::The APKs are signed with the debug key. Google Play Protect and developer verification treat that as untrusted."
+          fi
+
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:
@@ -207,6 +240,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
           DIR: ${{ steps.apk.outputs.dir }}
+          CERT_SHA256: ${{ steps.cert.outputs.sha256 }}
         run: |
           files=("$DIR"/*)
           if gh release view "$TAG" >/dev/null 2>&1; then
@@ -214,6 +248,9 @@ jobs:
           else
             notes="Bundled spam model v${{ steps.model.outputs.version }}"
             notes+=$'\n\n'"PayamYar-${{ steps.tag.outputs.version }}.apk installs on any phone. The others are smaller, each for one processor type: arm64-v8a for most phones, armeabi-v7a for older 32-bit ones, x86_64 and x86 for emulators."
+            if [[ -n "$CERT_SHA256" ]]; then
+              notes+=$'\n\n'"Signing certificate SHA-256: $CERT_SHA256"
+            fi
             flags=(--generate-notes --title "$TAG" --notes "$notes")
             # A tag pushed by hand exists already; for a push to a branch the release creates it on that commit.
             if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
