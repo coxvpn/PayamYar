@@ -214,7 +214,7 @@ jobs:
           "$apksigner" verify --print-certs "$APK_DIR/PayamYar-$VERSION.apk" > "$RUNNER_TEMP/certs.txt" || true
           cat "$RUNNER_TEMP/certs.txt"
           sha=$(grep -m1 'certificate SHA-256 digest' "$RUNNER_TEMP/certs.txt" | awk '{print $NF}' || true)
-          dn=$(grep -m1 'certificate DN' "$RUNNER_TEMP/certs.txt" | sed 's/^[^:]*: //' || true)
+          dn=$(grep -m1 'certificate DN' "$RUNNER_TEMP/certs.txt" | sed 's/.*DN: //' || true)
           echo "sha256=$sha" >> "$GITHUB_OUTPUT"
           {
             echo "### Signing certificate"

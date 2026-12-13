@@ -408,10 +408,6 @@
 
         <!-- The menus of the three dots and of a folder tab (InboxMenus), built on first use -->
         <Panel x:Name="MenuHost" />
-
-        <!-- Call / share / copy for a phone number tapped in a row's preview -->
-        <c:LinkMenu x:Name="LinkPopup" />
-
         <!-- ChatView, SearchView, ComposeView, ArchiveView and ProfileView are added to MainView.Overlays by the code-behind. -->
     </Panel>
 </UserControl>
