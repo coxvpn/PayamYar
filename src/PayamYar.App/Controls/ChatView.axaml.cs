@@ -12,6 +12,7 @@ using Avalonia.Rendering.Composition.Animations;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PayamYar.App.Localization;
+using PayamYar.App.Gestures;
 using PayamYar.App.Platforms.Android.Notifications;
 using PayamYar.App.Services;
 using PayamYar.App.Ui;
@@ -663,18 +664,10 @@ public partial class ChatView : UserControl
     // A finger that lands on a list that is still moving stops it: that touch is not a tap or a hold on the row under it.
     // A press that starts in the strip the system keeps for its back gesture belongs to that gesture, not to the row
     // under it (Android ends such a touch with a cancel that arrives here like a release).
-    private const double SystemGestureEdge = 24;
     private bool _edgePress;
 
-    private bool StartsInSystemGestureEdge(PointerPressedEventArgs e)
-    {
-        var width = Bounds.Width;
-        if (width <= 0)
-            return false;
-
-        var x = e.GetPosition(this).X;
-        return x < SystemGestureEdge || x > width - SystemGestureEdge;
-    }
+    private bool StartsInSystemGestureEdge(PointerPressedEventArgs e) =>
+        SystemEdgeGestures.IsInBackEdge(this, e.GetPosition(this));
 
     private void OnMessagePressed(object? sender, PointerPressedEventArgs e)
     {

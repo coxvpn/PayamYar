@@ -47,7 +47,6 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
     // A press that starts in the strip the system keeps for its back gesture belongs to that gesture, not to the
     // row under it: Android ends such a touch with a cancel that arrives here like a release, which tapped or
     // selected the row beneath the finger.
-    private const double SystemGestureEdge = 28;
     private bool _edgePress;
 
     private bool _overlaysWarmedUp;
@@ -730,15 +729,8 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         _ = OpenChatSafely(thread);
     }
 
-    private bool StartsInSystemGestureEdge(PointerPressedEventArgs e)
-    {
-        var width = Bounds.Width;
-        if (width <= 0)
-            return false;
-
-        var x = e.GetPosition(this).X;
-        return x < SystemGestureEdge || x > width - SystemGestureEdge;
-    }
+    private bool StartsInSystemGestureEdge(PointerPressedEventArgs e) =>
+        SystemEdgeGestures.IsInBackEdge(this, e.GetPosition(this));
 
     private void OnThreadsHolding(object? sender, HoldingRoutedEventArgs e)
     {
@@ -1176,6 +1168,8 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         // Only what would change something: "mark as read" for a chat that is read already does nothing.
         menus.MarkReadItem.IsVisible = Vm?.AnySelectedUnread ?? false;
         menus.MarkUnreadItem.IsVisible = Vm?.AnySelectedRead ?? false;
+        menus.MuteItem.IsVisible = Vm?.AnySelectedNotMuted ?? false;
+        menus.UnmuteItem.IsVisible = Vm?.AnySelectedMuted ?? false;
         menus.SelectBoxOverlay.IsVisible = !menus.SelectBoxOverlay.IsVisible;
     }
 
@@ -1193,6 +1187,8 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         menus.FolderItem.Tapped += OnAddToFolderTapped;
         menus.MarkReadItem.Tapped += OnMarkAsReadTapped;
         menus.MarkUnreadItem.Tapped += OnMarkAsUnreadTapped;
+        menus.MuteItem.Tapped += OnMuteTapped;
+        menus.UnmuteItem.Tapped += OnUnmuteTapped;
         menus.FolderMenuOverlay.Tapped += OnCloseFolderMenuTapped;
         menus.FolderMenu.Tapped += OnSelectBoxTapEater;
         menus.FolderMarkReadItem.Tapped += OnFolderMarkReadTapped;
@@ -1260,6 +1256,27 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
             return;
 
         await Vm.MarkSelectedAsUnreadAsync();
+    }
+
+    private async void OnMuteTapped(object? sender, TappedEventArgs e)
+    {
+        e.Handled = true;
+        CloseSelectBox();
+        if (Vm == null || Vm.SelectedCount == 0)
+            return;
+
+        if (await MuteDialogs.AskDurationMillisAsync() is { } untilMillis)
+            await Vm.MuteSelectedAsync(untilMillis);
+    }
+
+    private async void OnUnmuteTapped(object? sender, TappedEventArgs e)
+    {
+        e.Handled = true;
+        CloseSelectBox();
+        if (Vm == null || Vm.SelectedCount == 0)
+            return;
+
+        await Vm.UnmuteSelectedAsync();
     }
 
     // ---- Folders --------------------------------------------------------------------------------

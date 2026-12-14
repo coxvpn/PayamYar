@@ -6,8 +6,10 @@ using PayamYar.App.Platforms.Android.Notifications;
 using PayamYar.App.Platforms.Android.Receivers;
 using PayamYar.App.Platforms.Android.Services;
 using PayamYar.App.Services;
+using PayamYar.App.Ui;
 using PayamYar.Core.Folders;
 using PayamYar.Core.Models;
+using PayamYar.Core.Notifications;
 using PayamYar.Core.Services;
 
 namespace PayamYar.App.ViewModels;
@@ -19,6 +21,7 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
     private readonly IDraftStore? _drafts;
     private readonly IPinStore? _pins;
     private readonly PreferencesFolderStore? _folders;
+    private readonly IThreadSettings? _threadSettings;
     private List<ThreadItem> _inboxAll = [];
     private string _activeFolderId = Folder.AllId;
     private int _barRefreshQueued;
@@ -48,6 +51,7 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
         _drafts = IPlatformApplication.Current?.Services.GetService<IDraftStore>();
         _pins = IPlatformApplication.Current?.Services.GetService<IPinStore>();
         _folders = IPlatformApplication.Current?.Services.GetService<PreferencesFolderStore>();
+        _threadSettings = IPlatformApplication.Current?.Services.GetService<IThreadSettings>();
         if (AppPreferences.RememberLastFolder)
             _activeFolderId = AppPreferences.LastFolderId is { Length: > 0 } last ? last : Folder.AllId;
         if (_folders is not null)
@@ -62,6 +66,7 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
             _cachedInboxTried.TrySetResult();
 
         SmsDeliverReceiver.SmsReceived += OnSmsReceived;
+        AndroidSmsService.ContactsChanged += () => _ = LoadThreadsAsync();
         NotificationActionReceiver.ThreadsChanged += OnSmsReceived;
         // A send result or delivery report often arrives after the chat was closed; its cached page would still show
         // the spinner or one tick.
@@ -260,6 +265,10 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
 
     public bool AnySelectedNotPinned => SelectedThreads.Any(t => !t.IsPinned);
 
+    public bool AnySelectedMuted => SelectedThreads.Any(t => t.IsMuted);
+
+    public bool AnySelectedNotMuted => SelectedThreads.Any(t => !t.IsMuted);
+
     /// <summary>How many rows are pinned: they are always the first ones of the list.</summary>
     public int PinnedCount => Threads.TakeWhile(t => t.IsPinned).Count();
 
@@ -299,6 +308,8 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(AnySelectedRead));
         OnPropertyChanged(nameof(AnySelectedPinned));
         OnPropertyChanged(nameof(AnySelectedNotPinned));
+        OnPropertyChanged(nameof(AnySelectedMuted));
+        OnPropertyChanged(nameof(AnySelectedNotMuted));
     }
 
     public Task<bool> UnarchiveThreadsAsync(IReadOnlyList<ThreadItem> threads)
@@ -502,6 +513,38 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
     public Task MarkSelectedAsReadAsync() => MarkSelectedAsync(unread: false);
 
     public Task MarkSelectedAsUnreadAsync() => MarkSelectedAsync(unread: true);
+
+    public Task MuteSelectedAsync(long untilMillis) => SetSelectedMutedAsync(untilMillis);
+
+    public Task UnmuteSelectedAsync() => SetSelectedMutedAsync(0);
+
+    private Task SetSelectedMutedAsync(long untilMillis)
+    {
+        var selected = SelectedThreads;
+        if (selected.Count == 0 || _threadSettings is null)
+            return Task.CompletedTask;
+
+        var ids = selected.Select(t => t.ThreadId).Where(id => id > 0).ToList();
+        var muted = untilMillis > 0;
+        foreach (var thread in selected)
+        {
+            if (thread.ThreadId > 0)
+                _threadSettings.SetSnoozedUntil(thread.ThreadId, untilMillis);
+            thread.IsMuted = muted;
+        }
+
+        if (muted && ids.Count > 0)
+        {
+            _ = Task.Run(() =>
+            {
+                foreach (var id in ids)
+                    MessageNotifier.Cancel(Platform.AppContext, id);
+            });
+        }
+
+        ExitSelectionMode();
+        return Task.CompletedTask;
+    }
 
     private Task MarkSelectedAsync(bool unread)
     {
@@ -773,6 +816,7 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
                 Timestamp = t.Timestamp,
                 IsPinned = !isArchived && pinned.Contains(t.ThreadId),
                 IsUnread = t.UnreadCount > 0,
+                IsMuted = MuteDialogs.IsMuted(_threadSettings, t.ThreadId),
                 HasFailed = t.HasFailed,
                 // The thread reader fills ContactName with the sender id itself for alphanumeric senders, so the
                 // name alone does not make a contact: only a phone number with a saved name does.

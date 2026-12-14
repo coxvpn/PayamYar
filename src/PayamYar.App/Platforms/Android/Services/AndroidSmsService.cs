@@ -2381,6 +2381,13 @@ public sealed class AndroidSmsService : ISmsService
     private static readonly object ContactsLock = new();
     private static Dictionary<string, string>? _cachedContactMap;
     private static long _lastContactsLoadTick;
+    private static ContactsObserver? _contactsObserver;
+    // Bumped by every change to the contacts; the cached map is good while it was read at the current one.
+    private static int _contactsVersion;
+    private static int _cachedContactsVersion;
+
+    /// <summary>Raised on the main thread when the phone's contacts changed, once a burst of edits (a sync) settles.</summary>
+    public static event Action? ContactsChanged;
 
     /// <summary>
     /// Names by number: the address book, plus the names the user gave to other numbers inside this app.
@@ -2407,14 +2414,20 @@ public sealed class AndroidSmsService : ISmsService
     {
         lock (ContactsLock)
         {
-            var now = System.Environment.TickCount64;
-            if (_cachedContactMap != null && now - _lastContactsLoadTick < 60000)
+            // Watched: kept until a contact changes. Not watched (registering failed): read again after a minute.
+            var fresh = _contactsObserver != null
+                ? _cachedContactsVersion == Volatile.Read(ref _contactsVersion)
+                : System.Environment.TickCount64 - _lastContactsLoadTick < 60000;
+            if (_cachedContactMap != null && fresh)
                 return _cachedContactMap;
         }
 
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         if (ContextCompat.CheckSelfPermission(context, Manifest.Permission.ReadContacts) != Permission.Granted)
             return map;
+
+        WatchContacts(context);
+        var version = Volatile.Read(ref _contactsVersion);
 
         var contactsUri = ContactsContract.CommonDataKinds.Phone.ContentUri;
         if (contactsUri == null)
@@ -2457,10 +2470,46 @@ public sealed class AndroidSmsService : ISmsService
         lock (ContactsLock)
         {
             _cachedContactMap = map;
+            _cachedContactsVersion = version;
             _lastContactsLoadTick = System.Environment.TickCount64;
         }
 
         return map;
+    }
+
+    private static void WatchContacts(Context context)
+    {
+        lock (ContactsLock)
+        {
+            if (_contactsObserver != null || context.ContentResolver is not { } resolver || ContactsContract.Contacts.ContentUri is not { } uri)
+                return;
+
+            try
+            {
+                var observer = new ContactsObserver(new Handler(Looper.MainLooper!));
+                resolver.RegisterContentObserver(uri, true, observer);
+                _contactsObserver = observer;
+            }
+            catch (Java.Lang.SecurityException)
+            {
+            }
+        }
+    }
+
+    private sealed class ContactsObserver : ContentObserver
+    {
+        private readonly Handler _handler;
+        private readonly Java.Lang.Runnable _raise = new(() => ContactsChanged?.Invoke());
+
+        public ContactsObserver(Handler handler) : base(handler) => _handler = handler;
+
+        public override void OnChange(bool selfChange)
+        {
+            Interlocked.Increment(ref _contactsVersion);
+            // A sync rewrites many contacts at once: one inbox reload for the whole burst.
+            _handler.RemoveCallbacks(_raise);
+            _handler.PostDelayed(_raise, 500);
+        }
     }
 
     private static HashSet<long> GetArchivedThreadIds()

@@ -1989,4 +1989,16 @@
   <data name="QuickReplies_EditHint" xml:space="preserve">
     <value>Reply (leave empty for the built-in one)</value>
   </data>
+  <data name="Messages_Mute" xml:space="preserve">
+    <value>Mute notifications</value>
+  </data>
+  <data name="Messages_Unmute" xml:space="preserve">
+    <value>Unmute notifications</value>
+  </data>
+  <data name="Settings_PrivacyPolicy" xml:space="preserve">
+    <value>Privacy policy &amp; data safety</value>
+  </data>
+  <data name="Settings_PrivacyPolicyHint" xml:space="preserve">
+    <value>How your messages, reports and updates are handled</value>
+  </data>
 </root>

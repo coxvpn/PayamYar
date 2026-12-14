@@ -1989,4 +1989,16 @@
   <data name="QuickReplies_EditHint" xml:space="preserve">
     <value>پاسخ (خالی بگذارید تا پاسخ اصلی بیاید)</value>
   </data>
+  <data name="Messages_Mute" xml:space="preserve">
+    <value>بی‌صدا کردن</value>
+  </data>
+  <data name="Messages_Unmute" xml:space="preserve">
+    <value>لغو بی‌صدا</value>
+  </data>
+  <data name="Settings_PrivacyPolicy" xml:space="preserve">
+    <value>سیاست حریم خصوصی و امنیت داده‌ها</value>
+  </data>
+  <data name="Settings_PrivacyPolicyHint" xml:space="preserve">
+    <value>نحوه مدیریت پیام‌ها، گزارش‌ها و به‌روزرسانی‌ها</value>
+  </data>
 </root>

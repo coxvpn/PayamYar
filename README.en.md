@@ -13,7 +13,8 @@
 <p align="center">
   <a href="README.md">فارسی</a> ·
   <a href="https://github.com/coxvpn/PayamYar/releases/latest">Download the latest release</a> ·
-  <a href="https://github.com/MahdiyarGHD/sms-spam-dataset">Dataset &amp; model</a>
+  <a href="https://github.com/MahdiyarGHD/sms-spam-dataset">Dataset &amp; model</a> ·
+  <a href="PRIVACY.md">Privacy policy</a>
 </p>
 
 <p align="center">

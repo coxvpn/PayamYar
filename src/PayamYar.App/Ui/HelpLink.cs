@@ -7,17 +7,22 @@ namespace PayamYar.App.Ui;
 internal static class HelpLink
 {
     public static readonly string IssuesUrl = $"https://github.com/{GitHubAppReleaseSource.Repository}/issues";
+    public static readonly string PrivacyPolicyUrl = $"https://github.com/{GitHubAppReleaseSource.Repository}/blob/main/PRIVACY.md";
 
-    public static async Task OpenAsync()
+    public static Task OpenAsync() => OpenUrlAsync(IssuesUrl, "issues page");
+
+    public static Task OpenPrivacyPolicyAsync() => OpenUrlAsync(PrivacyPolicyUrl, "privacy policy");
+
+    private static async Task OpenUrlAsync(string url, string label)
     {
         try
         {
-            if (!await Launcher.Default.OpenAsync(IssuesUrl))
+            if (!await Launcher.Default.OpenAsync(url))
                 await Dialogs.AlertAsync(string.Empty, LocalizationManager.Instance["Chat_LinkOpenFailed"], "OK");
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Opening the issues page failed: {ex}");
+            System.Diagnostics.Debug.WriteLine($"Opening the {label} failed: {ex}");
         }
     }
 }

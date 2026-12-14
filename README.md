@@ -15,7 +15,8 @@
 <p align="center">
   <a href="README.en.md">English</a> ·
   <a href="https://github.com/coxvpn/PayamYar/releases/latest">دانلود آخرین نسخه</a> ·
-  <a href="https://github.com/MahdiyarGHD/sms-spam-dataset">دیتاست و مدل</a>
+  <a href="https://github.com/MahdiyarGHD/sms-spam-dataset">دیتاست و مدل</a> ·
+  <a href="PRIVACY.fa.md">حریم خصوصی</a>
 </p>
 
 <p align="center">

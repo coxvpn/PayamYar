@@ -84,6 +84,18 @@ public sealed class ThreadItem : INotifyPropertyChanged
         }
     }
 
+    private bool _isMuted;
+    public bool IsMuted
+    {
+        get => _isMuted;
+        set
+        {
+            if (_isMuted == value) return;
+            _isMuted = value;
+            OnPropertyChanged();
+        }
+    }
+
     private int _count;
     public int Count
     {

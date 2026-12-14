@@ -126,4 +126,6 @@ public partial class AboutSettingsScreen : SettingsScreen
     }
 
     private void OnLicensesTapped(object? sender, TappedEventArgs e) => RequestOpen(SettingsScreenKind.Licenses);
+
+    private void OnPrivacyPolicyTapped(object? sender, TappedEventArgs e) => _ = HelpLink.OpenPrivacyPolicyAsync();
 }
