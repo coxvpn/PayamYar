@@ -751,7 +751,7 @@
                                 Tapped="OnHeaderTapped">
                         <!-- Left-aligned with a star column: the grid is only as wide as the name, so the arrow sits right after it,
                              and a long name is trimmed instead of pushing the arrow out. -->
-                        <Grid ColumnDefinitions="*,Auto" HorizontalAlignment="Left">
+                        <Grid ColumnDefinitions="*,Auto,Auto" HorizontalAlignment="Left">
                             <TextBlock Grid.Column="0"
                                        Text="{Binding Thread.Name}"
                                        ui:TextDirection.KeepSide="True"
@@ -761,7 +761,14 @@
                                        VerticalAlignment="Center"
                                        TextTrimming="CharacterEllipsis"
                                        MaxLines="1" />
-                            <Panel Grid.Column="1"
+                            <ui:Icon Grid.Column="1"
+                                     IsVisible="{Binding Thread.IsMuted}"
+                                     Data="{StaticResource Icon.NotificationsOff}"
+                                     Width="18" Height="18"
+                                     Margin="6,0,0,0"
+                                     VerticalAlignment="Center"
+                                     Foreground="{theme:ThemeBrush Light=#5F6368, Dark=#9AA0A6}" />
+                            <Panel Grid.Column="2"
                                    Width="26" Height="32"
                                    Background="Transparent"
                                    AutomationProperties.Name="{loc:Translate Profile_Details}"

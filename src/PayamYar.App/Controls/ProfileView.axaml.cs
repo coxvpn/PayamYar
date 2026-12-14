@@ -648,6 +648,7 @@ public partial class ProfileView : UserControl
     {
         var loc = LocalizationManager.Instance;
         var until = SnoozedUntil();
+        _thread.IsMuted = until > 0;
         SetSwitch(SnoozeSwitch, SnoozeThumb, until > 0);
         SnoozeHint.Text = until switch
         {

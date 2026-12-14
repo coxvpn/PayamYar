@@ -178,13 +178,23 @@
                             </Border>
 
                             <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" IsHitTestVisible="False">
-                                <TextBlock Text="{Binding Name, Mode=OneTime}"
-                                           ui:TextDirection.KeepSide="True"
-                                           Foreground="{Binding NameColor}"
-                                           FontSize="15"
-                                           FontFamily="{Binding NameFont}"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                <Grid ColumnDefinitions="*,Auto" HorizontalAlignment="Left">
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding Name, Mode=OneTime}"
+                                               ui:TextDirection.KeepSide="True"
+                                               Foreground="{Binding NameColor}"
+                                               FontSize="15"
+                                               FontFamily="{Binding NameFont}"
+                                               TextTrimming="CharacterEllipsis"
+                                               MaxLines="1" />
+                                    <ui:Icon Grid.Column="1"
+                                             IsVisible="{Binding IsMuted}"
+                                             Data="{StaticResource Icon.NotificationsOff}"
+                                             Width="16" Height="16"
+                                             Margin="6,0,0,0"
+                                             VerticalAlignment="Center"
+                                             Foreground="{Binding PreviewColor}" />
+                                </Grid>
                                 <TextBlock Text="{Binding Preview, Mode=OneTime}"
                                            ui:TextDirection.KeepSide="True"
                                            Foreground="{Binding PreviewColor}"

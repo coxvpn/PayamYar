@@ -207,6 +207,7 @@ public sealed class ThreadItem : INotifyPropertyChanged
         HasFailed == other.HasFailed &&
         HasDraft == other.HasDraft &&
         IsPinned == other.IsPinned &&
+        IsMuted == other.IsMuted &&
         TotalCount == other.TotalCount &&
         Count == other.Count &&
         IsUnread == other.IsUnread;

@@ -357,6 +357,19 @@ public sealed class ChatViewModel : INotifyPropertyChanged
         }
     }
 
+    /// <summary>A SIM was inserted, removed or switched: the next chat asks the phone again.</summary>
+    public static void InvalidateSimCache()
+    {
+        lock (SimInitLock)
+        {
+            _simSlotMap = null;
+            _simCarrierMap = null;
+            _activeSims = null;
+            _isDualSim = null;
+            _simLoadTask = null;
+        }
+    }
+
     public static void InvalidateCache()
     {
         lock (CacheLock)

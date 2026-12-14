@@ -48,6 +48,37 @@ public class AndroidApp : AvaloniaAndroidApplication<App>
         base.OnCreate();
 
         _ = ScheduleAlarmsAsync();
+        WatchSimChanges();
+    }
+
+    // A SIM inserted, removed or switched off while the process lives must not keep the SIMs found before.
+    private void WatchSimChanges()
+    {
+        try
+        {
+            if (GetSystemService(TelephonySubscriptionService) is not global::Android.Telephony.SubscriptionManager manager)
+                return;
+            if (OperatingSystem.IsAndroidVersionAtLeast(30))
+                manager.AddOnSubscriptionsChangedListener(MainExecutor!, new SimChangeListener());
+            else
+#pragma warning disable CA1422
+                // Built on the main thread: the listener posts to the looper of the thread that makes it.
+                manager.AddOnSubscriptionsChangedListener(new SimChangeListener());
+#pragma warning restore CA1422
+        }
+        catch
+        {
+        }
+    }
+
+    private sealed class SimChangeListener : global::Android.Telephony.SubscriptionManager.OnSubscriptionsChangedListener
+    {
+        public override void OnSubscriptionsChanged()
+        {
+            Platforms.Android.Services.AndroidSmsService.InvalidateSimInfo();
+            // The chat's own SIM cache must go too, or an open chat keeps sending from the old SIM.
+            ViewModels.ChatViewModel.InvalidateSimCache();
+        }
     }
 
     // The alarm is gone after a force stop, and an app update can leave it unset. Setting them reads the database and
