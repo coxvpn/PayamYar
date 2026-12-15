@@ -65,6 +65,12 @@
         <AvaloniaResource Include="UiAssets\**" />
     </ItemGroup>
 
+    <!-- The "stock" launcher alias (LauncherStock) shows the Google Messages icon in this GitHub build,
+         as upstream does; the stock art stays in the tree for a build without it. -->
+    <PropertyGroup>
+        <AndroidManifestPlaceholders>stockicon=appicon_google</AndroidManifestPlaceholders>
+    </PropertyGroup>
+
     <Import Project="..\..\build\SpamModel.targets" />
 
     <!-- A model fetched during this build missed the Assets glob, which was evaluated before it existed. -->

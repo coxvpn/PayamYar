@@ -6,12 +6,24 @@ using System.Text.Json;
 using Avalonia.Media;
 using PayamYar.Core.Models;
 using PayamYar.Core.Services;
+using PayamYar.App.Services;
 using PayamYar.App.Theming;
 
 namespace PayamYar.App.ViewModels;
 
 /// <summary>One piece of a search-result snippet: the matched text is bold and highlighted, the rest plain.</summary>
 public sealed record SnippetRun(string Text, bool IsMatch, IBrush Foreground);
+
+/// <summary>A person on Search's frequent row.</summary>
+public sealed class FrequentContactItem
+{
+    public required FrequentContact Contact { get; init; }
+    public string FirstName => Contact.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? Contact.Name;
+    public string Initials => ThreadItem.GenerateInitials(Contact.Name);
+    public string PhotoAddress => Contact.Address;
+    public IBrush AvatarBgColor => Palette.Accent(AccentRole.Soft);
+    public IBrush AvatarTextColor => Palette.Accent(AccentRole.Text);
+}
 
 public sealed class RecentSearchItem
 {
@@ -392,6 +404,9 @@ public sealed class SearchViewModel : INotifyPropertyChanged
     public ObservableCollection<CategoryTabItem> CategoryTabs { get; } = [];
     public FastObservableCollection<SearchResultItem> SearchResultItems { get; } = [];
 
+    public ObservableCollection<FrequentContactItem> FrequentContacts { get; } = [];
+    public bool HasFrequentContacts => FrequentContacts.Count > 0;
+
     public bool HasRecentSearches => RecentSearches.Count > 0;
     public bool HasNoRecentSearches => RecentSearches.Count == 0;
     public bool HasResults => SearchResultItems.Count > 0;
@@ -427,7 +442,36 @@ public sealed class SearchViewModel : INotifyPropertyChanged
 
     private Task? _initializeTask;
 
-    public Task InitializeAsync() => _initializeTask ??= LoadSimFiltersAsync();
+    public Task InitializeAsync() => _initializeTask ??= Task.WhenAll(LoadSimFiltersAsync(), LoadFrequentContactsAsync());
+
+    private async Task LoadFrequentContactsAsync()
+    {
+        if (_smsService is null)
+            return;
+
+        try
+        {
+            var contacts = await _smsService.GetFrequentContactsAsync(FrequentContactRemovals.GetAll());
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                FrequentContacts.Clear();
+                foreach (var contact in contacts)
+                    FrequentContacts.Add(new FrequentContactItem { Contact = contact });
+                OnPropertyChanged(nameof(HasFrequentContacts));
+            });
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Loading frequent contacts failed: {ex}");
+        }
+    }
+
+    public void RemoveFrequent(FrequentContactItem item)
+    {
+        FrequentContactRemovals.Remove(item.Contact.Address);
+        FrequentContacts.Remove(item);
+        OnPropertyChanged(nameof(HasFrequentContacts));
+    }
 
     /// <summary>Raised when the saved queries were wiped from outside the search page.</summary>
     public static event Action? RecentSearchesCleared;

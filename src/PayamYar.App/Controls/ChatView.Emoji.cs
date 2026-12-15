@@ -51,6 +51,9 @@ public partial class ChatView
             pane.StateChanged += OnInputPaneChanged;
             NoteKeyboard();
         }
+
+        Services.ChatWallpapers.Changed -= OnWallpaperChanged;
+        Services.ChatWallpapers.Changed += OnWallpaperChanged;
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -58,6 +61,7 @@ public partial class ChatView
         if (_inputPane is { } pane)
             pane.StateChanged -= OnInputPaneChanged;
         _inputPane = null;
+        Services.ChatWallpapers.Changed -= OnWallpaperChanged;
         base.OnDetachedFromVisualTree(e);
     }
 

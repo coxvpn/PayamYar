@@ -136,6 +136,10 @@ public static class Sheet
         return button;
     }
 
+    /// <summary>The buttons row of a centred card, at its end edge.</summary>
+    public static StackPanel CardButtons() =>
+        new() { Orientation = Orientation.Horizontal, Spacing = 4, HorizontalAlignment = HorizontalAlignment.Right };
+
     // ---- Hosting ---------------------------------------------------------------------------------
 
     /// <summary>

@@ -14,9 +14,11 @@ using Avalonia.VisualTree;
 using PayamYar.App.Localization;
 using PayamYar.App.Gestures;
 using PayamYar.App.Platforms.Android.Notifications;
+using PayamYar.App.Platforms.Android.Services;
 using PayamYar.App.Services;
 using PayamYar.App.Ui;
 using PayamYar.App.ViewModels;
+using PayamYar.Core.Notifications;
 using PayamYar.Core.Services;
 using PayamYar.App.Theming;
 
@@ -64,6 +66,7 @@ public partial class ChatView : UserControl
     private BoxShadows? _bubbleShadow;
 
     private readonly IBlockedSenders? _blocked;
+    private readonly IThreadSettings? _threadSettings;
     private ChatMessage? _targetMessage;
 
     // Where the list was when a message was held: the actions of the menu change rows, and the list has to stay where it is.
@@ -85,6 +88,8 @@ public partial class ChatView : UserControl
         _blocked = IPlatformApplication.Current?.Services.GetService<IBlockedSenders>();
         if (_blocked is not null)
             _blocked.Changed += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshBlocked);
+        _threadSettings = IPlatformApplication.Current?.Services.GetService<IThreadSettings>();
+        PreferencesThreadSettings.SnoozeChanged += id => MainThread.BeginInvokeOnMainThread(() => RefreshHeaderMute(id));
 
         SimDigit.RenderTransform = new TranslateTransform(0, AppFonts.BadgeDigitOffsetY + 1.4);
         TextInputOptions.SetReturnKeyType(SearchEntry, TextInputReturnKeyType.Search);
@@ -193,6 +198,8 @@ public partial class ChatView : UserControl
         vm.ResetForOpen();
         vm.Thread = thread;
         RefreshBlocked();
+        RefreshHeaderMute(thread.ThreadId);
+        ApplyWallpaper(thread.ThreadId);
         vm.SafeDispatcher = SafePrependItems;
         vm.Items.Clear();
         vm.Messages.Clear();
@@ -255,6 +262,41 @@ public partial class ChatView : UserControl
         HideScrollToBottomButton();
         DataContext = vm;
         RefreshBlocked();
+        RefreshHeaderMute(vm.Thread.ThreadId);
+        ApplyWallpaper(vm.Thread.ThreadId);
+    }
+
+    private void ApplyWallpaper(long threadId)
+    {
+        var wallpaper = ChatWallpapers.For(threadId);
+        var photo = wallpaper.Kind == WallpaperKind.File ? WallpaperFiles.Load(wallpaper.Id) : null;
+        // A photo that cannot be read falls back to the default, then to none.
+        if (wallpaper.Kind == WallpaperKind.File && photo is null)
+        {
+            wallpaper = ChatWallpaper.Effective(string.Empty, AppPreferences.ChatWallpaper);
+            photo = wallpaper.Kind == WallpaperKind.File ? WallpaperFiles.Load(wallpaper.Id) : null;
+        }
+
+        var fill = wallpaper.Kind == WallpaperKind.Preset ? WallpaperPresets.Brush(wallpaper.Id) : null;
+        WallpaperFill.Background = fill;
+        WallpaperFill.IsVisible = fill is not null;
+        WallpaperImage.Source = photo;
+        WallpaperImage.IsVisible = photo is not null;
+        WallpaperScrim.IsVisible = photo is not null && ThemeState.IsDark;
+    }
+
+    private void OnWallpaperChanged(long threadId)
+    {
+        if (Vm is { } vm && (threadId == 0 || threadId == vm.Thread.ThreadId))
+            ApplyWallpaper(vm.Thread.ThreadId);
+    }
+
+    private void RefreshHeaderMute(long threadId)
+    {
+        if (Vm is not { } vm || vm.Thread.ThreadId != threadId)
+            return;
+
+        vm.Thread.IsMuted = MuteDialogs.IsMuted(_threadSettings, threadId);
     }
 
     private void RefreshBlocked()

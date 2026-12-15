@@ -39,6 +39,7 @@ public class MainActivity : AvaloniaMainActivity
     public const int DefaultSmsRequestCode = 7302;
     public const int TagsExportRequestCode = 7303;
     public const int TagsImportRequestCode = 7304;
+    public const int WallpaperPickRequestCode = 7305;
 
     /// <summary>Raised whenever the app comes back to the front, e.g. from a system prompt such as the default-SMS-app dialog.</summary>
     public static event Action? Resumed;
@@ -51,6 +52,9 @@ public class MainActivity : AvaloniaMainActivity
 
     /// <summary>Raised with the file the user chose to restore the tags from, or null when they backed out.</summary>
     public static event Action<global::Android.Net.Uri?>? TagsImportPicked;
+
+    /// <summary>The photo picker closed: the picked image, or null.</summary>
+    public static event Action<global::Android.Net.Uri?>? WallpaperPicked;
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {
@@ -219,6 +223,12 @@ public class MainActivity : AvaloniaMainActivity
         if (requestCode == TagsImportRequestCode)
         {
             TagsImportPicked?.Invoke(resultCode == Result.Ok ? data?.Data : null);
+            return;
+        }
+
+        if (requestCode == WallpaperPickRequestCode)
+        {
+            WallpaperPicked?.Invoke(resultCode == Result.Ok ? data?.Data : null);
             return;
         }
 

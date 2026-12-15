@@ -52,6 +52,8 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
         _pins = IPlatformApplication.Current?.Services.GetService<IPinStore>();
         _folders = IPlatformApplication.Current?.Services.GetService<PreferencesFolderStore>();
         _threadSettings = IPlatformApplication.Current?.Services.GetService<IThreadSettings>();
+        PreferencesThreadSettings.SnoozeChanged += threadId =>
+            MainThread.BeginInvokeOnMainThread(() => RefreshMuteState(threadId));
         if (AppPreferences.RememberLastFolder)
             _activeFolderId = AppPreferences.LastFolderId is { Length: > 0 } last ? last : Folder.AllId;
         if (_folders is not null)
@@ -511,6 +513,29 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
     }
 
     public Task MarkSelectedAsReadAsync() => MarkSelectedAsync(unread: false);
+
+    private void RefreshMuteState(long threadId)
+    {
+        if (threadId <= 0)
+            return;
+
+        var muted = MuteDialogs.IsMuted(_threadSettings, threadId);
+        foreach (var t in _inboxAll)
+        {
+            if (t.ThreadId == threadId)
+                t.IsMuted = muted;
+        }
+        foreach (var t in Threads)
+        {
+            if (t.ThreadId == threadId)
+                t.IsMuted = muted;
+        }
+        foreach (var t in ArchivedThreads)
+        {
+            if (t.ThreadId == threadId)
+                t.IsMuted = muted;
+        }
+    }
 
     public Task MarkSelectedAsUnreadAsync() => MarkSelectedAsync(unread: true);
 
