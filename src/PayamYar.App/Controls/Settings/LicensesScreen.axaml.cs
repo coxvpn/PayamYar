@@ -9,7 +9,6 @@ public partial class LicensesScreen : SettingsScreen
     private static readonly LicenseRow[] Licenses =
     [
         new("Avalonia", "MIT", "https://github.com/AvaloniaUI/Avalonia"),
-        new("ML.NET", "MIT", "https://github.com/dotnet/machinelearning"),
         new("sqlite-net", "MIT", "https://github.com/praeclarum/sqlite-net"),
         new("SQLitePCLRaw", "Apache 2.0", "https://github.com/ericsink/SQLitePCL.raw"),
         new("SQLite", "Public domain", "https://sqlite.org/copyright.html"),

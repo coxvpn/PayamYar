@@ -1,10 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<!-- .NET 11 compiles against API 37 only; the target stays 36 until Android 17's behaviour changes are tested. -->
+	<uses-sdk android:targetSdkVersion="36" />
 	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" android:label="@string/app_name">
 		<!-- The launcher icons (Appearance). Exactly one is enabled; MainActivity itself is no launcher entry.
 		     Names are absolute because MainActivity's is fixed with Name in its [Activity]. The PayamYar alias keeps the
 		     name MainActivity had as the launcher before, so an update keeps the home-screen icon and its shortcuts. -->
-		<activity-alias android:name="crc6426d4b22b25096775.MainActivity" android:targetActivity="com.connectix.payamyar.MainActivity" android:enabled="true" android:exported="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:label="@string/app_name">
+		<activity-alias android:name="crc6426d4b22b25096775.MainActivity" android:targetActivity="com.connectix.payamyar.MainActivity" android:enabled="false" android:exported="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:label="@string/app_name">
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN" />
 				<category android:name="android.intent.category.LAUNCHER" />
@@ -16,7 +18,7 @@
 				<category android:name="android.intent.category.LAUNCHER" />
 			</intent-filter>
 		</activity-alias>
-		<activity-alias android:name="com.connectix.payamyar.LauncherBubble" android:targetActivity="com.connectix.payamyar.MainActivity" android:enabled="false" android:exported="true" android:icon="@mipmap/appicon_bubble" android:roundIcon="@mipmap/appicon_bubble_round" android:label="@string/app_name">
+		<activity-alias android:name="com.connectix.payamyar.LauncherBubble" android:targetActivity="com.connectix.payamyar.MainActivity" android:enabled="true" android:exported="true" android:icon="@mipmap/appicon_bubble" android:roundIcon="@mipmap/appicon_bubble_round" android:label="@string/app_name">
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN" />
 				<category android:name="android.intent.category.LAUNCHER" />

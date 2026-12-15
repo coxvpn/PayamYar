@@ -21,7 +21,7 @@ public sealed class GitHubAppReleaseSource : IAppReleaseSource
     public static readonly string FeedUrl = $"https://github.com/{Repository}/releases.atom";
 
     /// <summary>The ABIs the release workflow attaches a single-ABI APK for (ANDROID_ABIS in release.yml).</summary>
-    public static readonly IReadOnlyList<string> Abis = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86"];
+    public static readonly IReadOnlyList<string> Abis = ["arm64-v8a", "armeabi-v7a", "x86_64"];
 
     private static readonly XNamespace Atom = "http://www.w3.org/2005/Atom";
 

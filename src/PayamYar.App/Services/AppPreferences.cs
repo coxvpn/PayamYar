@@ -45,7 +45,7 @@ public static class AppPreferences
     /// </summary>
     public static string AppIcon
     {
-        get => Preferences.Default.Get(AppIconKey, IconPayamYar);
+        get => Preferences.Default.Get(AppIconKey, IconBubble);
         set => Preferences.Default.Set(AppIconKey, value);
     }
 

@@ -20,7 +20,8 @@
 <p align="center">
   <img src="design/badges/android.svg" alt="Android 7.0+">
   <img src="design/badges/avalonia.svg" alt="Avalonia 12">
-  <img src="design/badges/mlnet.svg" alt="ML.NET on-device">
+  <img src="design/badges/aot.svg" alt=".NET 11 Native AOT">
+  <img src="design/badges/model.svg" alt="On-device spam model">
   <a href="LICENSE"><img src="design/badges/license.svg" alt="License: GPL-3.0"></a>
 </p>
 
@@ -35,7 +36,7 @@ PayamYar ("scissors" in Persian) is a full SMS app for Android that recognises t
 ## ✂️ Key features
 
 ### On-device spam detection
-- An ML.NET model that runs fully offline on the phone.
+- A lightweight linear model that runs fully offline on the phone.
 - Spam never notifies or makes a sound, so it never breaks your focus.
 - Three sensitivity levels (relaxed, balanced, strict) with an adjustable threshold.
 - Saved contacts are never checked; any other sender can be marked as trusted.
@@ -64,7 +65,7 @@ PayamYar ("scissors" in Persian) is a full SMS app for Android that recognises t
 - A fully **Persian right-to-left** interface, and English.
 - **Material You** colours on Android 12 and later, next to the built-in accent colours.
 - On a Persian phone the app is named پیام‌یار, and Latin text keeps its own font inside the Persian interface.
-- Built to feel smooth: full AOT compilation, incremental loading and native animations.
+- Built to feel smooth: compiled to native code with Native AOT, so it opens fast, plus incremental loading and native animations.
 
 ## 🧠 Model & dataset
 
@@ -81,18 +82,18 @@ Reports sent from the app help improve the dataset and future versions of the mo
 ## 📲 Install
 
 - **Requires** Android 7.0 or newer.
-- Download `PayamYar-x.y.z.apk` from the [releases page](https://github.com/coxvpn/PayamYar/releases/latest) and install it; it runs on any phone. The smaller APKs each target one processor type: `arm64-v8a` for most phones, `armeabi-v7a` for older ones.
+- Download `PayamYar-x.y.z.apk` from the [releases page](https://github.com/coxvpn/PayamYar/releases/latest) and install it; it runs on any ARM Android phone. The smaller APKs each target one processor type: `arm64-v8a` for most phones, `armeabi-v7a` for older ones.
 - On first launch, set PayamYar as the default SMS app: Android lets only the default SMS app receive and manage messages.
 - New versions are checked for automatically once a day.
 
 ## 🛠️ Building from source
 
-Requirements: .NET 10 SDK and the Android workload (`dotnet workload install android`) and a JDK 17.
+Requirements: .NET 11 SDK and the Android workload (`dotnet workload install android`), a JDK 17, and the Android NDK r27c (`sdkmanager "ndk;27.2.12479018"`). Release builds are compiled with Native AOT, which needs the NDK; Debug builds don't.
 
 ```bash
 git clone https://github.com/coxvpn/PayamYar.git
 cd PayamYarApp
-dotnet build src/PayamYar.App/PayamYar.App.csproj -c Release -f net10.0-android
+dotnet build src/PayamYar.App/PayamYar.App.csproj -c Release -f net11.0-android -p:AndroidNdkDirectory=<android-sdk>/ndk/27.2.12479018
 ```
 
 The spam model is not kept in the repository. The first build downloads its latest version from the [sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset) repository.
@@ -109,7 +110,7 @@ dotnet test tests/PayamYar.Core.Tests
 |---|---|
 | `src/PayamYar.App` | The Avalonia app: pages, controls and Android-specific code |
 | `src/PayamYar.Core` | Platform-independent logic: spam decisions, search, dates, notifications and updates |
-| `src/PayamYar.Infrastructure` | The ML.NET model, SQLite storage, update sources and reports |
+| `src/PayamYar.Infrastructure` | The linear spam model, SQLite storage, update sources and reports |
 | `tests/` | Unit tests for Core and Infrastructure |
 
 ## 📄 License

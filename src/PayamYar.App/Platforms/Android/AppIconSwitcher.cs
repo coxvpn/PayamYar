@@ -28,14 +28,16 @@ internal static class AppIconSwitcher
     public static string Current()
     {
         var context = Platform.AppContext;
-        // Every alias but the first is off in the manifest, so the first is on unless one of the others was enabled.
-        foreach (var (icon, alias) in Icons.Skip(1))
+        // A fresh install has no explicit component state, so the manifest decides: the blue icon
+        // (LauncherBubble) is the enabled one there. An icon picked in Appearance is stored as an
+        // explicit Enabled state, which Android keeps across updates, so it wins here.
+        foreach (var (icon, alias) in Icons)
         {
             if (context.PackageManager?.GetComponentEnabledSetting(new ComponentName(context, alias)) == ComponentEnabledState.Enabled)
                 return icon;
         }
 
-        return AppPreferences.IconPayamYar;
+        return AppPreferences.IconBubble;
     }
 
     /// <summary>
@@ -50,7 +52,7 @@ internal static class AppIconSwitcher
 
         var on = Icons.FirstOrDefault(i => i.Icon == icon);
         if (on.Alias is null)
-            on = Icons[0];
+            on = Icons.First(i => i.Icon == AppPreferences.IconBubble);
 
         packages.SetComponentEnabledSetting(new ComponentName(context, on.Alias), ComponentEnabledState.Enabled, ComponentEnableOption.DontKillApp);
         foreach (var (_, alias) in Icons)

@@ -14,12 +14,12 @@
 
 ---
 
-> **Summary:** Your SMS messages and contacts stay on your phone. Spam detection runs offline on-device with an ML.NET model, and text only leaves your phone if you explicitly choose to edit and submit a spam/ham report.
+> **Summary:** Your SMS messages and contacts stay on your phone. Spam detection runs offline on-device with a lightweight linear model, and text only leaves your phone if you explicitly choose to edit and submit a spam/ham report.
 
 ## 🔒 Local-Only Data & On-Device Processing
 
 - **SMS messages:** Your SMS inbox, conversations, drafts, folders, pinned chats, scheduled sends, trash, and spam quarantine records are stored locally on your device (in Android's Telephony storage and the app's local SQLite database and preferences).
-- **On-device spam filtering:** Spam classification runs locally on your phone using an embedded ML.NET spam model. Incoming and historical messages are **never** automatically uploaded or sent to any server for filtering.
+- **On-device spam filtering:** Spam classification runs locally on your phone using an embedded linear spam model. Incoming and historical messages are **never** automatically uploaded or sent to any server for filtering.
 - **Contacts:** Saved contacts are read locally on your device to display contact names and photos and to avoid treating messages from known contacts as spam. Contact names, numbers, and photos never leave your device.
 - **No user accounts:** PayamYar has no accounts, sign-in, or cloud sync service. Backups you export are files you create and keep yourself.
 
@@ -34,7 +34,7 @@ PayamYar does not run background telemetry or tracking. Network access (`INTERNE
 
 ### Spam Detection Model Updates
 - **When it happens:** Periodically (or when you tap to check in Settings) to check for newer public spam classification models.
-- **What happens:** The app fetches the public `manifest.json` and model file over HTTPS from the public GitHub repository [MahdiyarGHD/sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset). No SMS contents, contacts, or user identifiers are uploaded.
+- **What happens:** The app fetches the public `manifest-linear.json` and model file over HTTPS from the public GitHub repository [MahdiyarGHD/sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset). No SMS contents, contacts, or user identifiers are uploaded.
 
 ### App Updates
 - The app checks the public GitHub Releases feed of [coxvpn/PayamYar](https://github.com/coxvpn/PayamYar) and downloads signed release APKs when you request an update.

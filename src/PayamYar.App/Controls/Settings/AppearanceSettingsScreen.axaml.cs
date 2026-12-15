@@ -160,14 +160,14 @@ public partial class AppearanceSettingsScreen : SettingsScreen
     private Border[] IconSegments => [IconPayamYar, IconStock, IconBubble, IconDots, IconForum, IconLight];
 
     private void ShowAppIcon(string icon) =>
-        SettingsUi.Select(IconSegments, IconSegments.FirstOrDefault(s => (string?)s.Tag == icon) ?? IconPayamYar);
+        SettingsUi.Select(IconSegments, IconSegments.FirstOrDefault(s => (string?)s.Tag == icon) ?? IconBubble);
 
     // Unlike the other choices here, no restart: the launcher alias is switched while the app keeps running.
     private void OnIconTapped(object? sender, TappedEventArgs e)
     {
         try
         {
-            var icon = (sender as Border)?.Tag as string ?? AppPreferences.IconPayamYar;
+            var icon = (sender as Border)?.Tag as string ?? AppPreferences.IconBubble;
             if (icon == AppIconSwitcher.Current())
                 return;
 
