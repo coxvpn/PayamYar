@@ -364,6 +364,10 @@ public partial class SearchView : UserControl
 
     private void OnSearchResultRowTapped(object? sender, TappedEventArgs e)
     {
+        // One tap opens the conversation: mark the tap handled and drop the search entry's focus first, so
+        // keyboard/focus dismissal cannot swallow it and leave only a cursor on the result text.
+        e.Handled = true;
+        UnfocusSearchInput();
         if (ItemOf<SearchResultItem>(sender) is not { } item)
             return;
 

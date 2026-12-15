@@ -254,6 +254,46 @@ public partial class ChatView
             ScrollToMessage(vm.Items.IndexOf(message));
     }
 
+    /// <summary>
+    /// Scrolls to a message by id, loading older history until it is in the list. Used when a result is tapped
+    /// in the main search: the conversation opens on that message without entering in-chat search mode.
+    /// </summary>
+    public async Task JumpToMessageByIdAsync(long messageId)
+    {
+        if (Vm is not { } vm || messageId <= 0)
+            return;
+
+        for (var wait = 0; !_initialLayoutSettled && wait < 20; wait++)
+            await Task.Delay(30);
+
+        for (var attempt = 0; attempt < 100; attempt++)
+        {
+            if (!ReferenceEquals(vm, Vm))
+                return;
+
+            var message = vm.Messages.FirstOrDefault(m => m.Id == messageId);
+            if (message is not null)
+            {
+                ScrollToMessage(vm.Items.IndexOf(message));
+                return;
+            }
+
+            if (!await vm.LoadOlderAsync())
+            {
+                // A page load already in flight reports false too; give it a moment and look again before
+                // giving up, but do not spin forever at the end of the history.
+                await Task.Delay(60);
+                if (vm.Messages.All(m => m.Id != messageId) && attempt > 2)
+                {
+                    var before = vm.Messages.Count;
+                    await Task.Delay(200);
+                    if (vm.Messages.Count == before && vm.Messages.All(m => m.Id != messageId))
+                        return;
+                }
+            }
+        }
+    }
+
     // Puts the message in the middle of the page so its neighbours are visible.
     private void ScrollToMessage(int index)
     {

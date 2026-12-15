@@ -1,5 +1,6 @@
 using Android.App;
 using Android.Content;
+using Android.Content.Res;
 using Android.Content.PM;
 using Android.OS;
 using Android.Runtime;
@@ -8,6 +9,7 @@ using Android.Views;
 using AndroidX.Core.View;
 using Avalonia.Android;
 using PayamYar.App.Gestures;
+using PayamYar.App.Platforms.Android;
 using PayamYar.App.Platforms.Android.Notifications;
 
 namespace PayamYar.App;
@@ -172,9 +174,30 @@ public class MainActivity : AvaloniaMainActivity
         ExternalSendRequests.FromIntent(intent);
     }
 
+    // The theme is fixed for the life of the process (see ThemeState), and UiMode is handled here instead of
+    // recreating the activity, so a phone dark-mode toggle would otherwise only apply after a manual restart.
+    // In follow-system mode, restart at once when the system night mode no longer matches the theme in use;
+    // a manual light/dark choice is unaffected. The same check on resume covers a toggle made while the
+    // app was in the background.
+    public override void OnConfigurationChanged(Configuration newConfig)
+    {
+        base.OnConfigurationChanged(newConfig);
+        RestartIfSystemThemeChanged();
+    }
+
+    private void RestartIfSystemThemeChanged()
+    {
+        if (Services.AppPreferences.Theme == AppTheme.Unspecified && ThemeState.SystemIsDark() != ThemeState.IsDark)
+        {
+            ViewModels.ChatViewModel.FlushActiveDraft();
+            AppStatus.Restart();
+        }
+    }
+
     protected override void OnResume()
     {
         base.OnResume();
+        RestartIfSystemThemeChanged();
         Platform.CurrentActivity = this;
         ChatPresence.AppVisibilityChanged(true);
         ViewModels.ChatViewModel.MarkActiveThreadSeen();

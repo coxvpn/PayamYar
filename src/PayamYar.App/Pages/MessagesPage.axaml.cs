@@ -1440,9 +1440,11 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
                     chat.HideSkeleton();
             }
 
-            // Last, so the jump to the match is not undone by the chat settling at its bottom.
-            if (!string.IsNullOrWhiteSpace(searchText))
-                chat.OpenSearch(searchText, focusMessageId);
+            // Last, so the jump to the match is not undone by the chat settling at its bottom. A result tapped
+            // in the main search opens the conversation itself, scrolled to that message; it does not drop the
+            // reader into the in-chat search mode, which took a back press to leave before the chat was usable.
+            if (focusMessageId > 0)
+                await chat.JumpToMessageByIdAsync(focusMessageId);
 
             if (wasUnread)
             {
@@ -1809,12 +1811,12 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         // under it, with its results, so closing the chat returns to them.
         SearchOverlay.UnfocusSearchInput();
 
-        // A result that matched the message text opens its chat with the same search running, on that message,
-        // so the reader sees every other match in context. A result that matched only the name just opens the chat.
-        var matchedText = item.MessageId > 0 && !string.IsNullOrWhiteSpace(item.QueryText);
+        // A result that matched the message text opens its chat scrolled to that message, in the plain
+        // conversation (no in-chat search bar or match marker to back out of first). A result that matched
+        // only the name just opens the chat. The search stays underneath, so back returns to the results.
         try
         {
-            await OpenChatSafely(thread, matchedText ? item.QueryText : null, matchedText ? item.MessageId : 0);
+            await OpenChatSafely(thread, focusMessageId: item.MessageId);
         }
         catch (Exception ex)
         {
