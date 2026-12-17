@@ -2142,4 +2142,22 @@
   <data name="Chat_AiFailed" xml:space="preserve">
     <value>AI suggestion failed</value>
   </data>
+  <data name="Chat_AiChoose" xml:space="preserve">
+    <value>Choose one of the three suggestions</value>
+  </data>
+  <data name="Chat_CopyName" xml:space="preserve">
+    <value>Copy name</value>
+  </data>
+  <data name="Chat_CopyNumber" xml:space="preserve">
+    <value>Copy number</value>
+  </data>
+  <data name="Chat_CopyNameNumber" xml:space="preserve">
+    <value>Copy name and number</value>
+  </data>
+  <data name="Chat_CopyUsername" xml:space="preserve">
+    <value>Copy username</value>
+  </data>
+  <data name="Accent_Samsung" xml:space="preserve">
+    <value>Samsung</value>
+  </data>
 </root>

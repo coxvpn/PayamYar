@@ -797,6 +797,15 @@ public partial class ChatView : UserControl
             e.Handled = true;
             TriggerHaptic(global::Android.Views.FeedbackConstants.LongPress);
 
+            // Long-press on a link/number copies just it; elsewhere the selection menu (text selection) as before.
+            if (message.HasLink && LinkAt(e.Source as Visual, v => e.GetPosition(v), message) is { } link)
+            {
+                var target = TextLinker.Target(message.Body, link.Span);
+                _ = Clipboard.Default.SetTextAsync(target);
+                Toast.Show(string.Format(LocalizationManager.Instance["Chat_Copied"], target));
+                return;
+            }
+
             var origin = bubble.TranslatePoint(default, this) ?? default;
             OpenSelectionMenu(message, new MessageBounds(origin.Y, bubble.Bounds.Height, bubble.Bounds.Width));
             return;
@@ -820,9 +829,12 @@ public partial class ChatView : UserControl
 
     // The link under the finger, if any, and where its text is on the page. The tap may have landed beside the text
     // (on the padding of the bubble), so the text block is looked up from the bubble, not from the tapped element.
-    private (LinkSpan Span, Rect Anchor)? LinkAt(TappedEventArgs e, ChatMessage message)
+    private (LinkSpan Span, Rect Anchor)? LinkAt(TappedEventArgs e, ChatMessage message) =>
+        LinkAt(e.Source as Visual, v => e.GetPosition(v), message);
+
+    private (LinkSpan Span, Rect Anchor)? LinkAt(Visual? source, Func<Visual, Point> position, ChatMessage message)
     {
-        var bubble = e.Source as Visual;
+        var bubble = source;
         while (bubble is not null && !ReferenceEquals(bubble, MessagesList) && bubble is not Control { Tag: "bubble" })
             bubble = bubble.GetVisualParent();
 
@@ -834,7 +846,7 @@ public partial class ChatView : UserControl
             if (visual is not TextBlock block || !ReferenceEquals(RichText.GetMessage(block), message))
                 continue;
 
-            if (RichText.LinkAt(block, e.GetPosition(block), message) is not { } hit)
+            if (RichText.LinkAt(block, position(block), message) is not { } hit)
                 return null;
 
             var origin = block.TranslatePoint(hit.Bounds.TopLeft, this) ?? default;
@@ -859,14 +871,29 @@ public partial class ChatView : UserControl
         message.CodeCopied = false;
     }
 
-    private void ShowLinkMenu(ChatMessage message, LinkSpan span, Rect anchor)
+    private async void ShowLinkMenu(ChatMessage message, LinkSpan span, Rect anchor)
     {
         TriggerHaptic();
         var shown = message.Body.Substring(span.Start, span.Length);
         var target = TextLinker.Target(message.Body, span);
-        LinkPopup.Show(anchor, span.Kind, shown, target);
-        if (span.Kind == LinkKind.Phone)
-            _ = ShowLinkContactAsync(shown, target);
+        // Samsung-like: a tap goes straight to the dialer / browser; only codes keep the copy card.
+        try
+        {
+            if (span.Kind == LinkKind.Url)
+            {
+                if (!await Launcher.Default.OpenAsync(target))
+                    await Dialogs.AlertAsync(string.Empty, LocalizationManager.Instance["Chat_LinkOpenFailed"], "OK");
+            }
+            else if (span.Kind is LinkKind.Phone or LinkKind.Ussd ||
+                     (span.Kind == LinkKind.Number && target.Count(char.IsDigit) >= 7))
+                Platforms.Android.ProfileLauncher.Dial(target);
+            else
+                LinkPopup.Show(anchor, span.Kind, shown, target);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Opening a link failed: {ex}");
+        }
     }
 
     // A message whose outcome is unknown may already have arrived: sending it again needs a yes.

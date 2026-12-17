@@ -58,6 +58,16 @@ public sealed class AccentScheme
 {
     private static readonly AccentScheme[] Presets =
     [
+        // Samsung Messages: black page, teal sent bubbles with white text in dark.
+        new("samsung", "Accent_Samsung",
+            solid: "#0B8A7A", ink: "#08705F", glow: "#2FBFA8",
+            softLight: "#D9EDE9", softDark: "#173B36", strongLight: "#BFE3DC", strongDark: "#1C4A43",
+            washLight: "#E6F2F0", washDark: "#101010", midLight: "#6FAFA4", midDark: "#2E7D6F",
+            deep: "#063F37", onSolid: "#CDEEE7", onSolidBright: "#FFFFFF",
+            bubbleLight: "#D6E4F0", bubbleDark: "#0B8A7A",
+            onBubbleLight: "#1A1C1E", onBubbleDark: "#FFFFFF",
+            onBubbleMutedLight: "#4A5560", onBubbleMutedDark: "#CDEEE7",
+            onBubbleLinkLight: "#075E9E", onBubbleLinkDark: "#FFFFFF"),
         new("green", "Accent_Green",
             solid: "#2E7D5B", ink: "#1B5E43", glow: "#6FD3A8",
             softLight: "#DCEFE3", softDark: "#1F4A35", strongLight: "#B9EBCB", strongDark: "#1F5A3F",
@@ -113,8 +123,8 @@ public sealed class AccentScheme
     /// <summary>The presets, then the phone's own colour (Material You) where it has one.</summary>
     public static IReadOnlyList<AccentScheme> All { get; } = FromSystem() is { } system ? [.. Presets, system] : Presets;
 
-    /// <summary>Until one is picked: the phone's own colour where it has one, green elsewhere.</summary>
-    public static AccentScheme Default { get; } = All.Count > Presets.Length ? All[^1] : Presets[0];
+    /// <summary>Until one is picked: Samsung Messages look.</summary>
+    public static AccentScheme Default { get; } = Presets[0];
 
     public const string SystemId = "system";
 
@@ -232,7 +242,7 @@ public sealed class AccentScheme
 
     private readonly string _solid, _ink, _glow, _deep, _onSolid, _onSolidBright;
     private readonly string _softLight, _softDark, _strongLight, _strongDark, _washLight, _washDark, _midLight, _midDark;
-    private readonly string _bubbleLight, _bubbleDark, _mutedLight, _mutedDark, _linkLight, _linkDark;
+    private readonly string _bubbleLight, _bubbleDark, _mutedLight, _mutedDark, _linkLight, _linkDark, _onBubbleLight, _onBubbleDark;
 
     private AccentScheme(
         string id, string nameKey,
@@ -240,7 +250,10 @@ public sealed class AccentScheme
         string softLight, string softDark, string strongLight, string strongDark,
         string washLight, string washDark, string midLight, string midDark,
         string deep, string onSolid, string onSolidBright,
-        string? bubbleLight = null, string? bubbleDark = null)
+        string? bubbleLight = null, string? bubbleDark = null,
+        string? onBubbleLight = null, string? onBubbleDark = null,
+        string? onBubbleMutedLight = null, string? onBubbleMutedDark = null,
+        string? onBubbleLinkLight = null, string? onBubbleLinkDark = null)
     {
         Id = id;
         NameKey = nameKey;
@@ -265,10 +278,12 @@ public sealed class AccentScheme
         _bubbleLight = bubbleLight ?? strongLight;
         _bubbleDark = bubbleDark ?? glow;
         var (light, dark) = (Parse(_bubbleLight), Parse(_bubbleDark));
-        _mutedLight = Format(Toward(light, BubbleInk, light, MinMuted));
-        _mutedDark = Format(Toward(dark, BubbleInk, dark, MinMuted));
-        _linkLight = Format(Toward(Parse(ink), BubbleInk, light, 4.5));
-        _linkDark = Format(Toward(Parse(ink), BubbleInk, dark, 4.5));
+        _onBubbleLight = onBubbleLight ?? Format(BubbleInk);
+        _onBubbleDark = onBubbleDark ?? Format(BubbleInk);
+        _mutedLight = onBubbleMutedLight ?? Format(Toward(light, BubbleInk, light, MinMuted));
+        _mutedDark = onBubbleMutedDark ?? Format(Toward(dark, BubbleInk, dark, MinMuted));
+        _linkLight = onBubbleLinkLight ?? Format(Toward(Parse(ink), BubbleInk, light, 4.5));
+        _linkDark = onBubbleLinkDark ?? Format(Toward(Parse(ink), BubbleInk, dark, 4.5));
     }
 
     /// <summary>The value stored in the preferences.</summary>
@@ -294,7 +309,7 @@ public sealed class AccentScheme
         AccentRole.OnSolid => _onSolid,
         AccentRole.OnSolidBright => _onSolidBright,
         AccentRole.Bubble => dark ? _bubbleDark : _bubbleLight,
-        AccentRole.OnBubble => Format(BubbleInk),
+        AccentRole.OnBubble => dark ? _onBubbleDark : _onBubbleLight,
         AccentRole.OnBubbleMuted => dark ? _mutedDark : _mutedLight,
         AccentRole.OnBubbleLink => dark ? _linkDark : _linkLight,
         _ => _solid

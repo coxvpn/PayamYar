@@ -87,7 +87,7 @@
                             <Border Grid.Column="0" Classes="tile" Tapped="OnModelTileTapped">
                                 <StackPanel Spacing="8">
                                     <Border Width="32" Height="32" CornerRadius="16" HorizontalAlignment="Left"
-                                            Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1E1F22}">
+                                            Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1C1E}">
                                         <ui:Icon Data="{StaticResource Icon.Shield}" Width="16" Height="16"
                                                  Foreground="{theme:AccentBrush Role=Text}"
                                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -107,7 +107,7 @@
                                 <StackPanel Spacing="8">
                                     <Grid ColumnDefinitions="*,Auto">
                                         <Border Width="32" Height="32" CornerRadius="16" HorizontalAlignment="Left"
-                                                Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1E1F22}">
+                                                Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1C1E}">
                                             <ui:Icon Data="{StaticResource Icon.Chart}" Width="16" Height="16"
                                                      Foreground="{theme:AccentBrush Role=Text}"
                                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -377,7 +377,7 @@
                         BorderThickness="1"
                         BorderBrush="{theme:ThemeBrush Light=#DFE0E1, Dark=#2C2D2F}"
                         CornerRadius="16"
-                        Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1E1F22}"
+                        Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1C1E}"
                         Tapped="OnCreditTapped">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <TextBlock Text="{loc:Translate Settings_CreditMadeWith}" FontSize="14" Foreground="#8A8F98" VerticalAlignment="Center" />

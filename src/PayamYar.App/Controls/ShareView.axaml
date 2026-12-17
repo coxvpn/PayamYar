@@ -7,7 +7,7 @@
              xmlns:ui="clr-namespace:PayamYar.App.Ui"
              xmlns:ti="using:Avalonia.Input.TextInput"
              x:Class="PayamYar.App.Controls.ShareView"
-             Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
+             Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#000000}">
 
     <Grid x:Name="Root" RowDefinitions="Auto,Auto,*" Focusable="True">
 
@@ -49,7 +49,7 @@
                 Grid.RowSpan="2"
                 CornerRadius="28,28,0,0"
                 ClipToBounds="True"
-                Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1E1F22}">
+                Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1C1E}">
             <Grid RowDefinitions="Auto,Auto,*">
                 <Border Grid.Row="0"
                         Margin="16,16,16,8"

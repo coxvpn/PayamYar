@@ -17,7 +17,7 @@ public enum AiReplyError
 }
 
 /// <summary>
-/// One suggested reply from Gemini, in the user's own style, from the last messages of the
+/// Three suggested replies from Gemini, in the user's own style, from the last messages of the
 /// conversation. Called only on an explicit ✨ tap; the result goes into the compose box for
 /// editing and is never sent by itself. JSON is built by hand and read with JsonDocument so
 /// nothing here needs reflection under Native AOT.
@@ -31,12 +31,12 @@ public static class AiReplyService
 
     /// <param name="history">Recent messages oldest-first, already labelled مشتری/من.</param>
     /// <param name="draft">What the user has typed so far, if anything.</param>
-    public static async Task<(string? Text, AiReplyError Error)> SuggestAsync(
+    public static async Task<(IReadOnlyList<string> Texts, AiReplyError Error)> SuggestAsync(
         IReadOnlyList<string> history, string draft, CancellationToken cancellationToken = default)
     {
         LastErrorDetail = null;
         if (!AiReplySettings.IsConfigured)
-            return (null, AiReplyError.NotConfigured);
+            return ([], AiReplyError.NotConfigured);
 
         // A Gemini key is ~39 characters (AIza…; newer auth keys are longer). A much shorter
         // value is some other key pasted by mistake — say so instead of a generic failure.
@@ -44,7 +44,7 @@ public static class AiReplyService
         if (key.Length < 30)
         {
             LastErrorDetail = $"key looks wrong: {key.Length} characters, a Gemini key is about 39";
-            return (null, AiReplyError.BadKey);
+            return ([], AiReplyError.BadKey);
         }
 
         var prompt = BuildPrompt(history, draft, AiReplySettings.Style);
@@ -73,7 +73,7 @@ public static class AiReplyService
                     {
                         LastErrorDetail = DescribeApiError(status, json)
                             + $"\nFallback {fallback}: " + DescribeApiError(retry.Status, retry.Json);
-                        return (null, AiReplyError.Other);
+                        return ([], AiReplyError.Other);
                     }
                 }
             }
@@ -81,7 +81,7 @@ public static class AiReplyService
             if (status is < 200 or >= 300)
             {
                 LastErrorDetail = DescribeApiError(status, json) + $"\nModel: {AiReplySettings.Model}";
-                return (null, status switch
+                return ([], status switch
                 {
                     429 => AiReplyError.Quota,
                     400 or 401 or 403 => AiReplyError.BadKey,
@@ -89,23 +89,23 @@ public static class AiReplyService
                 });
             }
 
-            var text = ExtractText(json)?.Trim().Trim('"');
-            return string.IsNullOrWhiteSpace(text) ? (null, AiReplyError.Empty) : (text, AiReplyError.None);
+            var texts = ParseSuggestions(ExtractText(json));
+            return texts.Count == 0 ? ([], AiReplyError.Empty) : (texts, AiReplyError.None);
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
             LastErrorDetail = "timeout";
-            return (null, AiReplyError.Network);
+            return ([], AiReplyError.Network);
         }
         catch (HttpRequestException ex)
         {
             LastErrorDetail = ex.Message;
-            return (null, AiReplyError.Network);
+            return ([], AiReplyError.Network);
         }
         catch (Exception ex)
         {
             LastErrorDetail = ex.Message;
-            return (null, AiReplyError.Other);
+            return ([], AiReplyError.Other);
         }
     }
 
@@ -186,13 +186,40 @@ public static class AiReplyService
         return $"HTTP {status}";
     }
 
+
+    /// <summary>Splits the model's answer into up to three distinct suggestions.</summary>
+    private static IReadOnlyList<string> ParseSuggestions(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+            return [];
+        var parts = raw.Split(["\n---\n", "\r\n---\r\n", "\n---", "---\n"],
+            StringSplitOptions.RemoveEmptyEntries);
+        var result = new List<string>();
+        foreach (var part in parts)
+        {
+            var text = part.Trim().Trim('"').Trim();
+            // Strip a leading list number if the model added one despite instructions.
+            var i = 0;
+            while (i < text.Length && (char.IsDigit(text[i]) || text[i] is '.' or ')' or '-' or ' '))
+                i++;
+            if (i > 0 && i < text.Length && char.IsDigit(text[0]))
+                text = text[i..].Trim();
+            if (text.Length > 0 && !result.Contains(text))
+                result.Add(text);
+            if (result.Count == 3)
+                break;
+        }
+        return result;
+    }
+
     private static string BuildPrompt(IReadOnlyList<string> history, string draft, string style)
     {
         var sb = new StringBuilder();
         sb.AppendLine("تو دستیار نوشتن پیامک یک فروشنده‌ای. متن گفتگوی زیر بین «مشتری» و «من» (فروشنده) است.");
-        sb.AppendLine("فقط یک پیام پاسخ پیشنهادی بنویس که «من» برای مشتری بفرستم:");
+        sb.AppendLine("دقیقاً سه پیام پاسخ پیشنهادی متفاوت بنویس که «من» برای مشتری بفرستم؛ هر سه در همان لحن خودم ولی با بیان و زاویه متفاوت (مثلاً یکی کوتاه، یکی کامل‌تر، یکی گرم‌تر):");
+        sb.AppendLine("- هر پیشنهاد را فقط با یک خط جدا کن که دقیقاً سه خط تیره باشد: ---");
         sb.AppendLine("- به همان زبان و لحن و سبک پیام‌های قبلی «من» در همین گفتگو بنویس؛ کوتاه و پیامکی، مثل خودم.");
-        sb.AppendLine("- فقط متن پیام را بنویس؛ بدون توضیح، بدون مقدمه، بدون گیومه.");
+        sb.AppendLine("- فقط متن سه پیام را بنویس؛ بدون شماره، بدون توضیح، بدون مقدمه، بدون گیومه.");
         sb.AppendLine("- قیمت، تعهد یا قولی که در گفتگو نیامده از خودت نساز؛ اگر لازم بود کلی و بدون عدد جواب بده.");
         if (!string.IsNullOrWhiteSpace(style))
             sb.AppendLine("- دستور سبک من: " + style.Trim());

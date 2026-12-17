@@ -18,7 +18,7 @@
                     BorderThickness="1"
                     BorderBrush="{theme:ThemeBrush Light=#E3E5E8, Dark=#2A2E35}"
                     CornerRadius="12"
-                    Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1F24}"
+                    Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1C1E}"
                     BoxShadow="0 6 16 0 #40000000"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top">
@@ -100,7 +100,7 @@
                     BorderThickness="1"
                     BorderBrush="{theme:ThemeBrush Light=#E3E5E8, Dark=#2A2E35}"
                     CornerRadius="14"
-                    Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1F24}"
+                    Background="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1C1E}"
                     BoxShadow="0 6 16 0 #40000000"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top">

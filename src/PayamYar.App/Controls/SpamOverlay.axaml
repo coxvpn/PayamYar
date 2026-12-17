@@ -11,7 +11,7 @@
         <Style Selector="Border.card">
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="BorderBrush" Value="{theme:ThemeBrush Light=#E3E5E8, Dark=#2A2E35}" />
-            <Setter Property="Background" Value="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1F24}" />
+            <Setter Property="Background" Value="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1C1E}" />
             <Setter Property="CornerRadius" Value="22" />
             <Setter Property="BoxShadow" Value="0 8 24 0 #40000000" />
             <Setter Property="IsVisible" Value="False" />

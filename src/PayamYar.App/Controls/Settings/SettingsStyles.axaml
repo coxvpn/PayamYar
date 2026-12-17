@@ -7,7 +7,7 @@
     <!-- Included once, by the Settings tab: the screens are built inside it and inherit these. -->
 
     <Style Selector="Grid.screen">
-        <Setter Property="Background" Value="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}" />
+        <Setter Property="Background" Value="{theme:ThemeBrush Light=#F1F3F4, Dark=#000000}" />
     </Style>
 
     <Style Selector="TextBlock.screenTitle">
@@ -39,7 +39,7 @@
         <Setter Property="Margin" Value="16,0" />
         <Setter Property="Padding" Value="0,4" />
         <Setter Property="CornerRadius" Value="22" />
-        <Setter Property="Background" Value="{theme:ThemeBrush Light=#FFFFFF, Dark=#1E1F22}" />
+        <Setter Property="Background" Value="{theme:ThemeBrush Light=#FFFFFF, Dark=#1C1C1E}" />
     </Style>
 
     <Style Selector="Border.tile">
@@ -238,7 +238,7 @@
         <Setter Property="Foreground" Value="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" />
     </Style>
     <Style Selector="Border.segment.on TextBlock.segmentTitle">
-        <Setter Property="Foreground" Value="{theme:ThemeBrush Light=#FFFFFF, Dark=#121212}" />
+        <Setter Property="Foreground" Value="{theme:ThemeBrush Light=#FFFFFF, Dark=#000000}" />
     </Style>
 
     <Style Selector="Border.segment TextBlock.segmentHint">

@@ -6,8 +6,8 @@ using PayamYar.App.Ui;
 namespace PayamYar.App.Controls;
 
 // AI reply suggestion: the ✨ button beside the compose box sends the last
-// messages of this conversation to Gemini only when tapped, and puts the suggested reply in
-// the box for editing. It never sends a message by itself.
+// messages of this conversation to Gemini only when tapped, offers three suggested replies,
+// and puts the chosen one in the box for editing. It never sends a message by itself.
 public partial class ChatView
 {
     private bool _aiBusy;
@@ -42,12 +42,19 @@ public partial class ChatView
         AiButton.Opacity = 0.5;
         try
         {
-            var (text, error) = await AiReplyService.SuggestAsync(history, vm.Draft ?? string.Empty);
-            if (text is not null)
+            var (texts, error) = await AiReplyService.SuggestAsync(history, vm.Draft ?? string.Empty);
+            if (texts.Count > 0)
             {
-                vm.Draft = text;
-                MessageEntry.Focus();
-                MessageEntry.CaretIndex = text.Length;
+                var cancel = loc["Chat_Cancel"];
+                var chosen = texts.Count == 1
+                    ? texts[0]
+                    : await Dialogs.ActionSheetAsync(loc["Chat_AiChoose"], cancel, null, texts.ToArray());
+                if (chosen is not null && chosen != cancel)
+                {
+                    vm.Draft = chosen;
+                    MessageEntry.Focus();
+                    MessageEntry.CaretIndex = chosen.Length;
+                }
             }
             else
             {

@@ -73,9 +73,6 @@ public static class RichText
         var bestDistance = TouchSlop * TouchSlop;
         foreach (var span in links)
         {
-            // A number in bold is only a number: there is nothing to do with it.
-            if (span.Kind == LinkKind.Number)
-                continue;
 
             foreach (var rect in layout.HitTestTextRange(span.Start, span.Length))
             {
@@ -122,9 +119,9 @@ public static class RichText
             var run = new Run(text.Substring(span.Start, span.Length));
             if (span.Kind is LinkKind.Number or LinkKind.Code)
             {
-                // Numbers and codes stand out in weight; a code also in colour, and a tap on it offers to copy it.
                 if (emphasis)
                     run.FontFamily = AppFonts.MessageBold;
+                run.TextDecorations = TextDecorations.Underline;
                 if (span.Kind == LinkKind.Code)
                     run.Foreground = linkBrush;
             }

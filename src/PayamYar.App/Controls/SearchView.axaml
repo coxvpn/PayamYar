@@ -31,7 +31,7 @@
     <Grid x:Name="Root"
           RowDefinitions="Auto,*"
           Focusable="True"
-          Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
+          Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#000000}">
 
         <!-- Top header bar; the bottom border is the divider -->
         <Border Grid.Row="0"
@@ -348,7 +348,7 @@
                     Padding="16,8,16,9"
                     BorderThickness="0,0,0,1"
                     BorderBrush="{theme:ThemeBrush Light=#EBEBEC, Dark=#1F2021}"
-                    Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
+                    Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#000000}">
                 <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
 
                     <ScrollViewer Grid.Column="0"
@@ -603,7 +603,7 @@
                     Padding="16,10,16,9"
                     BorderThickness="0,0,0,1"
                     BorderBrush="{theme:ThemeBrush Light=#EBEBEC, Dark=#1F2021}"
-                    Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
+                    Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#000000}">
                 <TextBlock Text="{Binding FoundCountText}"
                            FontSize="12"
                            Foreground="{theme:ThemeBrush Light=#74787D, Dark=#8A8F98}"
@@ -713,7 +713,7 @@
         <Grid x:Name="SkeletonOverlay"
               Grid.Row="1"
               IsVisible="{Binding ShowSkeleton}"
-              Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#121212}">
+              Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#000000}">
             <Panel x:Name="SkeletonRowsHost" VerticalAlignment="Top">
 
                 <!-- Chat results: avatar + two lines -->

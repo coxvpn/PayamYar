@@ -2142,4 +2142,22 @@
   <data name="Chat_AiFailed" xml:space="preserve">
     <value>پیشنهاد هوش مصنوعی انجام نشد</value>
   </data>
+  <data name="Chat_AiChoose" xml:space="preserve">
+    <value>یکی از سه پیشنهاد را انتخاب کن</value>
+  </data>
+  <data name="Chat_CopyName" xml:space="preserve">
+    <value>کپی نام</value>
+  </data>
+  <data name="Chat_CopyNumber" xml:space="preserve">
+    <value>کپی شماره</value>
+  </data>
+  <data name="Chat_CopyNameNumber" xml:space="preserve">
+    <value>کپی نام و شماره</value>
+  </data>
+  <data name="Chat_CopyUsername" xml:space="preserve">
+    <value>کپی نام کاربری</value>
+  </data>
+  <data name="Accent_Samsung" xml:space="preserve">
+    <value>سامسونگ</value>
+  </data>
 </root>
