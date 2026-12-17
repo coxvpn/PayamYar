@@ -2076,4 +2076,70 @@
   <data name="Search_RemoveFrequent" xml:space="preserve">
     <value>Remove from frequent</value>
   </data>
+  <data name="Chat_Copied" xml:space="preserve">
+    <value>Copied to clipboard</value>
+  </data>
+  <data name="Settings_Ai" xml:space="preserve">
+    <value>AI suggestion</value>
+  </data>
+  <data name="Settings_AiHint" xml:space="preserve">
+    <value>Suggested reply with the ✨ button in chat</value>
+  </data>
+  <data name="Settings_AiCardTitle" xml:space="preserve">
+    <value>A reply in your own style</value>
+  </data>
+  <data name="Settings_AiCardText" xml:space="preserve">
+    <value>Tap ✨ in a chat; a suggested reply is written into the compose box from your previous messages, for you to edit and send yourself. Only on tap are the last messages of that chat sent to Gemini.</value>
+  </data>
+  <data name="Settings_AiEnabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Settings_AiEnabledHint" xml:space="preserve">
+    <value>Show the ✨ button beside the compose box</value>
+  </data>
+  <data name="Settings_AiKey" xml:space="preserve">
+    <value>Gemini API key</value>
+  </data>
+  <data name="Settings_AiKeyHint" xml:space="preserve">
+    <value>Enter the key here</value>
+  </data>
+  <data name="Settings_AiKeyNote" xml:space="preserve">
+    <value>Get a free key from Google AI Studio and enter it only here; it stays on this phone and is not in the backup file.</value>
+  </data>
+  <data name="Settings_AiModel" xml:space="preserve">
+    <value>Model name</value>
+  </data>
+  <data name="Settings_AiStyle" xml:space="preserve">
+    <value>Style instruction (optional)</value>
+  </data>
+  <data name="Settings_AiStyleHint" xml:space="preserve">
+    <value>e.g. short and friendly, no emoji</value>
+  </data>
+  <data name="Settings_AiStyleNote" xml:space="preserve">
+    <value>Added to every request; left empty, the style still comes from your previous messages.</value>
+  </data>
+  <data name="Chat_AiSuggest" xml:space="preserve">
+    <value>Suggest a reply with AI</value>
+  </data>
+  <data name="Chat_AiNotConfigured" xml:space="preserve">
+    <value>First enable AI suggestion in Settings and enter your Gemini key</value>
+  </data>
+  <data name="Chat_AiNoHistory" xml:space="preserve">
+    <value>No messages in this conversation yet</value>
+  </data>
+  <data name="Chat_AiNetwork" xml:space="preserve">
+    <value>No internet or Gemini connection</value>
+  </data>
+  <data name="Chat_AiQuota" xml:space="preserve">
+    <value>Gemini free quota is used up; try again later</value>
+  </data>
+  <data name="Chat_AiBadKey" xml:space="preserve">
+    <value>Gemini key or model name is not right</value>
+  </data>
+  <data name="Chat_AiEmpty" xml:space="preserve">
+    <value>No suggestion came back; try again</value>
+  </data>
+  <data name="Chat_AiFailed" xml:space="preserve">
+    <value>AI suggestion failed</value>
+  </data>
 </root>

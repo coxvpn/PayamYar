@@ -198,6 +198,7 @@ public partial class ChatView : UserControl
         vm.ResetForOpen();
         vm.Thread = thread;
         RefreshBlocked();
+        RefreshAiButton();
         RefreshHeaderMute(thread.ThreadId);
         ApplyWallpaper(thread.ThreadId);
         vm.SafeDispatcher = SafePrependItems;
@@ -983,6 +984,10 @@ public partial class ChatView : UserControl
         ContextActionMenu.HorizontalAlignment = side;
 
         CopyUrlActionRow.IsVisible = msg.HasUrl;
+        var usernames = ExtractUsernamesForCopy(msg.RawBody);
+        CopyUsernameActionRow.IsVisible = usernames.Count > 0;
+        if (usernames.Count > 0)
+            CopyUsernameLabel.Text = $"{LocalizationManager.Instance["Chat_CopyUsername"]}: {string.Join(", ", usernames)}";
         MenuReportRow.IsVisible = !msg.IsOutgoing;
 
         // A message still in the send delay is not stored yet: only copying makes sense.
@@ -1162,6 +1167,42 @@ public partial class ChatView : UserControl
         {
             await Clipboard.Default.SetTextAsync(_targetMessage.Link);
             TriggerHaptic();
+        }
+        await DismissSelectionOverlayAsync();
+    }
+
+
+    // Usernames in a message, for one-tap copy: labelled ones always, a lone Latin token with a digit/underscore too.
+    private static List<string> ExtractUsernamesForCopy(string? text)
+    {
+        var found = new List<string>();
+        if (string.IsNullOrWhiteSpace(text)) return found;
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(
+                     text, @"(?:نام کاربری|یوزر(?:نیم)?|username|user)\s*[:：]?\s*([A-Za-z][A-Za-z0-9_.-]{2,})",
+                     System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+            if (!found.Contains(m.Groups[1].Value)) found.Add(m.Groups[1].Value);
+        if (found.Count == 0)
+        {
+            var candidates = System.Text.RegularExpressions.Regex.Matches(text, @"(?<![A-Za-z0-9_@.])[A-Za-z][A-Za-z0-9_]{3,}(?![A-Za-z0-9_])")
+                .Select(m => m.Value)
+                .Where(v => v.Any(char.IsDigit) || v.Contains('_'))
+                .Distinct().ToList();
+            if (candidates.Count <= 4) found.AddRange(candidates);
+        }
+        return found.Take(4).ToList();
+    }
+
+    private async void OnCopyUsernameTapped(object? sender, TappedEventArgs e)
+    {
+        if (_targetMessage is not null)
+        {
+            var usernames = ExtractUsernamesForCopy(_targetMessage.RawBody);
+            if (usernames.Count > 0)
+            {
+                await Clipboard.Default.SetTextAsync(string.Join(", ", usernames));
+                TriggerHaptic();
+                Toast.Show(string.Format(LocalizationManager.Instance["Chat_Copied"], string.Join(", ", usernames)));
+            }
         }
         await DismissSelectionOverlayAsync();
     }

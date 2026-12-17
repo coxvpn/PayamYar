@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using PayamYar.App.Localization;
 using PayamYar.App.Platforms.Android;
+using PayamYar.App.Services;
 using PayamYar.App.Ui;
 using PayamYar.App.ViewModels;
 using PayamYar.Core.Services;
@@ -117,6 +118,39 @@ public partial class ChatView
         var address = PhoneNumberNormalizer.ToSendAddress(vm.Thread.Phone);
         MenuBlockRow.IsVisible = _blocked is not null && !string.IsNullOrWhiteSpace(address);
         MenuBlockLabel.Text = loc[_blocked?.IsBlocked(address) == true ? "Profile_Unblock" : "Profile_Block"];
+    }
+
+
+    // Quick copy: customer name/tag (vp/vpn suffix stripped), number, or both — one tap from the chat menu.
+    private string CustomerNameForCopy()
+    {
+        if (Vm is not { } vm) return string.Empty;
+        var name = (vm.Thread.Tag ?? NumberAliases.Get(vm.Thread.Phone) ?? vm.Thread.Name ?? string.Empty).Trim();
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
+        while (parts.Count > 1 && parts[^1].ToLowerInvariant() is "vp" or "vpn" or "وی‌پی‌ان")
+            parts.RemoveAt(parts.Count - 1);
+        return string.Join(' ', parts);
+    }
+
+    private async void CopyQuick(string text)
+    {
+        HeaderMenuOverlay.IsVisible = false;
+        if (string.IsNullOrWhiteSpace(text)) return;
+        await Clipboard.Default.SetTextAsync(text);
+        TriggerHaptic();
+        Toast.Show(string.Format(LocalizationManager.Instance["Chat_Copied"], text));
+    }
+
+    private void OnMenuCopyNameTapped(object? sender, TappedEventArgs e) => CopyQuick(CustomerNameForCopy());
+
+    private void OnMenuCopyNumberTapped(object? sender, TappedEventArgs e) =>
+        CopyQuick(Vm is { } vm ? PhoneNumberNormalizer.ToSendAddress(vm.Thread.Phone) : string.Empty);
+
+    private void OnMenuCopyNameNumberTapped(object? sender, TappedEventArgs e)
+    {
+        var name = CustomerNameForCopy();
+        var number = Vm is { } vm ? PhoneNumberNormalizer.ToSendAddress(vm.Thread.Phone) : string.Empty;
+        CopyQuick(string.IsNullOrWhiteSpace(name) ? number : $"{name} {number}".Trim());
     }
 
     private void OnMenuDetailsTapped(object? sender, TappedEventArgs e)

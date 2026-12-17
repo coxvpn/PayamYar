@@ -973,6 +973,16 @@
                         </Border>
                         <Border CornerRadius="20" Padding="16,9"
                                 Background="{theme:AccentBrush Role=Soft}"
+                                Tapped="OnMenuCopyNameTapped">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ui:Icon Data="{StaticResource Icon.Copy}" Width="18" Height="18"
+                                         VerticalAlignment="Center" Foreground="{theme:AccentBrush Role=Text}" />
+                                <TextBlock Text="{loc:Translate Chat_CopyName}" FontSize="14" VerticalAlignment="Center"
+                                           Foreground="{theme:AccentBrush Role=Text}" />
+                            </StackPanel>
+                        </Border>
+                        <Border CornerRadius="20" Padding="16,9"
+                                Background="{theme:AccentBrush Role=Soft}"
                                 Tapped="OnHeaderTapped">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <ui:Icon Data="{StaticResource Icon.Info}" Width="18" Height="18"
@@ -1216,7 +1226,7 @@
                             Background="{theme:ThemeBrush Light=#DFE3E8, Dark=#1C1F24}"
                             VerticalAlignment="Center"
                             Tapped="OnInputBarTapped">
-                        <Grid ColumnDefinitions="*,Auto">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
                             <TextBox x:Name="MessageEntry"
                                      Classes="plain"
                                      VerticalAlignment="Center"
@@ -1230,9 +1240,26 @@
                                      TextWrapping="Wrap"
                                      MaxHeight="100"
                                      ScrollViewer.VerticalScrollBarVisibility="Hidden" />
+                            <!-- AI reply suggestion: fills the box, never sends -->
+                            <Border x:Name="AiButton"
+                                    Grid.Column="1"
+                                    Width="36" Height="36"
+                                    Margin="4,0,0,4"
+                                    CornerRadius="18"
+                                    Background="Transparent"
+                                    VerticalAlignment="Bottom"
+                                    IsVisible="False"
+                                    AutomationProperties.Name="{loc:Translate Chat_AiSuggest}"
+                                    Tapped="OnAiTapped">
+                                <TextBlock x:Name="AiButtonLabel"
+                                           Text="✨"
+                                           FontSize="18"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
                             <!-- Opens the emoji panel in place of the keyboard; at the end of the pill, on the last line as the text grows -->
                             <Border x:Name="EmojiButton"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Width="36" Height="36"
                                     Margin="4,0,0,4"
                                     CornerRadius="18"
@@ -1335,6 +1362,24 @@
                     VerticalAlignment="Top"
                     Tapped="OnMenuTapEater">
                 <StackPanel>
+                    <Border Padding="12,11" Background="Transparent" Tapped="OnMenuCopyNameTapped">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <ui:Icon Grid.Column="0" Data="{StaticResource Icon.Copy}" Width="18" Height="18" VerticalAlignment="Center" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" />
+                            <TextBlock Grid.Column="1" Text="{loc:Translate Chat_CopyName}" FontSize="13" FontFamily="{x:Static app:AppFonts.Bold}" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Padding="12,11" Background="Transparent" Tapped="OnMenuCopyNumberTapped">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <ui:Icon Grid.Column="0" Data="{StaticResource Icon.Copy}" Width="18" Height="18" VerticalAlignment="Center" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" />
+                            <TextBlock Grid.Column="1" Text="{loc:Translate Chat_CopyNumber}" FontSize="13" FontFamily="{x:Static app:AppFonts.Bold}" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Padding="12,11" Background="Transparent" Tapped="OnMenuCopyNameNumberTapped">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <ui:Icon Grid.Column="0" Data="{StaticResource Icon.Copy}" Width="18" Height="18" VerticalAlignment="Center" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" />
+                            <TextBlock Grid.Column="1" Text="{loc:Translate Chat_CopyNameNumber}" FontSize="13" FontFamily="{x:Static app:AppFonts.Bold}" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
                     <Border Padding="12,11"
                             Background="Transparent"
                             Tapped="OnMenuSearchTapped">
@@ -1525,6 +1570,20 @@
                                                Foreground="{StaticResource PrimaryBrush}"
                                                VerticalAlignment="Center" />
                                 </Border>
+                            </Grid>
+
+                            <Grid x:Name="CopyUsernameActionRow"
+                                  ColumnDefinitions="10,Auto,10,*,10"
+                                  RowDefinitions="8,Auto,8"
+                                  Background="Transparent"
+                                  IsVisible="False"
+                                  Tapped="OnCopyUsernameTapped">
+                                <ui:Icon Grid.Row="1" Grid.Column="1" Data="{StaticResource Icon.Copy}" Width="18" Height="18" VerticalAlignment="Center" Foreground="{StaticResource PrimaryBrush}" />
+                                <TextBlock x:Name="CopyUsernameLabel" Grid.Row="1" Grid.Column="3"
+                                           FontSize="13"
+                                           FontFamily="{x:Static app:AppFonts.Bold}"
+                                           Foreground="{StaticResource PrimaryBrush}"
+                                           VerticalAlignment="Center" />
                             </Grid>
 
                             <!-- Copy Text -->

@@ -1,0 +1,90 @@
+<settings:SettingsScreen xmlns="https://github.com/avaloniaui"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:loc="clr-namespace:PayamYar.App.Localization"
+                         xmlns:theme="clr-namespace:PayamYar.App.Theming"
+                         xmlns:ui="clr-namespace:PayamYar.App.Ui"
+                         xmlns:settings="clr-namespace:PayamYar.App.Controls.Settings"
+                         x:Class="PayamYar.App.Controls.Settings.AiSettingsScreen">
+    <Grid Classes="screen" RowDefinitions="Auto,*">
+        <settings:SettingsHeader Title="{loc:Translate Settings_Ai}" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+            <StackPanel Margin="0,4,0,24">
+                <Border Classes="card" Padding="16" Background="{theme:AccentBrush Role=Wash}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border Classes="badge" Background="{theme:ThemeBrush Light=#F1F3F4, Dark=#1E1F22}">
+                            <TextBlock Text="✨" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                            <TextBlock Text="{loc:Translate Settings_AiCardTitle}" Classes="rowTitle" />
+                            <TextBlock Text="{loc:Translate Settings_AiCardText}" Classes="note" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Classes="card">
+                    <Border Classes="row">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                            <Border Classes="badge">
+                                <TextBlock Text="✨" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+                                <TextBlock Text="{loc:Translate Settings_AiEnabled}" Classes="rowTitle" />
+                                <TextBlock Text="{loc:Translate Settings_AiEnabledHint}" Classes="rowSubtitle" />
+                            </StackPanel>
+                            <ToggleButton x:Name="EnabledSwitch" Grid.Column="2" Classes="setting"
+                                          IsCheckedChanged="OnEnabledToggled" />
+                        </Grid>
+                    </Border>
+                </Border>
+
+                <TextBlock Text="{settings:UpperTranslate Settings_AiKey}" Classes="sectionTitle" />
+                <Border Classes="card">
+                    <Border Padding="16,4">
+                        <TextBox x:Name="KeyBox"
+                                 Classes="plain"
+                                 PasswordChar="●"
+                                 PlaceholderText="{loc:Translate Settings_AiKeyHint}"
+                                 PlaceholderForeground="#8A8F98"
+                                 Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}"
+                                 FontSize="14"
+                                 Padding="0,12"
+                                 TextChanged="OnKeyChanged" />
+                    </Border>
+                </Border>
+                <TextBlock Text="{loc:Translate Settings_AiKeyNote}" Classes="note" Margin="26,8,26,0" />
+
+                <TextBlock Text="{settings:UpperTranslate Settings_AiModel}" Classes="sectionTitle" />
+                <Border Classes="card">
+                    <Border Padding="16,4">
+                        <TextBox x:Name="ModelBox"
+                                 Classes="plain"
+                                 PlaceholderText="gemini-2.5-flash"
+                                 PlaceholderForeground="#8A8F98"
+                                 Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}"
+                                 FontSize="14"
+                                 Padding="0,12"
+                                 TextChanged="OnModelChanged" />
+                    </Border>
+                </Border>
+
+                <TextBlock Text="{settings:UpperTranslate Settings_AiStyle}" Classes="sectionTitle" />
+                <Border Classes="card">
+                    <Border Padding="16,4">
+                        <TextBox x:Name="StyleBox"
+                                 Classes="plain"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 PlaceholderText="{loc:Translate Settings_AiStyleHint}"
+                                 PlaceholderForeground="#8A8F98"
+                                 Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}"
+                                 FontSize="15"
+                                 Padding="0,12"
+                                 TextChanged="OnStyleChanged" />
+                    </Border>
+                </Border>
+                <TextBlock Text="{loc:Translate Settings_AiStyleNote}" Classes="note" Margin="26,8,26,0" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</settings:SettingsScreen>

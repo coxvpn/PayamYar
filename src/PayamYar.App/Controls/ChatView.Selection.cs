@@ -21,15 +21,15 @@ public partial class ChatView
 {
     private const char ZeroWidthNonJoiner = (char)0x200C;
 
-    // Blue on both kinds of bubble, in the light and the dark theme: the accent at a low alpha, or a dark veil, was
-    // invisible on the dark bubbles. The text stays readable under it (about half opaque on an incoming bubble, a bit
-    // more on the coloured outgoing one).
+    // Amber on both kinds of bubble, in the light and the dark theme: a blue highlight vanished
+    // on the blue outgoing bubble (and on accent-tinted incoming ones), so the selection was
+    // invisible. Amber contrasts with every bubble colour and the text stays readable under it.
     // Room round the selected text for the touch handles (see PlaceSelectionBox), in DIPs.
     private const double HandleRoom = 18;
     private const double HandleRoomBelow = 24;
 
-    private static readonly IBrush OutgoingSelection = Palette.Brush("#B03B82F6");
-    private static readonly IBrush IncomingSelection = Palette.Brush("#803B82F6");
+    private static readonly IBrush OutgoingSelection = Palette.Brush("#CCFFB020");
+    private static readonly IBrush IncomingSelection = Palette.Brush("#B3FFB020");
 
     private const double TapSlop = 12;
 

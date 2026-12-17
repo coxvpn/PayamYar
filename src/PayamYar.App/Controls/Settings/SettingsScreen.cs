@@ -19,6 +19,7 @@ public enum SettingsScreenKind
     Folders,
     FolderEdit,
     Codes,
+    Ai,
     Appearance,
     Privacy,
     About,

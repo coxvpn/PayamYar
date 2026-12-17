@@ -2076,4 +2076,70 @@
   <data name="Search_RemoveFrequent" xml:space="preserve">
     <value>حذف از پرتکرارها</value>
   </data>
+  <data name="Chat_Copied" xml:space="preserve">
+    <value>در حافظه کپی شد</value>
+  </data>
+  <data name="Settings_Ai" xml:space="preserve">
+    <value>پیشنهاد هوش مصنوعی</value>
+  </data>
+  <data name="Settings_AiHint" xml:space="preserve">
+    <value>پاسخ پیشنهادی با دکمه ✨ در گفتگو</value>
+  </data>
+  <data name="Settings_AiCardTitle" xml:space="preserve">
+    <value>پاسخ به سبک خودت</value>
+  </data>
+  <data name="Settings_AiCardText" xml:space="preserve">
+    <value>در گفتگو دکمه ✨ را بزن؛ از روی پیام‌های قبلی‌ات یک پاسخ پیشنهادی در کادر پیام نوشته می‌شود تا ویرایش و خودت ارسال کنی. فقط با زدن دکمه، آخرین پیام‌های همان گفتگو برای Gemini فرستاده می‌شود.</value>
+  </data>
+  <data name="Settings_AiEnabled" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="Settings_AiEnabledHint" xml:space="preserve">
+    <value>دکمه ✨ کنار کادر پیام دیده شود</value>
+  </data>
+  <data name="Settings_AiKey" xml:space="preserve">
+    <value>کلید Gemini API</value>
+  </data>
+  <data name="Settings_AiKeyHint" xml:space="preserve">
+    <value>کلید را اینجا وارد کن</value>
+  </data>
+  <data name="Settings_AiKeyNote" xml:space="preserve">
+    <value>کلید رایگان را از Google AI Studio بگیر و فقط همین‌جا وارد کن؛ روی گوشی می‌ماند و در فایل پشتیبان نمی‌آید.</value>
+  </data>
+  <data name="Settings_AiModel" xml:space="preserve">
+    <value>نام مدل</value>
+  </data>
+  <data name="Settings_AiStyle" xml:space="preserve">
+    <value>دستور سبک (اختیاری)</value>
+  </data>
+  <data name="Settings_AiStyleHint" xml:space="preserve">
+    <value>مثلاً: کوتاه و خودمانی، بدون ایموجی</value>
+  </data>
+  <data name="Settings_AiStyleNote" xml:space="preserve">
+    <value>این دستور به هر درخواست اضافه می‌شود؛ خالی بماند هم سبک از پیام‌های قبلی‌ات گرفته می‌شود.</value>
+  </data>
+  <data name="Chat_AiSuggest" xml:space="preserve">
+    <value>پیشنهاد پاسخ با هوش مصنوعی</value>
+  </data>
+  <data name="Chat_AiNotConfigured" xml:space="preserve">
+    <value>اول در تنظیمات، پیشنهاد هوش مصنوعی را روشن کن و کلید Gemini را وارد کن</value>
+  </data>
+  <data name="Chat_AiNoHistory" xml:space="preserve">
+    <value>هنوز پیامی در این گفتگو نیست</value>
+  </data>
+  <data name="Chat_AiNetwork" xml:space="preserve">
+    <value>اینترنت یا اتصال به Gemini برقرار نشد</value>
+  </data>
+  <data name="Chat_AiQuota" xml:space="preserve">
+    <value>سهمیه رایگان Gemini تمام شده؛ بعداً دوباره تلاش کن</value>
+  </data>
+  <data name="Chat_AiBadKey" xml:space="preserve">
+    <value>کلید یا نام مدل Gemini درست نیست</value>
+  </data>
+  <data name="Chat_AiEmpty" xml:space="preserve">
+    <value>پیشنهادی برنگشت؛ دوباره تلاش کن</value>
+  </data>
+  <data name="Chat_AiFailed" xml:space="preserve">
+    <value>پیشنهاد هوش مصنوعی انجام نشد</value>
+  </data>
 </root>

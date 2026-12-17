@@ -32,6 +32,9 @@ PayamYar does not run background telemetry or tracking. Network access (`INTERNE
 - **What is sent:** Phone numbers and web links are stripped automatically before the preview is shown, and you can edit or delete any personal details (such as names, OTP codes, or addresses) before tapping send. Only the edited message text and its label (`spam` or `ham`) are sent over HTTPS to a Google Form connected to the open-source [sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset) project.
 - **What is not sent:** PayamYar does not attach your phone number, sender address, contacts, account info, or device advertising/hardware IDs to a report.
 
+### AI Reply Suggestion (optional, off by default)
+- Only if you enable it in Settings and enter your own Gemini API key. Only when you tap the ✨ button in a conversation are the last messages of that conversation sent to Google's Gemini service to draft a suggested reply; the suggestion is never sent automatically, and the key stays on your phone and is not in the backup file.
+
 ### Spam Detection Model Updates
 - **When it happens:** Periodically (or when you tap to check in Settings) to check for newer public spam classification models.
 - **What happens:** The app fetches the public `manifest-linear.json` and model file over HTTPS from the public GitHub repository [MahdiyarGHD/sms-spam-dataset](https://github.com/MahdiyarGHD/sms-spam-dataset). No SMS contents, contacts, or user identifiers are uploaded.

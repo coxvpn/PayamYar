@@ -180,6 +180,7 @@ public partial class SettingsPage : UserControl
             SettingsScreenKind.Folders => new FoldersSettingsScreen(),
             SettingsScreenKind.FolderEdit => new FolderEditScreen(),
             SettingsScreenKind.Codes => new CodesSettingsScreen(),
+            SettingsScreenKind.Ai => new AiSettingsScreen(),
             SettingsScreenKind.Appearance => new AppearanceSettingsScreen(),
             SettingsScreenKind.Privacy => new PrivacySettingsScreen(),
             SettingsScreenKind.About => new AboutSettingsScreen(),
@@ -290,6 +291,8 @@ public partial class SettingsPage : UserControl
     private void OnFoldersTapped(object? sender, TappedEventArgs e) => Open(SettingsScreenKind.Folders);
 
     private void OnCodesTapped(object? sender, TappedEventArgs e) => Open(SettingsScreenKind.Codes);
+
+    private void OnAiTapped(object? sender, TappedEventArgs e) => Open(SettingsScreenKind.Ai);
 
     private void OnAppearanceTapped(object? sender, TappedEventArgs e) => Open(SettingsScreenKind.Appearance);
 

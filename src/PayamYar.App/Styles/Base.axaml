@@ -28,7 +28,9 @@
         <Setter Property="ui:TextMenu.Enabled" Value="True" />
         <Setter Property="ui:SelectionDragScroll.Enabled" Value="True" />
         <Setter Property="SelectionForegroundBrush" Value="{x:Null}" />
-        <Setter Property="SelectionBrush" Value="{theme:AccentBrush Role=Solid, Alpha=80}" />
+        <!-- Amber, not the accent: an accent-coloured highlight vanished on accent-tinted
+             surfaces. Amber contrasts in both themes and the text stays readable under it. -->
+        <Setter Property="SelectionBrush" Value="#99FFB020" />
     </Style>
     <Style Selector="FlyoutPresenter.textmenu">
         <Setter Property="Background" Value="Transparent" />
