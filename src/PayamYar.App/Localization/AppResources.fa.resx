@@ -2076,9 +2076,6 @@
   <data name="Search_RemoveFrequent" xml:space="preserve">
     <value>حذف از پرتکرارها</value>
   </data>
-  <data name="Chat_Copied" xml:space="preserve">
-    <value>در حافظه کپی شد</value>
-  </data>
   <data name="Settings_Ai" xml:space="preserve">
     <value>پیشنهاد هوش مصنوعی</value>
   </data>

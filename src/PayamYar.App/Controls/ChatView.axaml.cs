@@ -798,7 +798,7 @@ public partial class ChatView : UserControl
             TriggerHaptic(global::Android.Views.FeedbackConstants.LongPress);
 
             // Long-press on a link/number copies just it; elsewhere the selection menu (text selection) as before.
-            if (message.HasLink && LinkAt(e.Source as Visual, v => e.GetPosition(v), message) is { } link)
+            if (message.HasLink && LinkAt(e.Source as Visual, v => this.TranslatePoint(_lastPressPoint, v) ?? default, message) is { } link)
             {
                 var target = TextLinker.Target(message.Body, link.Span);
                 _ = Clipboard.Default.SetTextAsync(target);

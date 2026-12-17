@@ -2076,9 +2076,6 @@
   <data name="Search_RemoveFrequent" xml:space="preserve">
     <value>Remove from frequent</value>
   </data>
-  <data name="Chat_Copied" xml:space="preserve">
-    <value>Copied to clipboard</value>
-  </data>
   <data name="Settings_Ai" xml:space="preserve">
     <value>AI suggestion</value>
   </data>
