@@ -1001,7 +1001,7 @@ public partial class ChatView : UserControl
             else
             {
                 ElevatedBubbleBorder.Background = ChatMessage.IncomingBubbleBg;
-                ElevatedBubbleBody.Foreground = isDark ? Palette.Brush("#E8EAED") : Palette.Brush("#1B1E24");
+                ElevatedBubbleBody.Foreground = Palette.Pick("#1B1E24", "#E8EAED");
             }
         }
 
@@ -1124,7 +1124,7 @@ public partial class ChatView : UserControl
         if (!show)
             return;
 
-        var ink = ThemeState.IsDark ? Palette.Brush("#E8EAED") : Palette.Brush("#1B1E24");
+        var ink = Palette.Pick("#1B1E24", "#E8EAED");
         foreach (var text in QuickReplies.All())
         {
             var row = new Border
