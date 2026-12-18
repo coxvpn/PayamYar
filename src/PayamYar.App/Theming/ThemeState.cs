@@ -83,7 +83,20 @@ public static class Palette
         }
     }
 
-    public static IImmutableBrush Pick(string light, string dark) => Brush(ThemeState.IsDark ? dark : light);
+    // Samsung Messages' dark text is pure white, brighter than the neutral greys the other accents use, so in the
+    // Samsung accent the dark text tones are lifted: body text to white, secondary text a clear step brighter.
+    // Only foreground tones are listed; page and bubble fills keep their colours.
+    public static IImmutableBrush Pick(string light, string dark) =>
+        Brush(ThemeState.IsDark ? Brighten(dark) : light);
+
+    private static string Brighten(string dark) =>
+        ThemeState.Accent.Id != "samsung" ? dark : dark.ToUpperInvariant() switch
+        {
+            "#E8EAED" or "#DDDEDF" => "#FFFFFF",
+            "#9AA0AB" => "#C9CED6",
+            "#8A8F98" => "#B8BEC7",
+            _ => dark
+        };
 
     public static IImmutableBrush Accent(AccentRole role) => Brush(ThemeState.Accent.Hex(role, ThemeState.IsDark));
 
