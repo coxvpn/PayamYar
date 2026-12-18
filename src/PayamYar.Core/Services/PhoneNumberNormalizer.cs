@@ -79,4 +79,20 @@ public static partial class PhoneNumberNormalizer
         var digits = NonDigitRegex().Replace(trimmed, string.Empty);
         return trimmed.StartsWith('+') ? "+" + digits : digits;
     }
+
+    /// <summary>
+    /// Iranian numbers in local form for copying ("+98912..." -> "0912..."); anything else as <see cref="ToSendAddress"/>.
+    /// </summary>
+    public static string ToLocalCopyFormat(string address)
+    {
+        if (string.IsNullOrWhiteSpace(address) || IsAlphanumeric(address))
+            return address?.Trim() ?? string.Empty;
+
+        var digits = NonDigitRegex().Replace(SearchTextHelper.ToAsciiDigits(address.Trim()), string.Empty);
+        if (digits.StartsWith("0098") && digits.Length == 14)
+            return "0" + digits[4..];
+        if (digits.StartsWith("98") && digits.Length == 12)
+            return "0" + digits[2..];
+        return ToSendAddress(address);
+    }
 }

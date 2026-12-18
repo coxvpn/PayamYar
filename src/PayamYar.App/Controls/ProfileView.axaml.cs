@@ -803,7 +803,7 @@ public partial class ProfileView : UserControl
             if (string.IsNullOrWhiteSpace(number))
                 return;
 
-            await Clipboard.Default.SetTextAsync(number);
+            await Clipboard.Default.SetTextAsync(PhoneNumberNormalizer.ToLocalCopyFormat(number));
             Toast.Show(LocalizationManager.Instance["Chat_Copied"]);
         }
         catch (Exception ex)

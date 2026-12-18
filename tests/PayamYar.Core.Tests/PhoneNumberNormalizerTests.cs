@@ -75,6 +75,15 @@ public class PhoneNumberNormalizerTests
     }
 
     [Theory]
+    [InlineData("+989121234567", "09121234567")]
+    [InlineData("+98 912 123 4567", "09121234567")]
+    [InlineData("00989121234567", "09121234567")]
+    [InlineData("09121234567", "09121234567")]
+    [InlineData("+44 7911 123456", "+447911123456")]
+    public void ToLocalCopyFormat_IranianNumber_UsesLocalForm(string input, string expected) =>
+        Assert.Equal(expected, PhoneNumberNormalizer.ToLocalCopyFormat(input));
+
+    [Theory]
     [InlineData("+98 912 123 4567", "9121234567")]
     [InlineData("09121234567", "9121234567")]
     [InlineData("۰۹۱۲۱۲۳۴۵۶۷", "9121234567")]

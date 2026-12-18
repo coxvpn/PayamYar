@@ -144,12 +144,12 @@ public partial class ChatView
     private void OnMenuCopyNameTapped(object? sender, TappedEventArgs e) => CopyQuick(CustomerNameForCopy());
 
     private void OnMenuCopyNumberTapped(object? sender, TappedEventArgs e) =>
-        CopyQuick(Vm is { } vm ? PhoneNumberNormalizer.ToSendAddress(vm.Thread.Phone) : string.Empty);
+        CopyQuick(Vm is { } vm ? PhoneNumberNormalizer.ToLocalCopyFormat(vm.Thread.Phone) : string.Empty);
 
     private void OnMenuCopyNameNumberTapped(object? sender, TappedEventArgs e)
     {
         var name = CustomerNameForCopy();
-        var number = Vm is { } vm ? PhoneNumberNormalizer.ToSendAddress(vm.Thread.Phone) : string.Empty;
+        var number = Vm is { } vm ? PhoneNumberNormalizer.ToLocalCopyFormat(vm.Thread.Phone) : string.Empty;
         CopyQuick(string.IsNullOrWhiteSpace(name) ? number : $"{name} {number}".Trim());
     }
 
