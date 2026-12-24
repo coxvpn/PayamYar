@@ -351,8 +351,8 @@ public sealed class AndroidSmsService : ISmsService
                     builder.TotalCount++;
                     if (read == 0 && type == (int)SmsMessageType.Inbox)
                         builder.UnreadCount++;
-                    if (SmsStatusHelper.HasFailed(type, status))
-                        builder.HasFailed = true;
+                    // HasFailed stays as the latest message's state (first row seen, date DESC):
+                    // an older failed send must not turn the whole row red when newer messages arrived.
                 }
             }
         }

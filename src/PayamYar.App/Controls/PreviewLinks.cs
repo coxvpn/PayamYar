@@ -41,5 +41,9 @@ public static class PreviewLinks
             inlines.Add(new Run(BidiMarks.Mark(text)));
 
         Ui.TextDirection.ApplyToInlines(block);
+        // A recycled row keeps the previous preview's measured size unless told to measure again:
+        // without this some rows stayed one line tall (name squeezed out) until scrolling forced a relayout.
+        block.InvalidateMeasure();
+        block.InvalidateVisual();
     }
 }

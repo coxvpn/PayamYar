@@ -248,7 +248,7 @@
 
                                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" IsHitTestVisible="False">
                                     <!-- Left-aligned star column: the grid is as wide as the name, so the tag icon sits right after it. -->
-                                    <Grid ColumnDefinitions="*,Auto,Auto" HorizontalAlignment="Left">
+                                    <Grid ColumnDefinitions="*,Auto,Auto" Height="20">
                                         <TextBlock Grid.Column="0"
                                                    Text="{Binding Name}"
                                                    ui:TextDirection.KeepSide="True"
@@ -287,6 +287,8 @@
                                                FontSize="13.5"
                                                TextTrimming="CharacterEllipsis"
                                                TextWrapping="Wrap"
+                                               LineHeight="18"
+                                               MinHeight="36"
                                                MaxLines="{Binding PreviewMaxLines}" />
                                 </StackPanel>
 

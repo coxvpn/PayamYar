@@ -43,8 +43,9 @@ public static class SmsStatusHelper
     /// <summary>How long an outgoing message may wait for the radio's answer before its outcome counts as unknown.</summary>
     public const long UnconfirmedAfterMs = 10 * 60 * 1000;
 
+    /// <summary>Only an outgoing message can fail to send; an inbox row carrying a failed status is still received.</summary>
     public static bool HasFailed(int type, int status) =>
-        type == TypeFailed || status == StatusFailed;
+        type == TypeFailed || (IsOutgoingType(type) && status == StatusFailed);
 
     /// <summary>
     /// Still in the outbox long after it was handed to the radio: the result broadcast never came (the phone restarted
