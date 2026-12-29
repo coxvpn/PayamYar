@@ -48,6 +48,30 @@ public class BidiMarksTests
     }
 
     [Fact]
+    public void Mark_NonJoiner_BecomesNarrowNoBreakSpace() =>
+        Assert.Equal("بیمه\u202Fنامه و کرده\u202Fاند", BidiMarks.Mark("بیمه\u200Cنامه و کرده\u200Cاند"));
+
+    [Fact]
+    public void Mark_MixedPersianLatinNumber_KeepsNonJoinerWordWhole()
+    {
+        // The shape of a bank/service SMS: a Latin word and a number inside Persian text, with
+        // non-joiner words that must not be split across lines when drawn.
+        var marked = BidiMarks.Mark("درخواست بیمه شخص ثالث None شما با کد پیگیری 12345678 ثبت شد. پس از صدور بیمه\u200Cنامه، اطلاع\u200Cرسانی خواهد شد.");
+
+        Assert.DoesNotContain('\u200C', marked);
+        Assert.Contains("بیمه\u202Fنامه", marked);
+        Assert.Contains("اطلاع\u202Fرسانی", marked);
+    }
+
+    [Fact]
+    public void Strip_NonJoiner_GivesBackTheOriginal()
+    {
+        const string original = "پس از صدور بیمه\u200Cنامه، اطلاع\u200Cرسانی خواهد شد";
+
+        Assert.Equal(original, BidiMarks.Strip(BidiMarks.Mark(original)));
+    }
+
+    [Fact]
     public void Mark_And_Strip_NullAndEmpty_AreEmpty()
     {
         Assert.Equal(string.Empty, BidiMarks.Mark(null));

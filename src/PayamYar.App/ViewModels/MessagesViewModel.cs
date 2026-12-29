@@ -281,6 +281,14 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
         UpdateSelectedCount();
     }
 
+    /// <summary>Selects every conversation in the list being shown, as «انتخاب همه» does inside a conversation.</summary>
+    public void SelectAllThreads()
+    {
+        foreach (var t in Threads)
+            t.IsSelected = true;
+        UpdateSelectedCount();
+    }
+
     public void ToggleThreadSelection(ThreadItem thread)
     {
         thread.IsSelected = !thread.IsSelected;

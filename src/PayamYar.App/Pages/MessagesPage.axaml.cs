@@ -1124,6 +1124,12 @@ public partial class MessagesPage : UserControl, IPageSwipeClient
         Vm?.ExitSelectionMode();
     }
 
+    private void OnSelectAllThreadsTapped(object? sender, TappedEventArgs e)
+    {
+        CloseSelectBox();
+        Vm?.SelectAllThreads();
+    }
+
     private async void OnDeleteSelectedThreadsTapped(object? sender, TappedEventArgs e)
     {
         CloseSelectBox();

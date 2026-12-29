@@ -12,12 +12,24 @@ namespace PayamYar.Core.Services;
 /// left-to-right letter instead, and it stays whole. The mark has no width and no glyph.
 /// </para>
 /// <para>
+/// It also keeps a word joined by a zero-width non-joiner (نیم‌فاصله, as in «بیمه‌نامه» or «کرده‌اند») in one piece:
+/// Avalonia's line breaker, for text built from runs (a message with a highlighted number or link), treats the
+/// non-joiner as a place to break the line, so the word is split across two lines and the mixed Persian/Latin
+/// message reads scrambled next to Samsung Messages, which breaks only at spaces. Drawing the non-joiner as a
+/// narrow no-break space instead keeps the letters apart the same way, at the same character position, and the
+/// breaker leaves the word whole.
+/// </para>
+/// <para>
 /// <see cref="Mark"/> is for the text that is drawn; whatever is stored, sent, copied or quoted is <see cref="Strip"/>ped back.
 /// </para>
 /// </summary>
 public static class BidiMarks
 {
     public const char LeftToRightMark = '\u200E';
+
+    public const char ZeroWidthNonJoiner = '\u200C';
+
+    public const char NarrowNoBreakSpace = '\u202F';
 
     private const string DigitChars = "0-9\u0660-\u0669\u06F0-\u06F9";
 
@@ -31,16 +43,36 @@ public static class BidiMarks
         $"(?<![{DigitChars}\u2010-\u2015\u2212\u200E-])({Digit}+(?:[-\u2010-\u2015\u2212]{Digit}+)+)",
         RegexOptions.CultureInvariant);
 
-    /// <summary>The text with a mark before each hyphenated number; the same text when it has none.</summary>
+    /// <summary>
+    /// The text with a mark before each hyphenated number and each zero-width non-joiner drawn as a narrow
+    /// no-break space; the same text when it has neither.
+    /// </summary>
     public static string Mark(string? text)
     {
-        if (string.IsNullOrEmpty(text) || text.AsSpan().IndexOfAny(HyphenLike) < 0)
-            return text ?? string.Empty;
+        if (string.IsNullOrEmpty(text))
+            return string.Empty;
 
-        return Grouped.Replace(text, LeftToRightMark + "$1");
+        var marked = text.Contains(ZeroWidthNonJoiner)
+            ? text.Replace(ZeroWidthNonJoiner, NarrowNoBreakSpace)
+            : text;
+
+        return marked.AsSpan().IndexOfAny(HyphenLike) < 0
+            ? marked
+            : Grouped.Replace(marked, LeftToRightMark + "$1");
     }
 
     /// <summary>The text without the marks, as it was received.</summary>
-    public static string Strip(string? text) =>
-        string.IsNullOrEmpty(text) ? string.Empty : text.Contains(LeftToRightMark) ? text.Replace(LeftToRightMark.ToString(), string.Empty) : text;
+    public static string Strip(string? text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return string.Empty;
+
+        var stripped = text.Contains(NarrowNoBreakSpace)
+            ? text.Replace(NarrowNoBreakSpace, ZeroWidthNonJoiner)
+            : text;
+
+        return stripped.Contains(LeftToRightMark)
+            ? stripped.Replace(LeftToRightMark.ToString(), string.Empty)
+            : stripped;
+    }
 }
