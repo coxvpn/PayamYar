@@ -215,15 +215,27 @@ public sealed class AndroidSmsService : ISmsService
                             // table's error flag is sticky, so deleting a failed/undelivered
                             // message (or a newer message arriving) must clear the row colour.
                             // Red = latest failed, amber = latest sent but not delivered.
-                            var latestStates = LatestMessageStates(
-                                context, list.Select(t => t.ThreadId).ToList(), cancellationToken);
+                            var threadIds = list.Select(t => t.ThreadId).ToList();
+                            var latestStates = LatestMessageStates(context, threadIds, cancellationToken);
+                            var latestMms = LatestMmsDates(context, threadIds, cancellationToken);
                             for (var i = 0; i < list.Count; i++)
-                                if (latestStates.TryGetValue(list[i].ThreadId, out var state))
-                                    list[i] = list[i] with
-                                    {
-                                        HasFailed = state.Failed,
-                                        IsUndelivered = state.Undelivered
-                                    };
+                            {
+                                var thread = list[i];
+                                var hasSms = latestStates.TryGetValue(thread.ThreadId, out var state);
+                                // No SMS row at all (MMS/RCS-only thread), a newer MMS/RCS message
+                                // (e.g. a "Liked" reaction, which lives outside the SMS table), or a
+                                // reaction preview: none of these is a failed/undelivered sent SMS,
+                                // so the sticky provider error flag must not colour the row.
+                                var cleared = !hasSms
+                                    || SmsStatusHelper.IsReactionPreview(thread.Snippet)
+                                    || (latestMms.TryGetValue(thread.ThreadId, out var mmsDateMs)
+                                        && mmsDateMs >= state.DateMs);
+                                list[i] = thread with
+                                {
+                                    HasFailed = !cleared && state.Failed,
+                                    IsUndelivered = !cleared && state.Undelivered
+                                };
+                            }
                             return list;
                         }
                     }
@@ -303,44 +315,47 @@ public sealed class AndroidSmsService : ISmsService
     }
 
 
-    /// <summary>For each thread, failed/undelivered state of its newest remaining message.</summary>
-    private static Dictionary<long, (bool Failed, bool Undelivered)> LatestMessageStates(
+    /// <summary>
+    /// For each thread, failed/undelivered state and date of its newest remaining SMS. Scans newest-first
+    /// with no selection (the same shape ReadThreadStats uses on every phone) and stops once every thread
+    /// is found; a selection with hundreds of placeholders is rejected by some vendors' providers, which
+    /// used to leave the sticky thread error flag in charge of the row colour.
+    /// </summary>
+    private static Dictionary<long, (bool Failed, bool Undelivered, long DateMs)> LatestMessageStates(
         Context context, IReadOnlyList<long> threadIds, CancellationToken cancellationToken)
     {
-        var result = new Dictionary<long, (bool, bool)>();
+        var result = new Dictionary<long, (bool, bool, long)>();
+        var wanted = new HashSet<long>(threadIds);
         var smsUri = Telephony.Sms.ContentUri;
-        if (smsUri == null || threadIds.Count == 0)
+        if (smsUri == null || wanted.Count == 0)
             return result;
         try
         {
-            // Chunked: SQLite caps bound variables per query.
-            for (var offset = 0; offset < threadIds.Count; offset += 400)
+            using var cursor = context.ContentResolver?.Query(
+                smsUri,
+                [Telephony.Sms.InterfaceConsts.ThreadId, Telephony.Sms.InterfaceConsts.Type,
+                 Telephony.Sms.InterfaceConsts.Status, Telephony.Sms.InterfaceConsts.Date],
+                null,
+                null,
+                "date DESC, _id DESC");
+            if (cursor == null)
+                return result;
+            var threadCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.ThreadId);
+            var typeCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Type);
+            var statusCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Status);
+            var dateCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Date);
+            while (cursor.MoveToNext() && result.Count < wanted.Count)
             {
-                var chunk = threadIds.Skip(offset).Take(400).ToList();
-                var placeholders = string.Join(",", Enumerable.Repeat("?", chunk.Count));
-                using var cursor = context.ContentResolver?.Query(
-                    smsUri,
-                    [Telephony.Sms.InterfaceConsts.ThreadId, Telephony.Sms.InterfaceConsts.Type,
-                     Telephony.Sms.InterfaceConsts.Status],
-                    $"{Telephony.Sms.InterfaceConsts.ThreadId} IN ({placeholders})",
-                    chunk.Select(id => id.ToString()).ToArray(),
-                    "date DESC, _id DESC");
-                if (cursor == null)
+                cancellationToken.ThrowIfCancellationRequested();
+                var threadId = threadCol >= 0 ? cursor.GetLong(threadCol) : 0;
+                if (!wanted.Contains(threadId) || result.ContainsKey(threadId))
                     continue;
-                var threadCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.ThreadId);
-                var typeCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Type);
-                var statusCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Status);
-                while (cursor.MoveToNext())
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
-                    var threadId = threadCol >= 0 ? cursor.GetLong(threadCol) : 0;
-                    if (threadId <= 0 || result.ContainsKey(threadId))
-                        continue;
-                    var type = typeCol >= 0 ? cursor.GetInt(typeCol) : 1;
-                    var status = statusCol >= 0 ? cursor.GetInt(statusCol) : 0;
-                    result[threadId] = (SmsStatusHelper.HasFailed(type, status),
-                                        SmsStatusHelper.IsUndelivered(type, status));
-                }
+                var type = typeCol >= 0 ? cursor.GetInt(typeCol) : 1;
+                var status = statusCol >= 0 ? cursor.GetInt(statusCol) : 0;
+                var dateMs = dateCol >= 0 ? cursor.GetLong(dateCol) : 0;
+                result[threadId] = (SmsStatusHelper.HasFailed(type, status),
+                                    SmsStatusHelper.IsUndelivered(type, status),
+                                    dateMs);
             }
         }
         catch (System.OperationCanceledException)
@@ -350,8 +365,49 @@ public sealed class AndroidSmsService : ISmsService
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Rechecking latest message states failed: {ex}");
-            // No entries: caller keeps the provider error flag rather than hiding a failure.
-            result.Clear();
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// Newest MMS/RCS message date (ms) per thread. Reactions and other RCS traffic live outside the SMS
+    /// table, so without this an older failed SMS would keep colouring a row whose newest message is an
+    /// incoming reaction. MMS dates are stored in seconds.
+    /// </summary>
+    private static Dictionary<long, long> LatestMmsDates(
+        Context context, IReadOnlyList<long> threadIds, CancellationToken cancellationToken)
+    {
+        var result = new Dictionary<long, long>();
+        var wanted = new HashSet<long>(threadIds);
+        var mmsUri = global::Android.Net.Uri.Parse("content://mms");
+        if (mmsUri == null || wanted.Count == 0)
+            return result;
+        try
+        {
+            using var cursor = context.ContentResolver?.Query(
+                mmsUri, ["thread_id", "date"], null, null, "date DESC, _id DESC");
+            if (cursor == null)
+                return result;
+            var threadCol = cursor.GetColumnIndex("thread_id");
+            var dateCol = cursor.GetColumnIndex("date");
+            while (cursor.MoveToNext() && result.Count < wanted.Count)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var threadId = threadCol >= 0 && !cursor.IsNull(threadCol) ? cursor.GetLong(threadCol) : 0;
+                if (!wanted.Contains(threadId) || result.ContainsKey(threadId))
+                    continue;
+                var dateSec = dateCol >= 0 && !cursor.IsNull(dateCol) ? cursor.GetLong(dateCol) : 0;
+                // Some vendors store ms here already; a seconds value is far below any real ms date.
+                result[threadId] = dateSec > 100_000_000_000 ? dateSec : dateSec * 1000;
+            }
+        }
+        catch (System.OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Reading latest MMS dates failed: {ex}");
         }
         return result;
     }
@@ -410,8 +466,11 @@ public sealed class AndroidSmsService : ISmsService
                         Timestamp = DateTimeOffset.FromUnixTimeMilliseconds(dateMs).LocalDateTime,
                         TotalCount = 1,
                         UnreadCount = (read == 0 && type == (int)SmsMessageType.Inbox) ? 1 : 0,
-                        HasFailed = SmsStatusHelper.HasFailed(type, status),
-                        IsUndelivered = SmsStatusHelper.IsUndelivered(type, status),
+                        // A reaction preview is incoming, never a failed/undelivered send.
+                        HasFailed = !SmsStatusHelper.IsReactionPreview(body)
+                            && SmsStatusHelper.HasFailed(type, status),
+                        IsUndelivered = !SmsStatusHelper.IsReactionPreview(body)
+                            && SmsStatusHelper.IsUndelivered(type, status),
                         SubId = subId
                     };
                     dict[threadId] = builder;

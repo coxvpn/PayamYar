@@ -81,6 +81,17 @@ public static class SmsStatusHelper
         : tpStatus < StatusFailed ? DeliveryOutcome.Pending
         : DeliveryOutcome.Failed;
 
+    private static readonly string[] ReactionPrefixes =
+        ["Liked \"", "Loved \"", "Laughed at \"", "Emphasized \"", "Questioned \"", "Disliked \""];
+
+    /// <summary>
+    /// An RCS/iMessage reaction delivered as a fallback message ("Liked \"…\""). It is incoming, never a
+    /// failed send, so a row previewing one must not be coloured red/amber by an older message or by the
+    /// provider's sticky thread error flag.
+    /// </summary>
+    public static bool IsReactionPreview(string? snippet) =>
+        snippet is not null && ReactionPrefixes.Any(p => snippet.StartsWith(p, StringComparison.Ordinal));
+
     public static MessageInfoStatus GetInfoStatus(bool isOutgoing, bool hasFailed, bool isDelivered, bool isSending, bool isUnconfirmed = false) =>
         !isOutgoing ? MessageInfoStatus.Received
         : hasFailed ? MessageInfoStatus.Failed

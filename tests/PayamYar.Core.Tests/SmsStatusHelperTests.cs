@@ -129,6 +129,24 @@ public sealed class SmsStatusHelperTests
         Assert.False(SmsStatusHelper.IsUnconfirmed(type, 0, SmsStatusHelper.UnconfirmedAfterMs * 10));
     }
 
+    [Theory]
+    [InlineData("Liked \"سلام\"")]
+    [InlineData("Loved \"hi\"")]
+    [InlineData("Laughed at \"hi\"")]
+    [InlineData("Emphasized \"hi\"")]
+    [InlineData("Questioned \"hi\"")]
+    [InlineData("Disliked \"hi\"")]
+    public void ReactionPreview_IsRecognised(string snippet) =>
+        Assert.True(SmsStatusHelper.IsReactionPreview(snippet));
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("Liked it, thanks")]
+    [InlineData("سلام ارادت")]
+    public void OrdinaryPreview_IsNotAReaction(string? snippet) =>
+        Assert.False(SmsStatusHelper.IsReactionPreview(snippet));
+
     [Fact]
     public void GetInfoStatus_Unconfirmed_IsNeitherSentNorFailed()
     {
