@@ -210,7 +210,24 @@ public sealed class AndroidSmsService : ISmsService
                         }
 
                         if (list.Count > 0)
+                        {
+                            // The threads table's error flag is sticky: deleting the failed
+                            // message (or a newer message arriving) does not clear it, so the
+                            // row stayed red. Recheck flagged threads against their newest
+                            // remaining message; red only when that message itself failed.
+                            var flagged = list.Where(t => t.HasFailed).Select(t => t.ThreadId).ToList();
+                            if (flagged.Count > 0)
+                            {
+                                var latestFailed = LatestMessageFailed(context, flagged, cancellationToken);
+                                for (var i = 0; i < list.Count; i++)
+                                    if (list[i].HasFailed)
+                                        list[i] = list[i] with
+                                        {
+                                            HasFailed = latestFailed.TryGetValue(list[i].ThreadId, out var f) && f
+                                        };
+                            }
                             return list;
+                        }
                     }
                 }
                 catch (System.OperationCanceledException)
@@ -285,6 +302,55 @@ public sealed class AndroidSmsService : ISmsService
         }
 
         return stats;
+    }
+
+
+    /// <summary>For each thread, whether its newest remaining message failed to send.</summary>
+    private static Dictionary<long, bool> LatestMessageFailed(
+        Context context, IReadOnlyList<long> threadIds, CancellationToken cancellationToken)
+    {
+        var result = new Dictionary<long, bool>();
+        var smsUri = Telephony.Sms.ContentUri;
+        if (smsUri == null || threadIds.Count == 0)
+            return result;
+        try
+        {
+            var placeholders = string.Join(",", Enumerable.Repeat("?", threadIds.Count));
+            using var cursor = context.ContentResolver?.Query(
+                smsUri,
+                [Telephony.Sms.InterfaceConsts.ThreadId, Telephony.Sms.InterfaceConsts.Type,
+                 Telephony.Sms.InterfaceConsts.Status],
+                $"{Telephony.Sms.InterfaceConsts.ThreadId} IN ({placeholders})",
+                threadIds.Select(id => id.ToString()).ToArray(),
+                "date DESC, _id DESC");
+            if (cursor == null)
+                return result;
+            var threadCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.ThreadId);
+            var typeCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Type);
+            var statusCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Status);
+            while (cursor.MoveToNext())
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var threadId = threadCol >= 0 ? cursor.GetLong(threadCol) : 0;
+                if (threadId <= 0 || result.ContainsKey(threadId))
+                    continue;
+                var type = typeCol >= 0 ? cursor.GetInt(typeCol) : 1;
+                var status = statusCol >= 0 ? cursor.GetInt(statusCol) : 0;
+                result[threadId] = SmsStatusHelper.HasFailed(type, status);
+            }
+        }
+        catch (System.OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Rechecking failed threads failed: {ex}");
+            // Keep the provider flag rather than hiding a real failure.
+            foreach (var id in threadIds)
+                result.TryAdd(id, true);
+        }
+        return result;
     }
 
     private static IReadOnlyList<SmsThread> GetThreadsLegacy(Context context, Dictionary<string, string> contactMap, CancellationToken cancellationToken)
