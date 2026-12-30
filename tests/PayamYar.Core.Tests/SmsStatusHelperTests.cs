@@ -150,15 +150,15 @@ public sealed class SmsStatusHelperTests
         Assert.False(SmsStatusHelper.IsReactionPreview(snippet));
 
     [Theory]
-    [InlineData("سلام ارادت", "سلام ارادت")]
-    [InlineData("سلام ارادت بسته جدید رزرو شد…", "سلام ارادت بسته جدید رزرو شد نام کاربری")]
-    [InlineData("Liked \u201cسلام\u201d", "سلام")]
-    [InlineData("پیام جدید", "پیام قدیمی ناموفق")]
-    [InlineData("", "سلام")]
-    [InlineData("سلام", "")]
-    [InlineData(null, "سلام")]
-    public void PreviewMatchesMessage_OnlyForThePreviewedMessage(string? snippet, string body) =>
-        Assert.Equal(snippet is not null && snippet.StartsWith("سلام"), SmsStatusHelper.PreviewMatchesMessage(snippet, body));
+    [InlineData("سلام ارادت", "سلام ارادت", true)]
+    [InlineData("سلام ارادت بسته جدید رزرو شد…", "سلام ارادت بسته جدید رزرو شد نام کاربری", true)]
+    [InlineData("Liked \u201cسلام\u201d", "سلام", false)]
+    [InlineData("پیام جدید", "پیام قدیمی ناموفق", false)]
+    [InlineData("", "سلام", false)]
+    [InlineData("سلام", "", false)]
+    [InlineData(null, "سلام", false)]
+    public void PreviewMatchesMessage_OnlyForThePreviewedMessage(string? snippet, string body, bool expected) =>
+        Assert.Equal(expected, SmsStatusHelper.PreviewMatchesMessage(snippet, body));
 
     [Fact]
     public void GetInfoStatus_Unconfirmed_IsNeitherSentNorFailed()
