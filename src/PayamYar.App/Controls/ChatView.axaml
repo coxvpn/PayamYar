@@ -1218,7 +1218,7 @@
                                Foreground="#8A8F98"
                                TextAlignment="Center" />
                 </Border>
-                <Grid x:Name="Composer" ColumnDefinitions="*,Auto,Auto">
+                <Grid x:Name="Composer" ColumnDefinitions="*,Auto">
                     <Border Grid.Column="0"
                             Padding="12,0,2,0"
                             MinHeight="44"
@@ -1277,59 +1277,67 @@
                             </Border>
                         </Grid>
                     </Border>
-                    <Border Grid.Column="1"
-                            Width="40" Height="40"
-                            CornerRadius="20"
-                            Background="{Binding SimBadgeColor}"
-                            VerticalAlignment="Bottom"
-                            Margin="6,0,0,2"
-                            AutomationProperties.Name="{loc:Translate Chat_Sim}"
-                            Tapped="OnSimTap">
-                        <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <ui:Icon Data="{StaticResource Icon.SimOutline}"
-                                     Width="28" Height="28"
-                                     Foreground="White" />
-                            <TextBlock x:Name="SimDigit"
-                                       Text="{Binding SimText}"
-                                       FontSize="11"
-                                       FontFamily="{x:Static app:AppFonts.Bold}"
-                                       Foreground="White"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       TextAlignment="Center" />
-                        </Panel>
-                    </Border>
-                    <!-- Only with something to send (see UpdateSendButton) -->
-                    <Border x:Name="SendButton"
-                            Grid.Column="2"
-                            Margin="6,0,0,0"
-                            Width="54" Height="44"
-                            CornerRadius="22"
-                            Background="{StaticResource PrimaryBrush}"
-                            VerticalAlignment="Bottom"
-                            IsVisible="False"
-                            AutomationProperties.Name="{loc:Translate Chat_Send}"
-                            PointerPressed="OnSendPressed"
-                            Holding="OnSendHolding"
-                            Tapped="OnSend">
-                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
-                            <ui:Icon Data="{StaticResource Icon.Send}"
-                                     Width="18" Height="18"
-                                     HorizontalAlignment="Center"
-                                     Foreground="White" />
-                            <TextBlock Text="{loc:Translate Chat_SendLabel}"
-                                       FontSize="9.5"
-                                       FontFamily="{x:Static app:AppFonts.Bold}"
-                                       Foreground="White"
-                                       HorizontalAlignment="Center" />
-                        </StackPanel>
-                    </Border>
+                    <!--
+                        Send stays in place (dimmed while the box is empty, see UpdateSendButton) so the
+                        composer never jumps; the SIM number rides as a small badge on its top corner
+                        (mockup option 2, 2026-12-30) instead of a full button beside it. Tapping the
+                        badge switches SIM; its hit area is larger than the visible circle.
+                    -->
+                    <Panel Grid.Column="1"
+                           Margin="6,0,0,0"
+                           Width="54" Height="44"
+                           VerticalAlignment="Bottom">
+                        <Border x:Name="SendButton"
+                                Opacity="0.35"
+                                CornerRadius="22"
+                                Background="{StaticResource PrimaryBrush}"
+                                AutomationProperties.Name="{loc:Translate Chat_Send}"
+                                PointerPressed="OnSendPressed"
+                                Holding="OnSendHolding"
+                                Tapped="OnSend">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+                                <ui:Icon Data="{StaticResource Icon.Send}"
+                                         Width="18" Height="18"
+                                         HorizontalAlignment="Center"
+                                         Foreground="White" />
+                                <TextBlock Text="{loc:Translate Chat_SendLabel}"
+                                           FontSize="9.5"
+                                           FontFamily="{x:Static app:AppFonts.Bold}"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                        <Border Width="34" Height="34"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                RenderTransform="translate(8px, -10px)"
+                                Background="Transparent"
+                                AutomationProperties.Name="{loc:Translate Chat_Sim}"
+                                Tapped="OnSimTap">
+                            <Border Width="21" Height="21"
+                                    CornerRadius="11"
+                                    BorderThickness="2"
+                                    BorderBrush="{theme:ThemeBrush Light=#F1F3F4, Dark=#000000}"
+                                    Background="{Binding SimBadgeColor}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                                <TextBlock x:Name="SimDigit"
+                                           Text="{Binding SimText}"
+                                           FontSize="11"
+                                           FontFamily="{x:Static app:AppFonts.Bold}"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           TextAlignment="Center" />
+                            </Border>
+                        </Border>
+                    </Panel>
                     <!--
                         Characters left in the current part / parts (see UpdateCounter). Drawn over the free space above
                         the send button, so showing it never moves the composer.
                     -->
                     <TextBlock x:Name="SegmentCounter"
-                               Grid.Column="2"
+                               Grid.Column="1"
                                Margin="6,0,0,0"
                                Width="54"
                                FontSize="10.5"

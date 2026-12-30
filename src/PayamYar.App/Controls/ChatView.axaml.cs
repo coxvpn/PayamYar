@@ -312,20 +312,27 @@ public partial class ChatView : UserControl
     // The whole pill is the input, not only the line of text in it.
     private void OnInputBarTapped(object? sender, TappedEventArgs e) => MessageEntry.Focus();
 
-    // The send button is there while the box holds something to send, and grows in when the first character is typed.
+    // The send button always holds its place (the SIM badge rides on its corner, so it must not
+    // vanish with an empty box); it only dims while there is nothing to send, and pops back to
+    // full strength on the first character. Sending an empty box is already a no-op in the VM.
+    private bool _sendEnabled;
+
     private void UpdateSendButton()
     {
-        var show = !string.IsNullOrWhiteSpace(MessageEntry.Text);
-        if (show == SendButton.IsVisible)
+        var enabled = !string.IsNullOrWhiteSpace(MessageEntry.Text);
+        if (enabled == _sendEnabled)
             return;
 
-        SendButton.IsVisible = show;
-        if (!show)
+        _sendEnabled = enabled;
+        if (!enabled)
+        {
+            SendButton.Opacity = 0.35;
             return;
+        }
 
         SendButton.UpdateLayout();
-        _ = OverlayAnimator.FadeAsync(SendButton, 0, 1, ButtonFade);
-        _ = ScaleAsync(SendButton, 0.6, 1.0, ButtonFade, 0.5);
+        _ = OverlayAnimator.FadeAsync(SendButton, 0.35, 1, ButtonFade);
+        _ = ScaleAsync(SendButton, 0.85, 1.0, ButtonFade, 0.5);
     }
 
     // The setting is read when a chat opens, not on every key.
@@ -941,6 +948,8 @@ public partial class ChatView : UserControl
 
     private void OnSimTap(object? sender, TappedEventArgs e)
     {
+        // The badge sits on the send button: its tap switches SIM, never sends.
+        e.Handled = true;
         if (Vm is not { ActiveSims.Count: > 1 } vm)
             return;
 
