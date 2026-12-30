@@ -948,7 +948,7 @@ public partial class ChatView : UserControl
 
     private void OnSimTap(object? sender, TappedEventArgs e)
     {
-        // The badge sits on the send button: its tap switches SIM, never sends.
+        // The SIM chip inside the compose box: its tap switches SIM, never sends.
         e.Handled = true;
         if (Vm is not { ActiveSims.Count: > 1 } vm)
             return;

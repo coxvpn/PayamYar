@@ -1226,7 +1226,7 @@
                             Background="{theme:ThemeBrush Light=#DFE3E8, Dark=#1C1C1E}"
                             VerticalAlignment="Bottom"
                             Tapped="OnInputBarTapped">
-                        <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Grid ColumnDefinitions="*,Auto,Auto,Auto">
                             <TextBox x:Name="MessageEntry"
                                      Classes="plain"
                                      VerticalAlignment="Center"
@@ -1275,15 +1275,26 @@
                                          VerticalAlignment="Center"
                                          Foreground="{theme:ThemeBrush Light=#5E6166, Dark=#9AA0AB}" />
                             </Border>
+                            <!-- SIM chip inside the compose box (mockup option 1, 2026-12-30): tap switches SIM, send stays plain -->
+                            <Border Grid.Column="3"
+                                    Margin="2,0,4,7"
+                                    Padding="8,3"
+                                    CornerRadius="11"
+                                    Background="{Binding SimBadgeColor}"
+                                    VerticalAlignment="Bottom"
+                                    AutomationProperties.Name="{loc:Translate Chat_Sim}"
+                                    Tapped="OnSimTap">
+                                <StackPanel Orientation="Horizontal" Spacing="3" IsHitTestVisible="False">
+                                    <TextBlock Text="SIM" FontSize="10" FontFamily="{x:Static app:AppFonts.Bold}" Foreground="White" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="SimDigit" Text="{Binding SimText}" FontSize="11" FontFamily="{x:Static app:AppFonts.Bold}" Foreground="White" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
                         </Grid>
                     </Border>
                     <!--
                         Send stays in place (dimmed while the box is empty, see UpdateSendButton) so the
-                        composer never jumps; the SIM number rides as a small badge on its top corner
-                        (mockup option 2, 2026-12-30) instead of a full button beside it. Tapping the
-                        badge switches SIM; its hit area is only the visible circle, pushed
-                        out past the send button's corner so tapping Send never switches SIM
-                        (2026-12-30: the old 34px hit area covered the send corner).
+                        composer never jumps; plain send, no SIM badge (badge tap conflicted with
+                        sending, 2026-12-30; SIM chip moved inside the compose box, option 1).
                     -->
                     <Panel Grid.Column="1"
                            Margin="6,0,0,0"
@@ -1308,30 +1319,6 @@
                                            Foreground="White"
                                            HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Border>
-                        <Border Width="23" Height="23"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Top"
-                                RenderTransform="translate(11px, -13px)"
-                                Background="Transparent"
-                                AutomationProperties.Name="{loc:Translate Chat_Sim}"
-                                Tapped="OnSimTap">
-                            <Border Width="21" Height="21"
-                                    CornerRadius="11"
-                                    BorderThickness="2"
-                                    BorderBrush="{theme:ThemeBrush Light=#F1F3F4, Dark=#000000}"
-                                    Background="{Binding SimBadgeColor}"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center">
-                                <TextBlock x:Name="SimDigit"
-                                           Text="{Binding SimText}"
-                                           FontSize="11"
-                                           FontFamily="{x:Static app:AppFonts.Bold}"
-                                           Foreground="White"
-                                           HorizontalAlignment="Center"
-                                           VerticalAlignment="Center"
-                                           TextAlignment="Center" />
-                            </Border>
                         </Border>
                     </Panel>
                     <!--
