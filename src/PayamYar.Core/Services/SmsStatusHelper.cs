@@ -81,16 +81,62 @@ public static class SmsStatusHelper
         : tpStatus < StatusFailed ? DeliveryOutcome.Pending
         : DeliveryOutcome.Failed;
 
-    private static readonly string[] ReactionPrefixes =
-        ["Liked \"", "Loved \"", "Laughed at \"", "Emphasized \"", "Questioned \"", "Disliked \""];
+    private static readonly string[] ReactionVerbs =
+        ["Liked", "Loved", "Laughed at", "Emphasized", "Questioned", "Disliked"];
+
+    // Samsung writes the quoted text with curly quotes (Liked “…”); other phones use straight ones.
+    private const string QuoteChars = "\"“”«»'‘’";
 
     /// <summary>
-    /// An RCS/iMessage reaction delivered as a fallback message ("Liked \"…\""). It is incoming, never a
-    /// failed send, so a row previewing one must not be coloured red/amber by an older message or by the
-    /// provider's sticky thread error flag.
+    /// An RCS/iMessage reaction delivered as a fallback message ("Liked \"…\"" / "Liked “…”"). It is
+    /// incoming, never a failed send, so a row previewing one must not be coloured red/amber by an older
+    /// message or by the provider's sticky thread error flag.
     /// </summary>
-    public static bool IsReactionPreview(string? snippet) =>
-        snippet is not null && ReactionPrefixes.Any(p => snippet.StartsWith(p, StringComparison.Ordinal));
+    public static bool IsReactionPreview(string? snippet)
+    {
+        if (snippet is null)
+            return false;
+        var text = TrimMarks(snippet);
+        foreach (var verb in ReactionVerbs)
+        {
+            if (!text.StartsWith(verb, StringComparison.Ordinal))
+                continue;
+            var rest = text[verb.Length..].TrimStart();
+            if (rest.Length > 0 && QuoteChars.Contains(rest[0]))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// True only when the inbox preview is the given message itself (the snippet is its body, possibly
+    /// truncated). Anchored at the start on purpose: a reaction preview quotes the failed message's text
+    /// ("Liked “…”"), so a contains-check would match it and keep the row red.
+    /// </summary>
+    public static bool PreviewMatchesMessage(string? snippet, string? body)
+    {
+        var preview = NormalizePreview(snippet);
+        var text = NormalizePreview(body);
+        if (preview.Length == 0 || text.Length == 0)
+            return false;
+        return text.StartsWith(preview, StringComparison.Ordinal)
+            || preview.StartsWith(text, StringComparison.Ordinal);
+    }
+
+    private static string NormalizePreview(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return string.Empty;
+        var text = TrimMarks(value).Trim();
+        // The provider truncates long snippets with an ellipsis.
+        text = text.TrimEnd('…').TrimEnd();
+        if (text.EndsWith("...", StringComparison.Ordinal))
+            text = text[..^3].TrimEnd();
+        return string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+    }
+
+    private static string TrimMarks(string value) =>
+        value.TrimStart(' ', '\t', '\r', '\n', '‎', '‏', '‪', '‫', '‬', '‭', '‮', '⁦', '⁧', '⁨', '⁩', '﻿');
 
     public static MessageInfoStatus GetInfoStatus(bool isOutgoing, bool hasFailed, bool isDelivered, bool isSending, bool isUnconfirmed = false) =>
         !isOutgoing ? MessageInfoStatus.Received

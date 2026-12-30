@@ -136,6 +136,8 @@ public sealed class SmsStatusHelperTests
     [InlineData("Emphasized \"hi\"")]
     [InlineData("Questioned \"hi\"")]
     [InlineData("Disliked \"hi\"")]
+    [InlineData("Liked \u201c\u0633\u0644\u0627\u0645\u201d")]
+    [InlineData("\u200fLiked \u201chi\u201d")]
     public void ReactionPreview_IsRecognised(string snippet) =>
         Assert.True(SmsStatusHelper.IsReactionPreview(snippet));
 
@@ -146,6 +148,17 @@ public sealed class SmsStatusHelperTests
     [InlineData("سلام ارادت")]
     public void OrdinaryPreview_IsNotAReaction(string? snippet) =>
         Assert.False(SmsStatusHelper.IsReactionPreview(snippet));
+
+    [Theory]
+    [InlineData("سلام ارادت", "سلام ارادت")]
+    [InlineData("سلام ارادت بسته جدید رزرو شد…", "سلام ارادت بسته جدید رزرو شد نام کاربری")]
+    [InlineData("Liked \u201cسلام\u201d", "سلام")]
+    [InlineData("پیام جدید", "پیام قدیمی ناموفق")]
+    [InlineData("", "سلام")]
+    [InlineData("سلام", "")]
+    [InlineData(null, "سلام")]
+    public void PreviewMatchesMessage_OnlyForThePreviewedMessage(string? snippet, string body) =>
+        Assert.Equal(snippet is not null && snippet.StartsWith("سلام"), SmsStatusHelper.PreviewMatchesMessage(snippet, body));
 
     [Fact]
     public void GetInfoStatus_Unconfirmed_IsNeitherSentNorFailed()

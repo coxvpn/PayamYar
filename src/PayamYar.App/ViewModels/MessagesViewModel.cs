@@ -850,8 +850,10 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
                 IsPinned = !isArchived && pinned.Contains(t.ThreadId),
                 IsUnread = t.UnreadCount > 0,
                 IsMuted = MuteDialogs.IsMuted(_threadSettings, t.ThreadId),
-                HasFailed = t.HasFailed,
-                IsUndelivered = t.IsUndelivered,
+                // A reaction preview is incoming; never colour it, whatever a cached snapshot or
+                // the provider's sticky error flag said when the row was stored.
+                HasFailed = t.HasFailed && !SmsStatusHelper.IsReactionPreview(t.Snippet),
+                IsUndelivered = t.IsUndelivered && !SmsStatusHelper.IsReactionPreview(t.Snippet),
                 // The thread reader fills ContactName with the sender id itself for alphanumeric senders, so the
                 // name alone does not make a contact: only a phone number with a saved name does.
                 IsContact = !isSender && !string.IsNullOrWhiteSpace(t.ContactName) &&

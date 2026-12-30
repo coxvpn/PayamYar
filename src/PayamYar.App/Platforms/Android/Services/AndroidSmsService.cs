@@ -228,6 +228,7 @@ public sealed class AndroidSmsService : ISmsService
                                 // so the sticky provider error flag must not colour the row.
                                 var cleared = !hasSms
                                     || SmsStatusHelper.IsReactionPreview(thread.Snippet)
+                                    || !SmsStatusHelper.PreviewMatchesMessage(thread.Snippet, state.Body)
                                     || (latestMms.TryGetValue(thread.ThreadId, out var mmsDateMs)
                                         && mmsDateMs >= state.DateMs);
                                 list[i] = thread with
@@ -321,10 +322,10 @@ public sealed class AndroidSmsService : ISmsService
     /// is found; a selection with hundreds of placeholders is rejected by some vendors' providers, which
     /// used to leave the sticky thread error flag in charge of the row colour.
     /// </summary>
-    private static Dictionary<long, (bool Failed, bool Undelivered, long DateMs)> LatestMessageStates(
+    private static Dictionary<long, (bool Failed, bool Undelivered, long DateMs, string Body)> LatestMessageStates(
         Context context, IReadOnlyList<long> threadIds, CancellationToken cancellationToken)
     {
-        var result = new Dictionary<long, (bool, bool, long)>();
+        var result = new Dictionary<long, (bool, bool, long, string)>();
         var wanted = new HashSet<long>(threadIds);
         var smsUri = Telephony.Sms.ContentUri;
         if (smsUri == null || wanted.Count == 0)
@@ -334,7 +335,8 @@ public sealed class AndroidSmsService : ISmsService
             using var cursor = context.ContentResolver?.Query(
                 smsUri,
                 [Telephony.Sms.InterfaceConsts.ThreadId, Telephony.Sms.InterfaceConsts.Type,
-                 Telephony.Sms.InterfaceConsts.Status, Telephony.Sms.InterfaceConsts.Date],
+                 Telephony.Sms.InterfaceConsts.Status, Telephony.Sms.InterfaceConsts.Date,
+                 Telephony.Sms.InterfaceConsts.Body],
                 null,
                 null,
                 "date DESC, _id DESC");
@@ -344,6 +346,7 @@ public sealed class AndroidSmsService : ISmsService
             var typeCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Type);
             var statusCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Status);
             var dateCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Date);
+            var bodyCol = cursor.GetColumnIndex(Telephony.Sms.InterfaceConsts.Body);
             while (cursor.MoveToNext() && result.Count < wanted.Count)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -355,7 +358,8 @@ public sealed class AndroidSmsService : ISmsService
                 var dateMs = dateCol >= 0 ? cursor.GetLong(dateCol) : 0;
                 result[threadId] = (SmsStatusHelper.HasFailed(type, status),
                                     SmsStatusHelper.IsUndelivered(type, status),
-                                    dateMs);
+                                    dateMs,
+                                    bodyCol >= 0 ? cursor.GetString(bodyCol) ?? string.Empty : string.Empty);
             }
         }
         catch (System.OperationCanceledException)
