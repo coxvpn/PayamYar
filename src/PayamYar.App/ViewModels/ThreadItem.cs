@@ -11,6 +11,7 @@ namespace PayamYar.App.ViewModels;
 public sealed class ThreadItem : INotifyPropertyChanged
 {
     private static readonly IBrush DangerBrush = Palette.Brush("#D64545");
+    private static readonly IBrush UndeliveredBrush = Palette.Pick("#B45309", "#F59E0B");
     private static readonly IBrush TimeNormalBrush = Palette.Brush("#8A8F98");
     private static readonly IBrush PreviewBrush = Palette.Pick("#5E6166", "#9AA0AB");
     private static readonly IBrush NameReadBrush = Palette.Pick("#3B3D40", "#C9CED4");
@@ -60,6 +61,8 @@ public sealed class ThreadItem : INotifyPropertyChanged
     public string? PhotoAddress =>
         Phone.Length == 0 || PayamYar.Core.Services.PhoneNumberNormalizer.IsAlphanumeric(Phone) ? null : Phone;
     public bool HasFailed { get; init; }
+    /// <summary>Latest message sent but not yet delivered (single tick): amber row, distinct from failed red.</summary>
+    public bool IsUndelivered { get; init; }
     public int TotalCount { get; init; }
     public bool HasDraft { get; init; }
 
@@ -169,8 +172,8 @@ public sealed class ThreadItem : INotifyPropertyChanged
     public IBrush NameColor => _isUnread ? NameUnreadBrush : NameReadBrush;
     public FontFamily NameFont => _isUnread ? AppFonts.Bold : AppFonts.Regular;
     public FontFamily PreviewFont => _isUnread ? AppFonts.Bold : AppFonts.Regular;
-    public IBrush TimeColor => HasFailed ? DangerBrush : _isUnread ? TimeUnreadBrush : TimeNormalBrush;
-    public IBrush PreviewColor => HasFailed ? DangerBrush : _isUnread ? PreviewUnreadBrush : PreviewBrush;
+    public IBrush TimeColor => HasFailed ? DangerBrush : IsUndelivered ? UndeliveredBrush : _isUnread ? TimeUnreadBrush : TimeNormalBrush;
+    public IBrush PreviewColor => HasFailed ? DangerBrush : IsUndelivered ? UndeliveredBrush : _isUnread ? PreviewUnreadBrush : PreviewBrush;
     private IBrush? _avatarBrush;
 
     private IBrush AvatarBrush => _avatarBrush ??= PickAvatarBrush();
@@ -205,6 +208,7 @@ public sealed class ThreadItem : INotifyPropertyChanged
         Phone == other.Phone &&
         Tag == other.Tag &&
         HasFailed == other.HasFailed &&
+        IsUndelivered == other.IsUndelivered &&
         HasDraft == other.HasDraft &&
         IsPinned == other.IsPinned &&
         IsMuted == other.IsMuted &&

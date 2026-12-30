@@ -851,6 +851,7 @@ public sealed class MessagesViewModel : INotifyPropertyChanged
                 IsUnread = t.UnreadCount > 0,
                 IsMuted = MuteDialogs.IsMuted(_threadSettings, t.ThreadId),
                 HasFailed = t.HasFailed,
+                IsUndelivered = t.IsUndelivered,
                 // The thread reader fills ContactName with the sender id itself for alphanumeric senders, so the
                 // name alone does not make a contact: only a phone number with a saved name does.
                 IsContact = !isSender && !string.IsNullOrWhiteSpace(t.ContactName) &&

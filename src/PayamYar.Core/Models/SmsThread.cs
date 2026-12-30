@@ -10,5 +10,6 @@ public sealed record SmsThread(
     int UnreadCount,
     bool HasFailed,
     int SubId,
-    bool HasDraft = false
+    bool HasDraft = false,
+    bool IsUndelivered = false
 );

@@ -59,6 +59,10 @@ public static class SmsStatusHelper
     public static bool IsSent(int type, int status) =>
         type == TypeSent && !HasFailed(type, status);
 
+    /// <summary>Sent (single tick) but no delivery report yet: carrier accepted it, phone has not confirmed.</summary>
+    public static bool IsUndelivered(int type, int status) =>
+        type == TypeSent && status == StatusPending;
+
     /// <summary>
     /// A delivery report confirmed it (Complete), or it carries no delivery information at all (None: sent before
     /// delivery reports were requested, or by another app), which keeps the old double tick.

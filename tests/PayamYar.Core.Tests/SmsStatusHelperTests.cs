@@ -89,6 +89,17 @@ public sealed class SmsStatusHelperTests
         Assert.False(SmsStatusHelper.IsDelivered(SmsStatusHelper.TypeSent, SmsStatusHelper.StatusPending));
     }
 
+    [Fact]
+    public void IsUndelivered_OnlySentAwaitingReport()
+    {
+        Assert.True(SmsStatusHelper.IsUndelivered(SmsStatusHelper.TypeSent, SmsStatusHelper.StatusPending));
+        Assert.False(SmsStatusHelper.IsUndelivered(SmsStatusHelper.TypeSent, SmsStatusHelper.StatusComplete));
+        Assert.False(SmsStatusHelper.IsUndelivered(SmsStatusHelper.TypeSent, SmsStatusHelper.StatusNone));
+        Assert.False(SmsStatusHelper.IsUndelivered(SmsStatusHelper.TypeSent, SmsStatusHelper.StatusFailed));
+        Assert.False(SmsStatusHelper.IsUndelivered(SmsStatusHelper.TypeInbox, SmsStatusHelper.StatusPending));
+        Assert.False(SmsStatusHelper.IsUndelivered(SmsStatusHelper.TypeOutbox, SmsStatusHelper.StatusPending));
+    }
+
     [Theory]
     [InlineData(SmsStatusHelper.TypeOutbox, SmsStatusHelper.StatusPending)]
     [InlineData(SmsStatusHelper.TypeFailed, SmsStatusHelper.StatusFailed)]
