@@ -1281,7 +1281,9 @@
                         Send stays in place (dimmed while the box is empty, see UpdateSendButton) so the
                         composer never jumps; the SIM number rides as a small badge on its top corner
                         (mockup option 2, 2026-12-30) instead of a full button beside it. Tapping the
-                        badge switches SIM; its hit area is larger than the visible circle.
+                        badge switches SIM; its hit area is only the visible circle, pushed
+                        out past the send button's corner so tapping Send never switches SIM
+                        (2026-12-30: the old 34px hit area covered the send corner).
                     -->
                     <Panel Grid.Column="1"
                            Margin="6,0,0,0"
@@ -1307,10 +1309,10 @@
                                            HorizontalAlignment="Center" />
                             </StackPanel>
                         </Border>
-                        <Border Width="34" Height="34"
+                        <Border Width="23" Height="23"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Top"
-                                RenderTransform="translate(8px, -10px)"
+                                RenderTransform="translate(11px, -13px)"
                                 Background="Transparent"
                                 AutomationProperties.Name="{loc:Translate Chat_Sim}"
                                 Tapped="OnSimTap">
