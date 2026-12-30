@@ -9,7 +9,7 @@ using PayamYar.Core.Scheduling;
 
 namespace PayamYar.App.Controls;
 
-// Sending later: a long press on the send button schedules the message, and the bars above the box show what waits.
+// Long-pressing send switches SIM (mockup option 4); sending later lives in the header menu now.
 public partial class ChatView
 {
     // Releasing the finger that held the send button also reports a tap, which would send what was just scheduled.
@@ -17,7 +17,7 @@ public partial class ChatView
 
     private void OnSendPressed(object? sender, PointerPressedEventArgs e) => _sendHoldFired = false;
 
-    private async void OnSendHolding(object? sender, HoldingRoutedEventArgs e)
+    private void OnSendHolding(object? sender, HoldingRoutedEventArgs e)
     {
         if (e.HoldingState != HoldingState.Started || Vm is not { CanReply: true } vm)
             return;
@@ -25,6 +25,28 @@ public partial class ChatView
         _sendHoldFired = true;
         e.Handled = true;
         TriggerHaptic(global::Android.Views.FeedbackConstants.LongPress);
+
+        // Dual SIM: holding send switches SIM; the small label under send shows the new one.
+        // Single SIM: nothing to switch, so the hold still schedules as before.
+        if (vm.ActiveSims.Count > 1)
+        {
+            vm.ToggleSim();
+            Toast.Show(vm.SimLabelText);
+            return;
+        }
+
+        _ = ScheduleDraftAsync(vm);
+    }
+
+    private async void OnMenuScheduleTapped(object? sender, TappedEventArgs e)
+    {
+        HeaderMenuOverlay.IsVisible = false;
+        if (Vm is { CanReply: true } vm)
+            await ScheduleDraftAsync(vm);
+    }
+
+    private async Task ScheduleDraftAsync(ChatViewModel vm)
+    {
         CloseEmojiPanel();
 
         var loc = LocalizationManager.Instance;

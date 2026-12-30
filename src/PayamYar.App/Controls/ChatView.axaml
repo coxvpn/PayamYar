@@ -1220,13 +1220,14 @@
                 </Border>
                 <Grid x:Name="Composer" ColumnDefinitions="*,Auto">
                     <Border Grid.Column="0"
+                            Margin="0,0,0,14"
                             Padding="12,0,2,0"
                             MinHeight="44"
                             CornerRadius="22"
                             Background="{theme:ThemeBrush Light=#DFE3E8, Dark=#1C1C1E}"
                             VerticalAlignment="Bottom"
                             Tapped="OnInputBarTapped">
-                        <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
                             <TextBox x:Name="MessageEntry"
                                      Classes="plain"
                                      VerticalAlignment="Center"
@@ -1275,32 +1276,20 @@
                                          VerticalAlignment="Center"
                                          Foreground="{theme:ThemeBrush Light=#5E6166, Dark=#9AA0AB}" />
                             </Border>
-                            <!-- SIM chip inside the compose box (mockup option 1, 2026-12-30): tap switches SIM, send stays plain -->
-                            <Border Grid.Column="3"
-                                    Margin="2,0,4,7"
-                                    Padding="8,3"
-                                    CornerRadius="11"
-                                    Background="{Binding SimBadgeColor}"
-                                    VerticalAlignment="Bottom"
-                                    AutomationProperties.Name="{loc:Translate Chat_Sim}"
-                                    Tapped="OnSimTap">
-                                <StackPanel Orientation="Horizontal" Spacing="3" IsHitTestVisible="False">
-                                    <TextBlock Text="SIM" FontSize="10" FontFamily="{x:Static app:AppFonts.Bold}" Foreground="White" VerticalAlignment="Center" />
-                                    <TextBlock x:Name="SimDigit" Text="{Binding SimText}" FontSize="11" FontFamily="{x:Static app:AppFonts.Bold}" Foreground="White" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Border>
                         </Grid>
                     </Border>
                     <!--
-                        Send stays in place (dimmed while the box is empty, see UpdateSendButton) so the
-                        composer never jumps; plain send, no SIM badge (badge tap conflicted with
-                        sending, 2026-12-30; SIM chip moved inside the compose box, option 1).
+                        Send stays in place (dimmed while the box is empty); SIM number sits small
+                        under it and long-pressing send switches SIM (mockup option 4, 2026-12-30),
+                        so the compose box keeps its full width.
                     -->
                     <Panel Grid.Column="1"
                            Margin="6,0,0,0"
-                           Width="54" Height="44"
+                           Width="54" Height="58"
                            VerticalAlignment="Bottom">
                         <Border x:Name="SendButton"
+                                Height="44"
+                                VerticalAlignment="Top"
                                 Opacity="0.35"
                                 CornerRadius="22"
                                 Background="{StaticResource PrimaryBrush}"
@@ -1320,6 +1309,14 @@
                                            HorizontalAlignment="Center" />
                             </StackPanel>
                         </Border>
+                        <!-- Small SIM number under send (mockup option 4): long-press send switches SIM -->
+                        <TextBlock Text="{Binding SimLabelText}"
+                                   FontSize="10"
+                                   FontFamily="{x:Static app:AppFonts.Bold}"
+                                   Foreground="{Binding SimBadgeColor}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Bottom"
+                                   IsHitTestVisible="False" />
                     </Panel>
                     <!--
                         Characters left in the current part / parts (see UpdateCounter). Drawn over the free space above
@@ -1333,7 +1330,7 @@
                                Foreground="#8A8F98"
                                TextAlignment="Center"
                                VerticalAlignment="Bottom"
-                               RenderTransform="translate(0px, -48px)"
+                               RenderTransform="translate(0px, -62px)"
                                IsHitTestVisible="False"
                                IsVisible="False" />
                 </Grid>
@@ -1424,6 +1421,14 @@
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
                             <ui:Icon Grid.Column="0" Data="{StaticResource Icon.SpamAlert}" Width="18" Height="18" VerticalAlignment="Center" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" />
                             <TextBlock Grid.Column="1" Text="{loc:Translate Profile_SpamMessages}" FontSize="13" FontFamily="{x:Static app:AppFonts.Bold}" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Padding="12,11"
+                            Background="Transparent"
+                            Tapped="OnMenuScheduleTapped">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <ui:Icon Grid.Column="0" Data="{StaticResource Icon.Snooze}" Width="18" Height="18" VerticalAlignment="Center" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" />
+                            <TextBlock Grid.Column="1" Text="{loc:Translate Chat_ScheduleTitle}" FontSize="13" FontFamily="{x:Static app:AppFonts.Bold}" Foreground="{theme:ThemeBrush Light=#1B1E24, Dark=#E8EAED}" VerticalAlignment="Center" />
                         </Grid>
                     </Border>
                     <Border Height="1" Margin="8,3" Background="{theme:ThemeBrush Light=#EEEFF0, Dark=#2A2E35}" />

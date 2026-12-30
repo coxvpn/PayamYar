@@ -91,7 +91,6 @@ public partial class ChatView : UserControl
         _threadSettings = IPlatformApplication.Current?.Services.GetService<IThreadSettings>();
         PreferencesThreadSettings.SnoozeChanged += id => MainThread.BeginInvokeOnMainThread(() => RefreshHeaderMute(id));
 
-        SimDigit.RenderTransform = new TranslateTransform(0, AppFonts.BadgeDigitOffsetY + 1.4);
         TextInputOptions.SetReturnKeyType(SearchEntry, TextInputReturnKeyType.Search);
         // Without these the keyboard's enter key is a tick that closes it, instead of a new line.
         TextInputOptions.SetMultiline(MessageEntry, true);
@@ -946,16 +945,6 @@ public partial class ChatView : UserControl
             ScrollToEnd();
     }
 
-    private void OnSimTap(object? sender, TappedEventArgs e)
-    {
-        // The SIM chip inside the compose box: its tap switches SIM, never sends.
-        e.Handled = true;
-        if (Vm is not { ActiveSims.Count: > 1 } vm)
-            return;
-
-        vm.ToggleSim();
-        TriggerHaptic();
-    }
 
     // A tap inside a popup belongs to the popup: it must not reach the scrim or the page behind it.
     private void OnMenuTapEater(object? sender, TappedEventArgs e) => e.Handled = true;

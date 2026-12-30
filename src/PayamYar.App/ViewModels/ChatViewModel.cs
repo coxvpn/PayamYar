@@ -220,6 +220,8 @@ public sealed class ChatViewModel : INotifyPropertyChanged
 
     public string SimText => _simSlot.ToString();
 
+    public string SimLabelText => $"SIM {_simSlot}";
+
     public IBrush SimBadgeColor => SimBadgePalette[Math.Max(0, (_simSlot - 1) % SimBadgePalette.Length)];
 
     public bool HasMore => _hasMore;
@@ -621,6 +623,7 @@ public sealed class ChatViewModel : INotifyPropertyChanged
                     {
                         OnPropertyChanged(nameof(ActiveSims));
                         UpdateMessageSimSlots();
+                        ApplyPreferredSim();
                     });
                 }
                 catch
@@ -898,6 +901,8 @@ public sealed class ChatViewModel : INotifyPropertyChanged
             }
         }
         var next = sims[(currentIndex + 1) % sims.Count];
+        // A manual switch wins over the conversation default/preferred SIM for this open.
+        _simChosenForOpen = true;
         SelectSim(next.SlotIndex, next.SubId);
     }
 
@@ -922,6 +927,7 @@ public sealed class ChatViewModel : INotifyPropertyChanged
         _simSubId = ActiveSims.FirstOrDefault(s => s.SlotIndex == slot)?.SubId
             ?? (subId > 0 ? subId : (_simSlotMap != null ? _simSlotMap.FirstOrDefault(kvp => kvp.Value == slot).Key : slot));
         OnPropertyChanged(nameof(SimText));
+        OnPropertyChanged(nameof(SimLabelText));
         OnPropertyChanged(nameof(SimBadgeColor));
     }
 
