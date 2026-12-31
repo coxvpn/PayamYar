@@ -117,7 +117,7 @@ public static class RichText
                 built.Add(new Run(text[position..span.Start]));
 
             var run = new Run(text.Substring(span.Start, span.Length));
-            if (span.Kind is LinkKind.Number or LinkKind.Code)
+            if (span.Kind is LinkKind.Number or LinkKind.Code or LinkKind.Coordinate)
             {
                 if (emphasis)
                     run.FontFamily = AppFonts.MessageBold;

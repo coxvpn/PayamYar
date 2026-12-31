@@ -29,6 +29,32 @@ public class TextLinkerTests
     [InlineData("کارت 6037 **** **** 1234 برداشت", "6037 **** **** 1234")]
     public void Find_Number_IsFoundWhole(string text, string expected) => Assert.Equal([expected], Shown(text, LinkKind.Number));
 
+    [Theory]
+    [InlineData("35.846813, 50.999949", "35.846813, 50.999949")]
+    [InlineData("مکان: 35.846813,50.999949 اینجاست", "35.846813,50.999949")]
+    [InlineData("-33.868820, 151.209290", "-33.868820, 151.209290")]
+    public void Find_Coordinate_IsOneSpanWhole(string text, string expected)
+    {
+        Assert.Equal([expected], Shown(text, LinkKind.Coordinate));
+        Assert.Empty(Shown(text, LinkKind.Number));
+        Assert.Empty(Shown(text, LinkKind.Phone));
+    }
+
+    [Theory]
+    [InlineData("Paid 1250.50, 2500.75 USD")]
+    [InlineData("95.123456, 50.999949")]
+    public void Find_NotACoordinate(string text) => Assert.Empty(Shown(text, LinkKind.Coordinate));
+
+    [Fact]
+    public void Target_Coordinate_IsThePairWhole()
+    {
+        const string text = "35.846813, 50.999949";
+        var span = TextLinker.Find(text)!.Single();
+
+        Assert.Equal(LinkKind.Coordinate, span.Kind);
+        Assert.Equal(text, TextLinker.Target(text, span));
+    }
+
     [Fact]
     public void Find_Number_NotInsideAPhoneNumberOrACode()
     {

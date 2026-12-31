@@ -50,8 +50,8 @@ public partial class LinkMenu : UserControl
 
         var loc = LocalizationManager.Instance;
         Subject.Text = shown;
-        // A one-time code has nothing to open: copying it is all there is to do.
-        PrimaryRow.IsVisible = kind != LinkKind.Code;
+        // A one-time code and a coordinate pair have nothing to open or dial: copying (and sharing) is all there is.
+        PrimaryRow.IsVisible = kind is not (LinkKind.Code or LinkKind.Coordinate);
         ShareRow.IsVisible = kind != LinkKind.Code;
         if (kind == LinkKind.Url)
         {

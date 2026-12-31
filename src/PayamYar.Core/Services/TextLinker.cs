@@ -11,7 +11,9 @@ public enum LinkKind
     /// <summary>A one-time code ("Your code is 482913"): a tap offers to copy it.</summary>
     Code,
     /// <summary>Any other number worth the eye (an amount, a balance, a count): shown bold, nothing to tap.</summary>
-    Number
+    Number,
+    /// <summary>A latitude/longitude pair ("35.846813, 50.999949"): one span, copied whole, never dialled as a number.</summary>
+    Coordinate
 }
 
 /// <summary>A link, a phone number, a USSD code or a one-time code inside a message: where it is in the text, and what it is.</summary>
@@ -47,6 +49,11 @@ public static partial class TextLinker
     [GeneratedRegex(@"(?<![\w*#])(?=[*#]*\d)[*#][\d*#]{1,31}#(?!\w)", RegexOptions.CultureInvariant)]
     private static partial Regex UssdRegex();
 
+    // A latitude/longitude pair as shared from a map: two decimals set apart by a comma, kept as one span so a
+    // hold or a double tap takes the whole pair, not the half under the finger.
+    [GeneratedRegex(@"(?<![\w.+\-])[-+]?\d{1,2}[.\u066B]\d{4,}\s*[,\u060C]\s*[-+]?\d{1,3}[.\u066B]\d{4,}(?![\w.\u066B])", RegexOptions.CultureInvariant)]
+    private static partial Regex CoordinateRegex();
+
     // An amount or a count as written: digits, in groups of thousands or with decimals. Not part of a word, a date, a time or a range.
     [GeneratedRegex(@"(?<![\w.,٬٫/:+*#\-])(?:\d{4,6}(?:[ \-]?[*•]+)+[ \-]?\d{4}|\d{4}(?:[ \-]\d{4}){3}(?![\w.,٬٫]\d)|\d+(?:[,٬٫.]\d+)*)(?![A-Za-z0-9_])", RegexOptions.CultureInvariant)]
     private static partial Regex NumberRegex();
@@ -71,6 +78,7 @@ public static partial class TextLinker
             }
         }
 
+        FindCoordinates(ref found, text);
         FindUssd(ref found, text);
         FindPhones(ref found, DateMask.Apply(text));
         FindCodes(ref found, text);
@@ -117,6 +125,22 @@ public static partial class TextLinker
         var shown = text.Substring(span.Start, span.Length);
         if (span.Kind == LinkKind.Url)
             return shown.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? shown : "https://" + shown;
+
+        if (span.Kind == LinkKind.Coordinate)
+        {
+            // The pair whole, as a map takes it: Latin digits, a dot for the decimal point and a comma between.
+            var pair = new char[shown.Length];
+            for (var i = 0; i < shown.Length; i++)
+            {
+                var c = shown[i];
+                pair[i] = char.IsDigit(c) ? (char)('0' + (int)char.GetNumericValue(c))
+                    : c == '\u066B' ? '.'
+                    : c == '\u060C' ? ','
+                    : c;
+            }
+
+            return new string(pair);
+        }
 
         var target = new char[shown.Length];
         var length = 0;
@@ -191,6 +215,48 @@ public static partial class TextLinker
         }
 
         return false;
+    }
+
+    private static void FindCoordinates(ref List<LinkSpan>? found, string text)
+    {
+        foreach (Match match in CoordinateRegex().Matches(text))
+        {
+            if (Overlaps(found, match.Index, match.Length))
+                continue;
+
+            // Only a real place on Earth: a latitude past 90 or a longitude past 180 is two amounts, not a pair.
+            var parts = match.Value.Split(',', '\u060C');
+            if (parts.Length != 2 ||
+                !TryParseCoordinate(parts[0], out var latitude) || Math.Abs(latitude) > 90 ||
+                !TryParseCoordinate(parts[1], out var longitude) || Math.Abs(longitude) > 180)
+                continue;
+
+            (found ??= []).Add(new LinkSpan(match.Index, match.Length, LinkKind.Coordinate));
+        }
+    }
+
+    private static bool TryParseCoordinate(string part, out double value)
+    {
+        var chars = new char[part.Length];
+        var length = 0;
+        foreach (var c in part)
+        {
+            if (char.IsDigit(c))
+                chars[length++] = (char)('0' + (int)char.GetNumericValue(c));
+            else if (c == '.' || c == '\u066B')
+                chars[length++] = '.';
+            else if ((c == '-' || c == '+') && length == 0)
+                chars[length++] = c;
+            else if (!char.IsWhiteSpace(c))
+            {
+                value = 0;
+                return false;
+            }
+        }
+
+        return double.TryParse(new string(chars, 0, length),
+            System.Globalization.NumberStyles.Float,
+            System.Globalization.CultureInfo.InvariantCulture, out value);
     }
 
     private static void FindPhones(ref List<LinkSpan>? found, string text)
